@@ -1,0 +1,52 @@
+import { applyDecorators, UseGuards } from '@nestjs/common';
+import {
+  minutes,
+  normalizeIp,
+  Throttle,
+  ThrottlerGuard,
+  type ThrottlerOptions,
+} from '@nestjs/throttler';
+import { normalizeEmail, normalizePhone } from './contact.js';
+
+type Req = {
+  ip?: string;
+  body?: { phone?: unknown; email?: unknown };
+  user?: { id: string } | null;
+};
+
+/** The account the body names, or the signed-in one. Runs before validation, so it may be anything. */
+function accountOf(req: Req): string {
+  const { phone, email } = req.body ?? {};
+  if (typeof phone === 'string') return normalizePhone(phone);
+  if (typeof email === 'string') return normalizeEmail(email);
+  return req.user?.id ?? '';
+}
+
+// shortcut: counted in this process's memory, move to shared storage when a second instance runs.
+export const throttlers: ThrottlerOptions[] = [
+  // A whole clinic shares one IP address.
+  { name: 'ip', ttl: minutes(15), limit: 30 },
+  {
+    name: 'account',
+    ttl: minutes(15),
+    limit: 5,
+    skipIf: (context) => !accountOf(context.switchToHttp().getRequest<Req>()),
+    getTracker: (req: Req) => `${accountOf(req)}|${normalizeIp(req.ip ?? '')}`,
+  },
+];
+
+/** For routes that check a password or send an email. */
+export const LimitAttempts = () => UseGuards(ThrottlerGuard);
+
+/** Counts per address whatever the IP, so nobody can flood an inbox. */
+export const LimitEmails = () =>
+  applyDecorators(
+    UseGuards(ThrottlerGuard),
+    Throttle({
+      account: {
+        ttl: minutes(15),
+        limit: 3,
+        getTracker: (req: Req) => accountOf(req),
+      },
+    }),
+  );

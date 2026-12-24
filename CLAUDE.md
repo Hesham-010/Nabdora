@@ -1,0 +1,156 @@
+@AGENTS.md
+
+# Nabdora engineering rules
+
+Nabdora is a multi-clinic management system. Dentistry is the first specialty; others come later, one at a time.
+The owner builds step by step: do only the step asked for, and discuss design choices before coding them.
+
+When rules conflict: correctness and data isolation first, then simplicity, then patterns.
+
+## Architecture
+
+- Modular monolith: one deployable app, one Nest module per business feature (`src/<feature>/`). No microservices, CQRS or event bus unless a measured need is agreed first.
+- Every feature module has this layout. Create a folder only when it has a file to hold:
+
+  ```
+  src/<feature>/
+    <feature>.module.ts
+    <feature>.repository.ts    extends BaseRepository, for a table of clinic data
+    dashboard/    controllers for the dashboard
+    website/      controllers for the website
+    services/     services shared by both
+  ```
+
+  - Dashboard and website controllers are separate classes with separate routes (`dashboard/<feature>`, `website/<feature>`), each with its own guards and response DTOs, so dashboard-only fields never reach the website.
+  - A business rule is written once in `services/`, never copied into both sides.
+  - Infrastructure modules without controllers, such as `src/database/`, do not need this layout.
+- Dependencies point one way: controller → service → data access.
+  - Controller: HTTP only (validate input, call one service method, return a response DTO). No business rules, no queries.
+  - Service: business rules and transactions. No `Request`/`Response` objects.
+  - Data access: queries only.
+- A module uses another module only through the services it exports, never its tables or repositories. No circular imports; `forwardRef` means the boundary is wrong.
+- Core modules (patients, appointments, visits, billing) contain nothing specialty-specific. Dental code lives in its own module that depends on core, never the reverse.
+
+## System design
+
+- A clinic is the tenant and has one or more branches. Clinics and branches are rows in the same `clinics` table, a branch pointing to its main clinic (self relation). Every table is linked to `clinics` by a required `clinic_id`, and every read, update and delete is scoped by it. Agree any exception with the owner first; `clinics` itself is scoped by its own `id`. There is no `branch_id`: a row that belongs to a branch stores the branch's id in `clinic_id`.
+- Take the allowed clinic ids (a branch, or a main clinic with its branches) from the authenticated user's own `clinic_id`. One account belongs to exactly one clinic, so there is no memberships table. The sign-in strategy loads them on every request into `request.user.clinicIds`; controllers take `@CurrentUser() user: AuthUser` and pass it, or its `clinicIds`, to services. Never take them on trust from the body, query or URL. A client may only narrow within them. Every feature touching clinic data has a test proving clinic A cannot read or change clinic B's data.
+- Do not use migrations (owner's decision). Never turn on `synchronize` against real data. Enforce invariants in the database too (foreign keys, unique, not null, checks).
+- Writes that must succeed together share one transaction. Never call an external service inside it.
+- Store money as integer minor units or `numeric`, never as a float. Store times as `timestamptz`.
+- List endpoints are paginated. Index the columns used to filter and sort, usually starting with `clinic_id`.
+- Never put patient data, passwords or tokens in logs or error messages.
+
+## Query builder
+
+Every query that returns a list goes through `buildListQuery` (`src/database/list-query.ts`), which `BaseRepository.list()` calls. Never hand-write its clinic filter, search, filters, sorting or pagination.
+
+- For a list with joins, call `buildListQuery(this.repository, clinicIds, query, config)` in the feature's repository. It returns a TypeORM query without running it; add joins, then finish with `getManyAndCount()`.
+- `clinicIds` comes from `user.clinicIds` (`AuthUser`), never from the client.
+- `query` is a DTO extending `ListQueryDto`. Use `@ToArray()` on `in` filters and `@IsIn(sortOptions(config.sort))` on `sort`.
+- `config` (`ListConfig`) lists the only fields a client may filter, search and sort by. Dashboard and website each have their own.
+- After it, add conditions with `andWhere` only: `where` and `orWhere` throw because they would break clinic isolation. Do not name parameters `lq_*`, and keep `isolateWhereStatements` on in `database.module.ts`.
+- Search needs `database/001_search_normalize.sql` run on the database.
+
+Example and reasons: `docs/list-query-design.md`.
+
+## Base repository
+
+Each table of clinic data has one repository extending `BaseRepository` (`src/database/base.repository.ts`): `list`, `findById`, `insert`, `update`, `delete`. All take `clinicIds` first.
+
+- Services inject the feature's repository, never TypeORM's `Repository`, whose methods are not limited to the allowed clinics.
+- `findById` returns null, and `update` and `delete` return false, for a missing row and for another clinic's row alike. The service turns that into `new AppException(HttpStatus.NOT_FOUND, 'NOT_FOUND')`.
+- Custom queries and reports are methods of the feature's repository, use `this.repository`, and always filter by `clinicIds`.
+- It does not check foreign keys: before saving a `patientId` from the client, the service checks that the patient is in the allowed clinics.
+- `clinics` and `patient_accounts` have no `clinic_id`, so their repositories do not extend `BaseRepository`.
+- Add a method to `BaseRepository` only when every table needs it.
+
+## Sign-in and permissions
+
+Design and reasons: `docs/auth-design.md`.
+
+- Every route is closed until it declares one of these (`src/auth/access.decorators.ts`); a route with none answers 403:
+  - `@RequirePermission('patients.create')`: dashboard, with that permission.
+  - `@SignedInUser()`: dashboard, any signed-in user.
+  - `@SignedInPatient()`: website, a patient with a confirmed email. `{ verifiedEmail: false }` also lets in one who has not confirmed it.
+  - `@Public()`: anyone, such as a website visitor.
+- Permissions live in `src/auth/permissions.ts`, by section. A new feature adds its section there and nowhere else. Owners get a new permission at once; other roles get it when the owner ticks it. Never check a role's name in code, only a permission.
+- A permission says what a user may do, `clinicIds` says to whose data. A route needs both.
+- The access token is a JWT of 10 minutes that holds only ids. Role, permissions, clinics and the device session are read from the database on every request, so never put them in the token.
+- `patient_accounts` has no `clinic_id` (owner's decision): one patient may go to several clinics with the same account. The medical file is separate per clinic (owner's decision): it has a `clinic_id`, and no clinic sees another clinic's file. A main clinic and its branches share one file per patient. Reception confirms the link between an account and a file; never link them automatically by phone number. Not built yet: a branch account's `clinicIds` holds only its branch, so agree how it reaches the shared file before building patients.
+- `sessions`, `refresh_tokens` and `email_tokens` have no `clinic_id` either: they belong to an account. A super admin's row in `users` has a null `clinic_id`.
+- The super admin stays (owner's decision). Two-step verification for it must be built before production; until then, do not release to production.
+- Creating accounts, giving roles and resetting passwords go through `UsersService`, which stops anyone from managing an account with more permissions than theirs.
+- Put `@LimitAttempts()` on every route that checks a password, and `@LimitEmails()` on every route that sends an email.
+- The e2e tests start their own temporary PostgreSQL (`test/support/postgres.ts`) and never touch the database in `.env`. Add new `database/*.sql` files to its list.
+
+## Responses
+
+Every successful JSON response has one shape, built by `ResponseInterceptor` (`src/response/response.interceptor.ts`). A list also has `meta`:
+
+```json
+{ "data": [], "meta": { "page": 1, "limit": 20, "total": 0 } }
+```
+
+- Controllers return the plain response DTO, never `{ data }` themselves. Returning nothing gives `{ "data": null }`.
+- A list returns `new Page(items, total, query)`, with `items` already mapped to response DTOs. Pagination never goes anywhere else.
+- The HTTP status is the real one and is not repeated in the body. Clients tell success from failure by it; errors have their own shape below.
+- A file download returns `StreamableFile`, which is sent as it is. The first SSE, streaming or dynamic redirect route needs an opt-out added to the interceptor.
+- Do not use `@Res()` without `passthrough: true`: it skips the shape.
+
+## Errors
+
+Every error response has one shape, built by `AllExceptionsFilter` (`src/errors/exception.filter.ts`). Never build an error body or catch an error in a controller to format it.
+
+```json
+{ "statusCode": 400, "code": "VALIDATION_ERROR", "message": "...", "errors": [{ "field": "items.0.price", "code": "min", "message": "..." }] }
+```
+
+- `code` never changes with the language; clients branch on it, never on `message`. `errors` is empty except for validation.
+- Services throw `new AppException(HttpStatus.CONFLICT, 'APPOINTMENT_OVERLAP', params?)`. Add the code to `messages.ts` first. The text of Nest's own exceptions (`NotFoundException('...')`) never reaches the client; only their status does.
+- Validation messages come from the rule's name. For a special message, pass a key: `@Matches(/.../, { message: 'SOME_KEY' satisfies MessageKey })`.
+- Database errors are mapped in `ERROR_CODES` as a safety net with a general message. When the user needs to know what is duplicated, the service checks first and throws its own code.
+- 5xx and database errors are logged on the server. Query values are left out because they may be patient data, so keep TypeORM's `error` logging off and pass values as query parameters, never inside the SQL.
+
+## Translation
+
+- Every fixed text the server sends is a key in `src/i18n/messages.ts` with `ar` and `en`; a missing language does not compile. Never write such a text anywhere else.
+- The language comes from the `x-lang` header: `en` is English; missing or anything else is Arabic.
+- Services do not know the language: they throw or return keys. For a text that is not an error, the controller takes `@ReqLang() lang: Lang` and calls `translate(lang, key, params)`.
+- Placeholders are `{name}`. Word Arabic so that a number needs no plural form.
+- Clinic data shown on the website is stored in both languages (owner's decision), in two columns per field: `name_ar` (`not null`) and `name_en` (nullable). No translations table.
+  - Both languages: clinic and branch name and address, doctor name and specialty, service name and description.
+  - One language: internal data, such as patient names, doctor's notes and expenses.
+  - The website shows the `x-lang` language, and the Arabic text when the English is missing.
+
+## SOLID
+
+- **Single responsibility:** a class has one reason to change. Split by responsibility, not by line count.
+- **Open/closed:** when a second real variant appears, add a class instead of growing a `switch`. Do not build extension points for variants nobody asked for.
+- **Liskov:** a subtype honours its parent's whole contract. If an override would throw "not supported", do not inherit.
+- **Interface segregation:** callers depend only on the methods they use. No catch-all `BaseService` or `IRepository`. `BaseRepository` is the one agreed base class (owner's decision).
+- **Dependency inversion:** inject dependencies through the constructor; never `new` a service. Put an interface and injection token in front of external systems (payments, SMS, storage), not in front of every class.
+
+## OOP
+
+- Prefer composition to inheritance.
+- Keep state `private`, and `readonly` where possible. Change it through methods named after the business action (`cancel()`, not `setStatus('cancelled')`), so an object cannot reach an invalid state.
+- Providers are singletons: never keep request, user or clinic data in their fields.
+
+## Design patterns
+
+Use a pattern only for a problem that exists now, and name that problem when proposing it. If a plain function or class is enough, use that.
+
+- **Strategy:** several interchangeable versions of one rule.
+- **Adapter:** wrapping a third-party API.
+- **Factory:** creation that has real branching or invariants.
+- **Repository:** every table of clinic data, through `BaseRepository`, so clinic isolation is written once.
+- **Observer/events:** side effects that may fail without failing the main action.
+
+Nest already provides dependency injection, singletons, guards, pipes and interceptors. Do not reimplement them.
+
+## Before calling a task done
+
+- Run `npm run build`, `npm run lint`, `npm test` and `npm run test:e2e`, and report any failure as it is.
+- New business rules have unit tests, including the failure cases.
+- If a request breaks a rule here, say so and suggest the alternative before writing the code.

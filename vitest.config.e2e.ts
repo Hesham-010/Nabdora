@@ -1,0 +1,17 @@
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  resolve: { tsconfigPaths: true },
+  test: {
+    globals: true,
+    root: './',
+    include: ['**/*.e2e-spec.ts'],
+    globalSetup: './test/support/postgres.ts',
+    env: {
+      JWT_SECRET: 'test-only-secret-of-at-least-32-characters',
+      WEBSITE_URL: 'http://localhost:3001',
+      CORS_ORIGINS: 'http://localhost:3001',
+      SMTP_URL: '',
+    },
+  },
+});

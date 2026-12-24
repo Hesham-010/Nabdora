@@ -1,0 +1,73 @@
+import { HttpStatus, Injectable } from '@nestjs/common';
+import type { EntityManager } from 'typeorm';
+import type { ListQueryDto } from '../../database/list-query.dto.js';
+import { AppException } from '../../errors/app.exception.js';
+import type { Clinic } from '../clinic.entity.js';
+import { ClinicsRepository } from '../clinics.repository.js';
+
+export interface ClinicAccess {
+  mainClinicId: string;
+  /** What an account of this clinic may use: a branch, or a main clinic with its branches. */
+  clinicIds: string[];
+}
+
+@Injectable()
+export class ClinicsService {
+  constructor(private readonly clinics: ClinicsRepository) {}
+
+  /** Null when the clinic or its main clinic is disabled: its accounts cannot get in. */
+  async accessOf(clinicId: string): Promise<ClinicAccess | null> {
+    const family = await this.clinics.findFamily(clinicId);
+    const own = family.find(({ id }) => id === clinicId);
+    if (!own) return null;
+    const main = own.parentId
+      ? family.find(({ id }) => id === own.parentId)
+      : own;
+    if (!main || own.disabledAt || main.disabledAt) return null;
+    return {
+      mainClinicId: main.id,
+      clinicIds: family
+        .filter(({ id, parentId }) => id === clinicId || parentId === clinicId)
+        .map(({ id }) => id),
+    };
+  }
+
+  // shortcut: every id on every super admin request, use a flag instead of a list when there are thousands of clinics.
+  allIds(): Promise<string[]> {
+    return this.clinics.findAllIds();
+  }
+
+  /** The main clinic of a clinic in `clinicIds`. Another clinic answers as if it does not exist. */
+  async mainIdOf(clinicIds: string[], clinicId: string): Promise<string> {
+    const clinic = clinicIds.includes(clinicId)
+      ? await this.clinics.findById(clinicId)
+      : null;
+    if (!clinic) throw new AppException(HttpStatus.NOT_FOUND, 'NOT_FOUND');
+    return clinic.parentId ?? clinic.id;
+  }
+
+  listMain(query: ListQueryDto): Promise<[Clinic[], number]> {
+    return this.clinics.listMain(query);
+  }
+
+  createMain(
+    manager: EntityManager,
+    names: { nameAr: string; nameEn?: string },
+  ): Promise<Clinic> {
+    return this.clinics.insertMain(manager, names);
+  }
+
+  async disable(id: string): Promise<void> {
+    await this.setDisabledAt(id, new Date());
+  }
+
+  async enable(id: string): Promise<void> {
+    await this.setDisabledAt(id, null);
+  }
+
+  private async setDisabledAt(id: string, at: Date | null): Promise<void> {
+    if (!(await this.clinics.setDisabledAt(id, at))) {
+      throw new AppException(HttpStatus.NOT_FOUND, 'NOT_FOUND');
+    }
+  }
+}

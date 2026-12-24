@@ -1,0 +1,61 @@
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { type EntityManager, IsNull, Repository } from 'typeorm';
+import type { ListQueryDto } from '../database/list-query.dto.js';
+import { Clinic } from './clinic.entity.js';
+
+/** `clinics` is the tenant itself and has no clinic_id, so this does not extend `BaseRepository`. */
+@Injectable()
+export class ClinicsRepository {
+  constructor(
+    @InjectRepository(Clinic) private readonly repository: Repository<Clinic>,
+  ) {}
+
+  findById(id: string): Promise<Clinic | null> {
+    return this.repository.findOneBy({ id });
+  }
+
+  /** The clinic, its main clinic and its branches. */
+  findFamily(id: string): Promise<Clinic[]> {
+    return this.repository
+      .createQueryBuilder('clinic')
+      .where('clinic.id = :id', { id })
+      .orWhere('clinic.parentId = :id')
+      .orWhere(
+        'clinic.id = (SELECT own.parent_id FROM clinics own WHERE own.id = :id)',
+      )
+      .getMany();
+  }
+
+  async findAllIds(): Promise<string[]> {
+    const rows = await this.repository.find({ select: { id: true } });
+    return rows.map(({ id }) => id);
+  }
+
+  /** Main clinics, newest first. For the super admin only. */
+  listMain({ page, limit }: ListQueryDto): Promise<[Clinic[], number]> {
+    return this.repository.findAndCount({
+      where: { parentId: IsNull() },
+      order: { createdAt: 'DESC', id: 'ASC' },
+      take: limit,
+      skip: (page - 1) * limit,
+    });
+  }
+
+  async insertMain(
+    manager: EntityManager,
+    names: { nameAr: string; nameEn?: string },
+  ): Promise<Clinic> {
+    const clinic = manager.create(Clinic, names);
+    await manager.insert(Clinic, clinic);
+    return clinic;
+  }
+
+  async setDisabledAt(id: string, disabledAt: Date | null): Promise<boolean> {
+    const { affected } = await this.repository.update(
+      { id, parentId: IsNull() },
+      { disabledAt },
+    );
+    return affected === 1;
+  }
+}

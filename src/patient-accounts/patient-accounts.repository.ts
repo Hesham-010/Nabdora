@@ -1,0 +1,42 @@
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { PatientAccount } from './patient-account.entity.js';
+
+/** Accounts belong to no clinic, so this does not extend `BaseRepository`. */
+@Injectable()
+export class PatientAccountsRepository {
+  constructor(
+    @InjectRepository(PatientAccount)
+    private readonly repository: Repository<PatientAccount>,
+  ) {}
+
+  findById(id: string): Promise<PatientAccount | null> {
+    return this.repository.findOneBy({ id });
+  }
+
+  findByEmail(email: string): Promise<PatientAccount | null> {
+    return this.repository.findOneBy({ email });
+  }
+
+  async insert(
+    data: Pick<PatientAccount, 'name' | 'email' | 'passwordHash'>,
+  ): Promise<PatientAccount> {
+    const account = this.repository.create(data);
+    await this.repository.insert(account);
+    return account;
+  }
+
+  async setPassword(id: string, passwordHash: string): Promise<void> {
+    await this.repository.update({ id }, { passwordHash });
+  }
+
+  /** Only while `email` is still the account's address. */
+  async markVerified(id: string, email: string): Promise<boolean> {
+    const { affected } = await this.repository.update(
+      { id, email },
+      { emailVerifiedAt: new Date() },
+    );
+    return affected === 1;
+  }
+}

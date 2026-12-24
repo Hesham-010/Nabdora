@@ -1,0 +1,293 @@
+export type Lang = 'ar' | 'en';
+
+/**
+ * Every text the server sends, in both languages. `{name}` is a placeholder.
+ * Error keys are also the `code` the client receives, so never rename one.
+ * `validation.*` keys are class-validator rule names; {0}, {1} are the rule's arguments.
+ */
+export const messages = {
+  BAD_REQUEST: {
+    ar: 'الطلب غير صالح. راجع البيانات المرسلة.',
+    en: 'The request is not valid. Check the data you sent.',
+  },
+  VALIDATION_ERROR: {
+    ar: 'بعض البيانات غير صحيحة. راجع الحقول الموضحة.',
+    en: 'Some of the data is not valid. Check the listed fields.',
+  },
+  INVALID_DATA: {
+    ar: 'لا يمكن حفظ هذه البيانات لأن إحدى القيم غير مقبولة.',
+    en: 'This data cannot be used because one of the values is not accepted.',
+  },
+  UNAUTHORIZED: {
+    ar: 'يجب تسجيل الدخول أولًا.',
+    en: 'You need to sign in first.',
+  },
+  FORBIDDEN: {
+    ar: 'ليس لديك صلاحية لتنفيذ هذا الإجراء.',
+    en: 'You do not have permission to do this.',
+  },
+  NOT_FOUND: {
+    ar: 'العنصر المطلوب غير موجود.',
+    en: 'The requested item was not found.',
+  },
+  METHOD_NOT_ALLOWED: {
+    ar: 'هذه العملية غير متاحة على هذا الرابط.',
+    en: 'This method is not allowed on this URL.',
+  },
+  CONFLICT: {
+    ar: 'هذه البيانات تتعارض مع بيانات موجودة.',
+    en: 'This data conflicts with existing data.',
+  },
+  ALREADY_EXISTS: {
+    ar: 'هذه البيانات مسجلة من قبل.',
+    en: 'This data already exists.',
+  },
+  RECORD_IN_USE: {
+    ar: 'لا يمكن الحذف لأن هناك بيانات أخرى مرتبطة بهذا العنصر.',
+    en: 'This item cannot be deleted because other data is linked to it.',
+  },
+  REFERENCE_NOT_FOUND: {
+    ar: 'أحد العناصر المرتبطة بهذه البيانات غير موجود.',
+    en: 'An item this data is linked to does not exist.',
+  },
+  PAYLOAD_TOO_LARGE: {
+    ar: 'حجم البيانات المرسلة أكبر من المسموح.',
+    en: 'The data you sent is too large.',
+  },
+  UNSUPPORTED_MEDIA_TYPE: {
+    ar: 'نوع البيانات المرسلة غير مدعوم.',
+    en: 'This type of data is not supported.',
+  },
+  TOO_MANY_REQUESTS: {
+    ar: 'عدد المحاولات كبير. انتظر قليلًا ثم حاول مرة أخرى.',
+    en: 'Too many requests. Wait a little, then try again.',
+  },
+  INTERNAL_ERROR: {
+    ar: 'حدث خطأ غير متوقع. حاول مرة أخرى لاحقًا.',
+    en: 'Something went wrong. Try again later.',
+  },
+  SERVICE_UNAVAILABLE: {
+    ar: 'الخدمة غير متاحة الآن. حاول مرة أخرى بعد قليل.',
+    en: 'The service is not available right now. Try again shortly.',
+  },
+
+  INVALID_CREDENTIALS: {
+    ar: 'بيانات الدخول غير صحيحة.',
+    en: 'The sign-in details are not correct.',
+  },
+  PASSWORD_CHANGE_REQUIRED: {
+    ar: 'يجب تغيير كلمة المرور المؤقتة أولًا.',
+    en: 'You need to change your temporary password first.',
+  },
+  WRONG_CURRENT_PASSWORD: {
+    ar: 'كلمة المرور الحالية غير صحيحة.',
+    en: 'The current password is not correct.',
+  },
+  SAME_PASSWORD: {
+    ar: 'يجب أن تختلف كلمة المرور الجديدة عن الحالية.',
+    en: 'The new password must be different from the current one.',
+  },
+  PHONE_TAKEN: {
+    ar: 'رقم الهاتف مسجل لحساب آخر.',
+    en: 'This phone number belongs to another account.',
+  },
+  EMAIL_TAKEN: {
+    ar: 'البريد الإلكتروني مسجل من قبل. سجل الدخول أو استعد كلمة المرور.',
+    en: 'This email is already registered. Sign in or reset your password.',
+  },
+  EMAIL_UNVERIFIED: {
+    ar: 'يجب تأكيد البريد الإلكتروني أولًا.',
+    en: 'You need to confirm your email address first.',
+  },
+  EMAIL_ALREADY_VERIFIED: {
+    ar: 'تم تأكيد البريد الإلكتروني من قبل.',
+    en: 'This email address is already confirmed.',
+  },
+  INVALID_LINK: {
+    ar: 'الرابط غير صالح أو انتهت مدته. اطلب رابطًا جديدًا.',
+    en: 'The link is not valid or has expired. Ask for a new one.',
+  },
+  ROLE_ABOVE_YOURS: {
+    ar: 'لا يمكنك إدارة دور أو حساب صلاحياته أعلى من صلاحياتك.',
+    en: 'You cannot manage a role or an account with more permissions than yours.',
+  },
+  ROLE_NAME_TAKEN: {
+    ar: 'يوجد دور آخر بنفس الاسم.',
+    en: 'Another role has this name.',
+  },
+  OWNER_ROLE_FIXED: {
+    ar: 'لا يمكن تعديل دور صاحب العيادة أو حذفه.',
+    en: 'The owner role cannot be changed or deleted.',
+  },
+  OWNER_NEEDS_MAIN_CLINIC: {
+    ar: 'حساب صاحب العيادة يجب أن يكون على العيادة الرئيسية.',
+    en: 'An owner account must belong to the main clinic.',
+  },
+  LAST_OWNER: {
+    ar: 'يجب أن يبقى للعيادة صاحب حساب واحد نشط على الأقل.',
+    en: 'The clinic must keep at least one active owner.',
+  },
+  CANNOT_CHANGE_SELF: {
+    ar: 'لا يمكنك تنفيذ هذا الإجراء على حسابك.',
+    en: 'You cannot do this to your own account.',
+  },
+
+  // Names of the roles a new clinic starts with.
+  'role.owner': { ar: 'صاحب العيادة', en: 'Owner' },
+  'role.manager': { ar: 'مدير', en: 'Manager' },
+  'role.doctor': { ar: 'طبيب', en: 'Doctor' },
+  'role.receptionist': { ar: 'استقبال', en: 'Receptionist' },
+  'role.accountant': { ar: 'محاسب', en: 'Accountant' },
+
+  'email.verify.subject': {
+    ar: 'تأكيد البريد الإلكتروني',
+    en: 'Confirm your email address',
+  },
+  'email.verify.body': {
+    ar: 'لتأكيد بريدك الإلكتروني افتح الرابط التالي. الرابط صالح لمدة 24 ساعة. إذا لم تنشئ حسابًا فتجاهل هذه الرسالة.',
+    en: 'Open the link below to confirm your email address. It works for 24 hours. If you did not create an account, ignore this email.',
+  },
+  'email.reset.subject': {
+    ar: 'استعادة كلمة المرور',
+    en: 'Reset your password',
+  },
+  'email.reset.body': {
+    ar: 'لاختيار كلمة مرور جديدة افتح الرابط التالي. الرابط صالح لمدة ساعة واحدة. إذا لم تطلب ذلك فتجاهل هذه الرسالة.',
+    en: 'Open the link below to choose a new password. It works for one hour. If you did not ask for this, ignore this email.',
+  },
+
+  // Used for any rule that has no message below.
+  'validation.invalid': {
+    ar: 'القيمة غير صحيحة.',
+    en: 'The value is not valid.',
+  },
+  'validation.whitelistValidation': {
+    ar: 'هذا الحقل غير مسموح به.',
+    en: 'This field is not allowed.',
+  },
+  'validation.isDefined': {
+    ar: 'هذا الحقل مطلوب.',
+    en: 'This field is required.',
+  },
+  'validation.isNotEmpty': {
+    ar: 'هذا الحقل مطلوب.',
+    en: 'This field is required.',
+  },
+  'validation.isString': {
+    ar: 'يجب أن تكون القيمة نصًا.',
+    en: 'The value must be text.',
+  },
+  'validation.isBoolean': {
+    ar: 'يجب أن تكون القيمة true أو false.',
+    en: 'The value must be true or false.',
+  },
+  'validation.isNumber': {
+    ar: 'يجب أن تكون القيمة رقمًا.',
+    en: 'The value must be a number.',
+  },
+  'validation.isInt': {
+    ar: 'يجب أن تكون القيمة رقمًا صحيحًا بدون كسور.',
+    en: 'The value must be a whole number.',
+  },
+  'validation.isPositive': {
+    ar: 'يجب أن تكون القيمة أكبر من صفر.',
+    en: 'The value must be greater than zero.',
+  },
+  'validation.min': {
+    ar: 'أقل قيمة مسموحة هي {0}.',
+    en: 'The lowest allowed value is {0}.',
+  },
+  'validation.max': {
+    ar: 'أكبر قيمة مسموحة هي {0}.',
+    en: 'The highest allowed value is {0}.',
+  },
+  'validation.minLength': {
+    ar: 'الحد الأدنى لعدد الأحرف هو {0}.',
+    en: 'The minimum number of characters is {0}.',
+  },
+  'validation.maxLength': {
+    ar: 'الحد الأقصى لعدد الأحرف هو {0}.',
+    en: 'The maximum number of characters is {0}.',
+  },
+  'validation.isLength': {
+    ar: 'عدد الأحرف خارج الحد المسموح.',
+    en: 'The number of characters is outside the allowed range.',
+  },
+  'validation.isIn': {
+    ar: 'القيم المسموحة هي: {0}.',
+    en: 'The allowed values are: {0}.',
+  },
+  'validation.isEnum': {
+    ar: 'القيم المسموحة هي: {1}.',
+    en: 'The allowed values are: {1}.',
+  },
+  'validation.isUuid': {
+    ar: 'المعرّف غير صحيح.',
+    en: 'The id is not valid.',
+  },
+  'validation.isEmail': {
+    ar: 'البريد الإلكتروني غير صحيح.',
+    en: 'The email address is not valid.',
+  },
+  'validation.isPhoneNumber': {
+    ar: 'رقم الهاتف غير صحيح.',
+    en: 'The phone number is not valid.',
+  },
+  'validation.isMobilePhone': {
+    ar: 'رقم الهاتف غير صحيح.',
+    en: 'The phone number is not valid.',
+  },
+  'validation.isUrl': {
+    ar: 'الرابط غير صحيح.',
+    en: 'The URL is not valid.',
+  },
+  'validation.isDate': {
+    ar: 'التاريخ غير صحيح.',
+    en: 'The date is not valid.',
+  },
+  'validation.isDateString': {
+    ar: 'التاريخ غير صحيح.',
+    en: 'The date is not valid.',
+  },
+  'validation.isIso8601': {
+    ar: 'التاريخ غير صحيح.',
+    en: 'The date is not valid.',
+  },
+  'validation.isArray': {
+    ar: 'يجب أن تكون القيمة قائمة.',
+    en: 'The value must be a list.',
+  },
+  'validation.arrayNotEmpty': {
+    ar: 'يجب إضافة عنصر واحد على الأقل.',
+    en: 'Add at least one item.',
+  },
+  'validation.arrayMinSize': {
+    ar: 'الحد الأدنى لعدد العناصر هو {0}.',
+    en: 'The minimum number of items is {0}.',
+  },
+  'validation.arrayMaxSize': {
+    ar: 'الحد الأقصى لعدد العناصر هو {0}.',
+    en: 'The maximum number of items is {0}.',
+  },
+  'validation.arrayUnique': {
+    ar: 'لا يمكن تكرار نفس العنصر.',
+    en: 'The same item cannot be repeated.',
+  },
+  'validation.isObject': {
+    ar: 'شكل البيانات غير صحيح.',
+    en: 'The data has the wrong structure.',
+  },
+  'validation.nestedValidation': {
+    ar: 'شكل البيانات غير صحيح.',
+    en: 'The data has the wrong structure.',
+  },
+} satisfies Record<string, Record<Lang, string>>;
+
+export type MessageKey = keyof typeof messages;
+export type ErrorCode = Exclude<
+  MessageKey,
+  `${'validation' | 'role' | 'email'}.${string}`
+>;
+
+export const isMessageKey = (key: string): key is MessageKey =>
+  Object.hasOwn(messages, key);
