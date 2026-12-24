@@ -1840,6 +1840,190 @@
           ]
         },
         {
+          "name": "Notifications",
+          "item": [
+            {
+              "name": "Register push device",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"token\": \"<firebase-token>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/website/notifications/push-device",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "website",
+                    "notifications",
+                    "push-device"
+                  ]
+                },
+                "description": "بيربط الجهاز الحالي بالحساب عشان يستقبل push، لحد ما يسجل خروج. ابعته بعد الدخول وعند كل فتح للتطبيق، لأن Firebase بيغير التوكن. لمريض إيميله متأكد.\n\nأخطاء: 403 `EMAIL_UNVERIFIED`.\n\n- `token`: مطلوب، من Firebase SDK، بحد أقصى 4096 حرف."
+              },
+              "response": [
+                {
+                  "name": "204 Success",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"token\": \"<firebase-token>\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/website/notifications/push-device",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "website",
+                        "notifications",
+                        "push-device"
+                      ]
+                    }
+                  },
+                  "status": "No Content",
+                  "code": 204,
+                  "_postman_previewlanguage": "json",
+                  "header": [],
+                  "cookie": [],
+                  "body": ""
+                },
+                {
+                  "name": "400 VALIDATION_ERROR",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/website/notifications/push-device",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "website",
+                        "notifications",
+                        "push-device"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 400,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"بعض البيانات غير صحيحة. راجع الحقول الموضحة.\",\n  \"errors\": [\n    {\n      \"field\": \"token\",\n      \"code\": \"maxLength\",\n      \"message\": \"الحد الأقصى لعدد الأحرف هو 4096.\"\n    },\n    {\n      \"field\": \"token\",\n      \"code\": \"isNotEmpty\",\n      \"message\": \"هذا الحقل مطلوب.\"\n    },\n    {\n      \"field\": \"token\",\n      \"code\": \"isString\",\n      \"message\": \"يجب أن تكون القيمة نصًا.\"\n    }\n  ]\n}"
+                },
+                {
+                  "name": "403 EMAIL_UNVERIFIED",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"token\": \"<firebase-token>\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/website/notifications/push-device",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "website",
+                        "notifications",
+                        "push-device"
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"EMAIL_UNVERIFIED\",\n  \"message\": \"يجب تأكيد البريد الإلكتروني أولًا.\",\n  \"errors\": []\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "name": "General",
           "item": [
             {
@@ -3613,6 +3797,894 @@
                   ],
                   "cookie": [],
                   "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Platform notifications (super admin)",
+          "item": [
+            {
+              "name": "Get notification settings",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/platform/notifications/settings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "platform",
+                    "notifications",
+                    "settings"
+                  ]
+                },
+                "description": "كل مفاتيح الإشعارات في السيستم. الصلاحية: `platform.viewNotifications`.\n\n- `channels`: القناة كلها. `provider` هي الخدمة اللي بتبعت: `null` يعني القناة مش متظبطة على السيرفر، و`log` في الإيميل يعني الرسالة بتتكتب في الـ log ومش بتتبعت فعلًا.\n- `types`: كل نوع إشعار على كل قناة. النوع يتبعت لو مفتاحه ومفتاح القناة شغالين.\n- `required`: بيتبعت دايمًا وما يتقفلش."
+              },
+              "response": [
+                {
+                  "name": "200 Success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/platform/notifications/settings",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "platform",
+                        "notifications",
+                        "settings"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": {\n    \"channels\": [\n      {\n        \"channel\": \"email\",\n        \"enabled\": true,\n        \"provider\": \"smtp\"\n      },\n      {\n        \"channel\": \"sms\",\n        \"enabled\": false,\n        \"provider\": \"twilio\"\n      },\n      {\n        \"channel\": \"push\",\n        \"enabled\": true,\n        \"provider\": \"firebase\"\n      }\n    ],\n    \"types\": [\n      {\n        \"type\": \"emailVerification\",\n        \"required\": true,\n        \"channels\": [\n          {\n            \"channel\": \"email\",\n            \"enabled\": true\n          }\n        ]\n      },\n      {\n        \"type\": \"passwordReset\",\n        \"required\": true,\n        \"channels\": [\n          {\n            \"channel\": \"email\",\n            \"enabled\": true\n          }\n        ]\n      },\n      {\n        \"type\": \"test\",\n        \"required\": true,\n        \"channels\": [\n          {\n            \"channel\": \"email\",\n            \"enabled\": true\n          },\n          {\n            \"channel\": \"sms\",\n            \"enabled\": true\n          },\n          {\n            \"channel\": \"push\",\n            \"enabled\": true\n          }\n        ]\n      }\n    ]\n  }\n}"
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/platform/notifications/settings",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "platform",
+                        "notifications",
+                        "settings"
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Change notification setting",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"channel\": \"sms\",\n  \"enabled\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/platform/notifications/settings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "platform",
+                    "notifications",
+                    "settings"
+                  ]
+                },
+                "description": "بيشغل أو يقفل قناة كاملة، أو نوع واحد على قناة، وبيرجع كل الإعدادات. قفل القناة بيوقف كمان الرسايل المستنية. الصلاحية: `platform.updateNotifications`.\n\n- `channel`: مطلوب، `email` أو `sms` أو `push`.\n- `enabled`: مطلوب، `true` أو `false`.\n- `type`: اختياري، `emailVerification` أو `passwordReset` أو `test`. من غيره التغيير على القناة كلها.\n\nأخطاء: 400 `NOTIFICATION_CHANNEL_NOT_SUPPORTED`، 409 `NOTIFICATION_REQUIRED`، 409 `NOTIFICATION_CHANNEL_NOT_CONFIGURED`."
+              },
+              "response": [
+                {
+                  "name": "200 Success",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"channel\": \"sms\",\n  \"enabled\": true\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/platform/notifications/settings",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "platform",
+                        "notifications",
+                        "settings"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": {\n    \"channels\": [\n      {\n        \"channel\": \"email\",\n        \"enabled\": true,\n        \"provider\": \"smtp\"\n      },\n      {\n        \"channel\": \"sms\",\n        \"enabled\": true,\n        \"provider\": \"twilio\"\n      },\n      {\n        \"channel\": \"push\",\n        \"enabled\": true,\n        \"provider\": \"firebase\"\n      }\n    ],\n    \"types\": [\n      {\n        \"type\": \"emailVerification\",\n        \"required\": true,\n        \"channels\": [\n          {\n            \"channel\": \"email\",\n            \"enabled\": true\n          }\n        ]\n      },\n      {\n        \"type\": \"passwordReset\",\n        \"required\": true,\n        \"channels\": [\n          {\n            \"channel\": \"email\",\n            \"enabled\": true\n          }\n        ]\n      },\n      {\n        \"type\": \"test\",\n        \"required\": true,\n        \"channels\": [\n          {\n            \"channel\": \"email\",\n            \"enabled\": true\n          },\n          {\n            \"channel\": \"sms\",\n            \"enabled\": true\n          },\n          {\n            \"channel\": \"push\",\n            \"enabled\": true\n          }\n        ]\n      }\n    ]\n  }\n}"
+                },
+                {
+                  "name": "400 VALIDATION_ERROR",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/platform/notifications/settings",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "platform",
+                        "notifications",
+                        "settings"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 400,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"بعض البيانات غير صحيحة. راجع الحقول الموضحة.\",\n  \"errors\": [\n    {\n      \"field\": \"channel\",\n      \"code\": \"isIn\",\n      \"message\": \"القيم المسموحة هي: email, sms, push.\"\n    },\n    {\n      \"field\": \"enabled\",\n      \"code\": \"isBoolean\",\n      \"message\": \"يجب أن تكون القيمة true أو false.\"\n    }\n  ]\n}"
+                },
+                {
+                  "name": "400 NOTIFICATION_CHANNEL_NOT_SUPPORTED",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"type\": \"passwordReset\",\n  \"channel\": \"sms\",\n  \"enabled\": true\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/platform/notifications/settings",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "platform",
+                        "notifications",
+                        "settings"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 400,\n  \"code\": \"NOTIFICATION_CHANNEL_NOT_SUPPORTED\",\n  \"message\": \"هذا الإشعار لا يُرسل عبر هذه القناة.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "409 NOTIFICATION_REQUIRED",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"type\": \"passwordReset\",\n  \"channel\": \"email\",\n  \"enabled\": false\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/platform/notifications/settings",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "platform",
+                        "notifications",
+                        "settings"
+                      ]
+                    }
+                  },
+                  "status": "Conflict",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 409,\n  \"code\": \"NOTIFICATION_REQUIRED\",\n  \"message\": \"هذا الإشعار أساسي ولا يمكن إيقافه.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "409 NOTIFICATION_CHANNEL_NOT_CONFIGURED",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"channel\": \"sms\",\n  \"enabled\": true\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/platform/notifications/settings",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "platform",
+                        "notifications",
+                        "settings"
+                      ]
+                    }
+                  },
+                  "status": "Conflict",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 409,\n  \"code\": \"NOTIFICATION_CHANNEL_NOT_CONFIGURED\",\n  \"message\": \"لا يمكن تشغيل هذه القناة قبل إضافة إعدادات مزود الخدمة على السيرفر.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Send test notification",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"channel\": \"email\",\n  \"email\": \"admin@example.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/platform/notifications/test",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "platform",
+                    "notifications",
+                    "test"
+                  ]
+                },
+                "description": "بيبعت رسالة تجريبية حقيقية، حتى لو القناة مقفولة، والنتيجة تظهر في List notification deliveries. الـ SMS بيتحسب بفلوس على حساب Twilio. بحد أقصى 3 لنفس العنوان كل 15 دقيقة. الصلاحية: `platform.updateNotifications`.\n\n- `channel`: مطلوب، `email` أو `sms` أو `push`.\n- `email`: مطلوب مع `email`.\n- `phone`: مطلوب مع `sms`.\n- الـ `push` بيروح لأجهزة حسابك المسجلة بـ Register push device.\n\nأخطاء: 409 `NOTIFICATION_NOT_SENT`."
+              },
+              "response": [
+                {
+                  "name": "204 Success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"channel\": \"email\",\n  \"email\": \"admin@example.com\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/platform/notifications/test",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "platform",
+                        "notifications",
+                        "test"
+                      ]
+                    }
+                  },
+                  "status": "No Content",
+                  "code": 204,
+                  "_postman_previewlanguage": "json",
+                  "header": [],
+                  "cookie": [],
+                  "body": ""
+                },
+                {
+                  "name": "400 VALIDATION_ERROR",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"channel\": \"email\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/platform/notifications/test",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "platform",
+                        "notifications",
+                        "test"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 400,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"بعض البيانات غير صحيحة. راجع الحقول الموضحة.\",\n  \"errors\": [\n    {\n      \"field\": \"email\",\n      \"code\": \"isEmail\",\n      \"message\": \"البريد الإلكتروني غير صحيح.\"\n    }\n  ]\n}"
+                },
+                {
+                  "name": "409 NOTIFICATION_NOT_SENT",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"channel\": \"push\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/platform/notifications/test",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "platform",
+                        "notifications",
+                        "test"
+                      ]
+                    }
+                  },
+                  "status": "Conflict",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 409,\n  \"code\": \"NOTIFICATION_NOT_SENT\",\n  \"message\": \"لم تُرسل الرسالة. تأكد من إعداد القناة، ومن وجود جهاز مسجل لإشعارات الهاتف والمتصفح.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "List notification deliveries",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/platform/notifications/deliveries?page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "platform",
+                    "notifications",
+                    "deliveries"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "رقم الصفحة، من 1 إلى 10000. الافتراضي 1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "عدد العناصر، من 1 إلى 100. الافتراضي 20"
+                    },
+                    {
+                      "key": "channel",
+                      "value": "sms",
+                      "description": "اختياري: email أو sms أو push",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "failed",
+                      "description": "اختياري: queued أو sending أو retrying أو sent أو failed أو expired أو cancelled",
+                      "disabled": true
+                    },
+                    {
+                      "key": "type",
+                      "value": "test",
+                      "description": "اختياري: نوع الإشعار",
+                      "disabled": true
+                    },
+                    {
+                      "key": "clinicId",
+                      "value": "{{clinicId}}",
+                      "description": "اختياري: id العيادة",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "سجل الإرسال، الأحدث أولًا، من غير العنوان ولا نص الرسالة. الصلاحية: `platform.viewNotifications`.\n\n- `sent`: المزود استلم الرسالة.\n- `retrying`: فشلت وهتتعاد كل دقيقة، لحد 10 مرات.\n- `sending` في الـ SMS لو فضلت كده: ممكن تكون وصلت، وما بتتبعتش تاني.\n- `cancelled`: القناة أو النوع اتقفل وهي مستنية.\n- `clinicId`: ‏`null` لرسايل الحساب نفسه.\n\nالكود بيقبل `search` و`sort` هنا من غير خطأ، لكن مالهمش أي تأثير على النتيجة، عشان كده مش مضافين."
+              },
+              "response": [
+                {
+                  "name": "200 Success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/platform/notifications/deliveries?page=1&limit=20",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "platform",
+                        "notifications",
+                        "deliveries"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "1",
+                          "description": "رقم الصفحة، من 1 إلى 10000. الافتراضي 1"
+                        },
+                        {
+                          "key": "limit",
+                          "value": "20",
+                          "description": "عدد العناصر، من 1 إلى 100. الافتراضي 20"
+                        },
+                        {
+                          "key": "channel",
+                          "value": "sms",
+                          "description": "اختياري: email أو sms أو push",
+                          "disabled": true
+                        },
+                        {
+                          "key": "status",
+                          "value": "failed",
+                          "description": "اختياري: queued أو sending أو retrying أو sent أو failed أو expired أو cancelled",
+                          "disabled": true
+                        },
+                        {
+                          "key": "type",
+                          "value": "test",
+                          "description": "اختياري: نوع الإشعار",
+                          "disabled": true
+                        },
+                        {
+                          "key": "clinicId",
+                          "value": "{{clinicId}}",
+                          "description": "اختياري: id العيادة",
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": [\n    {\n      \"id\": \"a95179f6-4ac9-41de-b637-3da1a74b37e2\",\n      \"clinicId\": null,\n      \"accountId\": \"8ebf558b-eb59-4f4a-a8aa-1507a7c73c7a\",\n      \"type\": \"emailVerification\",\n      \"channel\": \"email\",\n      \"status\": \"sent\",\n      \"attempts\": 1,\n      \"errorCode\": null,\n      \"createdAt\": \"2026-12-24T19:54:14.681Z\",\n      \"sentAt\": \"2026-12-24T19:54:14.685Z\"\n    },\n    {\n      \"id\": \"58ce3e0c-2460-494d-9834-749bacbc8724\",\n      \"clinicId\": null,\n      \"accountId\": \"d367af57-7486-437d-b517-57420b0557d9\",\n      \"type\": \"test\",\n      \"channel\": \"push\",\n      \"status\": \"retrying\",\n      \"attempts\": 1,\n      \"errorCode\": \"GOOGLE_SIGN_IN_400\",\n      \"createdAt\": \"2026-12-24T19:54:14.259Z\",\n      \"sentAt\": null\n    },\n    {\n      \"id\": \"5c55ac9d-365d-4157-bd39-a3885d4290b0\",\n      \"clinicId\": null,\n      \"accountId\": \"d367af57-7486-437d-b517-57420b0557d9\",\n      \"type\": \"test\",\n      \"channel\": \"sms\",\n      \"status\": \"sent\",\n      \"attempts\": 1,\n      \"errorCode\": null,\n      \"createdAt\": \"2026-12-24T19:54:14.237Z\",\n      \"sentAt\": \"2026-12-24T19:54:14.246Z\"\n    },\n    {\n      \"id\": \"a3b0bb00-9e8f-4e56-b589-077d8b4c9fce\",\n      \"clinicId\": null,\n      \"accountId\": \"d367af57-7486-437d-b517-57420b0557d9\",\n      \"type\": \"test\",\n      \"channel\": \"email\",\n      \"status\": \"sent\",\n      \"attempts\": 1,\n      \"errorCode\": null,\n      \"createdAt\": \"2026-12-24T19:54:14.170Z\",\n      \"sentAt\": \"2026-12-24T19:54:14.190Z\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 20,\n    \"total\": 4\n  }\n}"
+                },
+                {
+                  "name": "400 VALIDATION_ERROR",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/platform/notifications/deliveries?status=x",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "platform",
+                        "notifications",
+                        "deliveries"
+                      ],
+                      "query": [
+                        {
+                          "key": "status",
+                          "value": "x"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 400,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"بعض البيانات غير صحيحة. راجع الحقول الموضحة.\",\n  \"errors\": [\n    {\n      \"field\": \"status\",\n      \"code\": \"isIn\",\n      \"message\": \"القيم المسموحة هي: queued, sending, retrying, sent, failed, expired, cancelled.\"\n    }\n  ]\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Notifications",
+          "item": [
+            {
+              "name": "Register push device",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"token\": \"<firebase-token>\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/notifications/push-device",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "notifications",
+                    "push-device"
+                  ]
+                },
+                "description": "بيربط الجهاز الحالي بالحساب عشان يستقبل push، لحد ما يسجل خروج. ابعته بعد الدخول وعند كل فتح للتطبيق، لأن Firebase بيغير التوكن. لأي مستخدم داخل.\n\n- `token`: مطلوب، من Firebase SDK، بحد أقصى 4096 حرف."
+              },
+              "response": [
+                {
+                  "name": "204 Success",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"token\": \"<firebase-token>\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/notifications/push-device",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "notifications",
+                        "push-device"
+                      ]
+                    }
+                  },
+                  "status": "No Content",
+                  "code": 204,
+                  "_postman_previewlanguage": "json",
+                  "header": [],
+                  "cookie": [],
+                  "body": ""
+                },
+                {
+                  "name": "400 VALIDATION_ERROR",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/notifications/push-device",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "notifications",
+                        "push-device"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 400,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"بعض البيانات غير صحيحة. راجع الحقول الموضحة.\",\n  \"errors\": [\n    {\n      \"field\": \"token\",\n      \"code\": \"maxLength\",\n      \"message\": \"الحد الأقصى لعدد الأحرف هو 4096.\"\n    },\n    {\n      \"field\": \"token\",\n      \"code\": \"isNotEmpty\",\n      \"message\": \"هذا الحقل مطلوب.\"\n    },\n    {\n      \"field\": \"token\",\n      \"code\": \"isString\",\n      \"message\": \"يجب أن تكون القيمة نصًا.\"\n    }\n  ]\n}"
                 }
               ]
             }

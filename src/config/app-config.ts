@@ -1,9 +1,12 @@
+import { createPrivateKey } from 'node:crypto';
 import { plainToInstance, Transform, Type } from 'class-transformer';
 import {
   IsBoolean,
   IsIn,
   IsInt,
   IsNotEmpty,
+  IsObject,
+  IsOptional,
   IsUrl,
   Matches,
   Max,
@@ -15,6 +18,29 @@ import {
 
 const withoutDatabaseUrl = ValidateIf((c: AppConfig) => !c.DATABASE_URL);
 const inProduction = ValidateIf((c: AppConfig) => c.NODE_ENV === 'production');
+
+export interface FirebaseAccount {
+  projectId: string;
+  clientEmail: string;
+  privateKey: string;
+}
+
+/** Null when it is not a usable key file, which the rule below then refuses. */
+function parseFirebaseAccount(json: string): FirebaseAccount | null {
+  try {
+    const {
+      project_id: projectId,
+      client_email: clientEmail,
+      private_key: privateKey,
+    } = JSON.parse(json) as Record<string, string>;
+    createPrivateKey(privateKey);
+    return projectId && clientEmail
+      ? { projectId, clientEmail, privateKey }
+      : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Every setting of the server, named as in `.env`. A field without a default is
@@ -118,12 +144,42 @@ export class AppConfig {
   @inProduction
   @IsNotEmpty({ message: 'MAIL_FROM is required in production' })
   MAIL_FROM?: string;
+
+  @Transform(({ value }) => parseFirebaseAccount(String(value)))
+  @ValidateIf((c: AppConfig) => c.FIREBASE_SERVICE_ACCOUNT !== undefined)
+  @IsObject({
+    message:
+      'FIREBASE_SERVICE_ACCOUNT must be the whole JSON key file of a Firebase service account, between single quotes',
+  })
+  FIREBASE_SERVICE_ACCOUNT?: FirebaseAccount;
+
+  @ValidateIf((c: AppConfig) => c.TWILIO_ACCOUNT_SID !== undefined)
+  @Matches(/^AC[0-9a-f]{32}$/i, {
+    message: 'TWILIO_ACCOUNT_SID must be AC and 32 letters and digits',
+  })
+  TWILIO_ACCOUNT_SID?: string;
+
+  @IsOptional()
+  @IsNotEmpty()
+  TWILIO_AUTH_TOKEN?: string;
+
+  @ValidateIf((c: AppConfig) => c.TWILIO_FROM !== undefined)
+  @Matches(/^(\+[1-9]\d{6,14}|(?=.*[a-z])[a-z\d ]{1,11})$/i, {
+    message:
+      'TWILIO_FROM must be a Twilio number like +15551234567, or a sender name of up to 11 English letters and digits',
+  })
+  TWILIO_FROM?: string;
 }
+
+/** What `.env` holds until the owner puts the real value. */
+const PLACEHOLDER = 'change-me';
 
 /** Throws one error naming every missing or wrong variable, never its value. */
 export function readConfig(env: Record<string, string | undefined>): AppConfig {
-  // An empty variable counts as a missing one.
-  const set = Object.fromEntries(Object.entries(env).filter(([, v]) => v));
+  // An empty variable, or one nobody filled in yet, counts as a missing one.
+  const set = Object.fromEntries(
+    Object.entries(env).filter(([, v]) => v && v !== PLACEHOLDER),
+  );
   const config = plainToInstance(AppConfig, set);
   // whitelist: drops the machine's other variables.
   const errors = validateSync(config, { whitelist: true });

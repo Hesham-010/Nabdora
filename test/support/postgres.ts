@@ -49,7 +49,11 @@ export default async function setup() {
   process.env.DATABASE_URL = url;
 
   const client = await new DataSource({ type: 'postgres', url }).initialize();
-  for (const file of ['001_search_normalize.sql', '002_auth.sql']) {
+  for (const file of [
+    '001_search_normalize.sql',
+    '002_auth.sql',
+    '003_notifications.sql',
+  ]) {
     await client.query(readFileSync(join(root, 'database', file), 'utf8'));
   }
   await client.destroy();

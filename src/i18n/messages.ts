@@ -131,6 +131,22 @@ export const messages = {
     ar: 'لا يمكنك تنفيذ هذا الإجراء على حسابك.',
     en: 'You cannot do this to your own account.',
   },
+  NOTIFICATION_CHANNEL_NOT_SUPPORTED: {
+    ar: 'هذا الإشعار لا يُرسل عبر هذه القناة.',
+    en: 'This notification is not sent through this channel.',
+  },
+  NOTIFICATION_CHANNEL_NOT_CONFIGURED: {
+    ar: 'لا يمكن تشغيل هذه القناة قبل إضافة إعدادات مزود الخدمة على السيرفر.',
+    en: 'This channel cannot be switched on until its provider is set up on the server.',
+  },
+  NOTIFICATION_REQUIRED: {
+    ar: 'هذا الإشعار أساسي ولا يمكن إيقافه.',
+    en: 'This notification is essential and cannot be switched off.',
+  },
+  NOTIFICATION_NOT_SENT: {
+    ar: 'لم تُرسل الرسالة. تأكد من إعداد القناة، ومن وجود جهاز مسجل لإشعارات الهاتف والمتصفح.',
+    en: 'The message was not sent. Check that the channel is set up and, for push, that you have a registered device.',
+  },
 
   // Names of the roles a new clinic starts with.
   'role.owner': { ar: 'صاحب العيادة', en: 'Owner' },
@@ -139,21 +155,29 @@ export const messages = {
   'role.receptionist': { ar: 'استقبال', en: 'Receptionist' },
   'role.accountant': { ar: 'محاسب', en: 'Accountant' },
 
-  'email.verify.subject': {
+  'notification.emailVerification.title': {
     ar: 'تأكيد البريد الإلكتروني',
     en: 'Confirm your email address',
   },
-  'email.verify.body': {
+  'notification.emailVerification.body': {
     ar: 'لتأكيد بريدك الإلكتروني افتح الرابط التالي. الرابط صالح لمدة 24 ساعة. إذا لم تنشئ حسابًا فتجاهل هذه الرسالة.',
     en: 'Open the link below to confirm your email address. It works for 24 hours. If you did not create an account, ignore this email.',
   },
-  'email.reset.subject': {
+  'notification.passwordReset.title': {
     ar: 'استعادة كلمة المرور',
     en: 'Reset your password',
   },
-  'email.reset.body': {
+  'notification.passwordReset.body': {
     ar: 'لاختيار كلمة مرور جديدة افتح الرابط التالي. الرابط صالح لمدة ساعة واحدة. إذا لم تطلب ذلك فتجاهل هذه الرسالة.',
     en: 'Open the link below to choose a new password. It works for one hour. If you did not ask for this, ignore this email.',
+  },
+  'notification.test.title': {
+    ar: 'رسالة تجريبية من نبضورا',
+    en: 'Test message from Nabdora',
+  },
+  'notification.test.body': {
+    ar: 'هذه رسالة تجريبية من نبضورا. وصولها يعني أن الإرسال يعمل.',
+    en: 'This is a test message from Nabdora. If you got it, sending works.',
   },
 
   // Used for any rule that has no message below.
@@ -286,7 +310,7 @@ export const messages = {
 export type MessageKey = keyof typeof messages;
 export type ErrorCode = Exclude<
   MessageKey,
-  `${'validation' | 'role' | 'email'}.${string}`
+  `${'validation' | 'role' | 'notification'}.${string}`
 >;
 
 export const isMessageKey = (key: string): key is MessageKey =>

@@ -28,7 +28,13 @@ export const clinicSections = {
 
 /** Only the super admin has these. No clinic role can hold them. */
 export const platformSections = {
-  platform: ['viewClinics', 'createClinic', 'disableClinic'],
+  platform: [
+    'viewClinics',
+    'createClinic',
+    'disableClinic',
+    'viewNotifications',
+    'updateNotifications',
+  ],
 } as const;
 
 type Keys<T extends Record<string, readonly string[]>> = {

@@ -1,4 +1,5 @@
 import 'reflect-metadata';
+import { generateKeyPairSync } from 'node:crypto';
 import { readConfig } from './app-config.js';
 
 const url = { DATABASE_URL: 'postgres://u:p@h:5432/d' };
@@ -93,6 +94,8 @@ describe('readConfig', () => {
     ['REDIS_URL', 'localhost:6379'],
     ['RABBITMQ_URL', 'localhost:5672'],
     ['SMTP_URL', 'smtp.example.com'],
+    ['TWILIO_ACCOUNT_SID', 'AC123'],
+    ['TWILIO_FROM', '01001234567'],
   ])('rejects a wrong %s without printing its value', (name, value) => {
     const read = () => readConfig({ ...required, [name]: value });
     expect(read).toThrow(name);
@@ -111,5 +114,49 @@ describe('readConfig', () => {
         MAIL_FROM: 'Nabdora <no-reply@example.com>',
       }),
     ).not.toThrow();
+  });
+
+  it('reads the Firebase key file, and refuses a broken one without printing it', () => {
+    const file = {
+      project_id: 'demo',
+      client_email: 'a@demo.iam.gserviceaccount.com',
+      private_key: generateKeyPairSync('ed25519').privateKey.export({
+        type: 'pkcs8',
+        format: 'pem',
+      }),
+    };
+    const read = (value: string) =>
+      readConfig({ ...required, FIREBASE_SERVICE_ACCOUNT: value })
+        .FIREBASE_SERVICE_ACCOUNT;
+    expect(read('')).toBeUndefined();
+    expect(read(JSON.stringify(file, null, 2))).toMatchObject({
+      projectId: 'demo',
+      privateKey: file.private_key,
+    });
+    for (const broken of [
+      '{',
+      JSON.stringify({ ...file, private_key: 'secret-key' }),
+      JSON.stringify({ ...file, project_id: undefined }),
+    ]) {
+      expect(() => read(broken)).toThrow('FIREBASE_SERVICE_ACCOUNT');
+      expect(() => read(broken)).not.toThrow('secret-key');
+    }
+  });
+
+  it('takes a value nobody filled in yet as missing', () => {
+    const waiting = {
+      SMTP_URL: 'change-me',
+      TWILIO_ACCOUNT_SID: 'change-me',
+      TWILIO_AUTH_TOKEN: 'change-me',
+      TWILIO_FROM: 'change-me',
+      FIREBASE_SERVICE_ACCOUNT: 'change-me',
+    };
+    const config = readConfig({ ...required, ...waiting });
+    for (const name of Object.keys(waiting)) {
+      expect(config[name as keyof typeof config]).toBeUndefined();
+    }
+    expect(() => readConfig({ ...required, JWT_SECRET: 'change-me' })).toThrow(
+      'JWT_SECRET',
+    );
   });
 });

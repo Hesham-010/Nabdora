@@ -21,7 +21,10 @@ describe('QueueService', () => {
     const handle = vi.fn(async () => {});
     await queues.consume(ok, handle);
     await vi.waitFor(() => expect(handle).toHaveBeenCalledTimes(2), 5000);
-    expect(handle.mock.calls).toEqual([[{ id: 1 }], [{ id: 2 }]]);
+    expect(handle.mock.calls).toEqual([
+      [{ id: 1 }, false],
+      [{ id: 2 }, false],
+    ]);
   });
 
   it('retries a message that failed', async () => {
@@ -49,6 +52,8 @@ describe('QueueService', () => {
     await connection.close();
     expect(JSON.parse(failed)).toEqual({ id: 7 });
     expect(handle).toHaveBeenCalledTimes(11);
+    expect(handle).toHaveBeenLastCalledWith({ id: 7 }, true);
+    expect(handle).not.toHaveBeenNthCalledWith(10, { id: 7 }, true);
   }, 15_000);
 
   it('starts without RabbitMQ, and send says the message was not stored', async () => {

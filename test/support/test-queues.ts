@@ -30,7 +30,7 @@ export class TestQueues extends QueueService {
 
   override consume<T>(
     queue: string,
-    handle: (data: T) => Promise<void>,
+    handle: (data: T, lastTry: boolean) => Promise<void>,
   ): Promise<void> {
     this.nameOf(queue);
     return super.consume(queue, handle);

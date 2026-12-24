@@ -48,6 +48,7 @@ Every server setting is a field of `AppConfig` (`src/config/app-config.ts`), wit
 - Inject `AppConfig` and read `config.JWT_SECRET`. Never use `process.env` or `ConfigService` anywhere else in `src/`.
 - A new setting is a field there and a line in `.env.example`, added with the feature that uses it.
 - Error messages name the variable, never its value.
+- `change-me` in `.env` means not filled in yet, and counts as missing.
 - Only what differs between environments, or is secret, belongs there. Fixed rules, such as token lifetimes and sign-in limits, stay constants beside their code; settings of one clinic belong in the database.
 
 ## Query builder
@@ -106,13 +107,26 @@ Design and reasons: `docs/auth-design.md`.
 
 `QueueService` (`src/rabbitmq/queue.service.ts`) is the only way to use RabbitMQ.
 
-- `send(queue, data)` from a service, after the transaction commits. It throws when RabbitMQ is down: the service decides whether its main action fails, or does the job directly as `LinkEmails` does.
-- `consume(queue, handle)` in `onModuleInit` of a provider in the feature's `services/`. A failing message is retried every minute, 10 times, then kept in `nabdora.<queue>.failed`.
+- `send(queue, data)` from a service, after the transaction commits. It throws when RabbitMQ is down: the service decides whether its main action fails, or does the job directly as `NotificationsService` does.
+- `consume(queue, handle)` in `onModuleInit` of a provider in the feature's `services/`. A failing message is retried every minute, 10 times, then kept in `nabdora.<queue>.failed`; `handle` gets `lastTry` as its second argument.
 - A message can arrive twice, so handling it again must do no harm.
-- Send ids, with the `clinicId`, not patient data. The handler reads the row by that clinic id. A message that must hold a secret is encrypted, as in `src/auth/services/link-emails.ts`.
+- Send ids, with the `clinicId`, not patient data. The handler reads the row by that clinic id. A message that must hold a secret is encrypted, as in `src/notifications/services/message-seal.ts`.
 - An error thrown by a handler is logged, so keep patient data out of it.
 - To change how a queue is declared, delete the old queue first: RabbitMQ refuses to declare it with other options.
 - The e2e tests need RabbitMQ on `localhost:5672` and `redis-server` in PATH. A test that imports `AppModule` overrides `QueueService` with `TestQueues` (`test/support/test-queues.ts`), or it takes messages from the real queues.
+
+## Notifications
+
+`NotificationsService.send()` (`src/notifications/services/notifications.service.ts`) is the only way to send an email, an SMS or a push. Design and reasons: `docs/notifications-design.md`.
+
+- Standing rule (owner's decision): when a new part of the system needs a notification, build it through this module in the same task, without asking first.
+- A new notification is one line in `notification-types.ts`, its `notification.<type>.title` and `.body` in `messages.ts`, and a call to `send()` after the transaction commits, with the `clinicId` it is about.
+- `send()` never throws. It returns false when nothing was sent or queued: check it only when the message is the whole job, as `patient-mailer.ts` does.
+- SMS and push show on a locked screen, so their texts and params never hold medical details, such as a diagnosis, a treatment or a specialty.
+- Mark a type `required` only when people cannot use their account without it: the super admin cannot switch it off.
+- Each channel is a strategy (`NotificationChannel`). SMS goes through Twilio and push through Firebase (owner's decision). Another SMS company is another `SmsSender`: follow the rule on failures in `sms-sender.ts`, or one SMS may be paid for twice.
+- Every message holds both languages, Arabic first (owner's decision). Keep the texts short: an SMS is paid by its length.
+- The super admin's switches are for the whole system, so `notification_settings` has no `clinic_id`. `notification_deliveries.clinic_id` is null for messages of an account, and `push_devices` belongs to a session. Never store an address or a text in them.
 
 ## Responses
 

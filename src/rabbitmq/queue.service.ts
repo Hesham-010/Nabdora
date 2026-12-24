@@ -95,12 +95,12 @@ export class QueueService implements OnModuleDestroy {
   /**
    * Calls `handle` for every message; call it once per queue, in `onModuleInit`.
    * When `handle` throws, the message is retried every minute, 10 times, then
-   * kept in `<name>.failed`.
+   * kept in `<name>.failed`. `lastTry` is true when no retry is left.
    * A message can arrive twice, so handling it again must do no harm.
    */
   async consume<T>(
     queue: string,
-    handle: (data: T) => Promise<void>,
+    handle: (data: T, lastTry: boolean) => Promise<void>,
   ): Promise<void> {
     const name = this.prefix + queue;
     const channel = this.openChannel({
@@ -109,13 +109,14 @@ export class QueueService implements OnModuleDestroy {
     await channel.consume(
       name,
       (message) => {
+        const retries = Number(message.properties.headers?.retries ?? 0);
+        const lastTry = retries >= RETRIES;
         // Inside an async function, so a message that is not JSON is a failure too.
         const handled = (async () =>
-          handle(JSON.parse(message.content.toString()) as T))();
+          handle(JSON.parse(message.content.toString()) as T, lastTry))();
         void handled
           .catch(async (error: unknown) => {
-            const retries = Number(message.properties.headers?.retries ?? 0);
-            const next = retries < RETRIES ? 'retry' : 'failed';
+            const next = lastTry ? 'failed' : 'retry';
             this.logger.error(
               `A message of ${name} failed, moved to ${name}.${next}`,
               error instanceof Error ? error.stack : undefined,

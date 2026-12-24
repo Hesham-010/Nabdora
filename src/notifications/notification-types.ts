@@ -1,0 +1,33 @@
+export const channelNames = ['email', 'sms', 'push'] as const;
+export type ChannelName = (typeof channelNames)[number];
+
+interface TypeRule {
+  /** The channels it may go through. */
+  channels: ChannelName[];
+  /** Sent whatever the switches say, such as an email without which nobody can sign in. */
+  required?: true;
+}
+
+/**
+ * Every notification the system sends. A new one is a line here and its
+ * `notification.<type>.title` and `.body` in `messages.ts`. SMS and push show
+ * on a locked screen: their texts and params never hold medical details.
+ */
+export const notificationTypes = {
+  emailVerification: { channels: ['email'], required: true },
+  passwordReset: { channels: ['email'], required: true },
+  /** The super admin's test, which also works before a channel is switched on. */
+  test: { channels: ['email', 'sms', 'push'], required: true },
+} satisfies Record<string, TypeRule>;
+
+export type NotificationType = keyof typeof notificationTypes;
+export const typeNames = Object.keys(notificationTypes) as NotificationType[];
+export const ruleOf = (type: NotificationType): TypeRule =>
+  notificationTypes[type];
+
+/** Until the super admin changes them. SMS costs money, so it starts off. */
+export const channelDefaults: Record<ChannelName, boolean> = {
+  email: true,
+  sms: false,
+  push: true,
+};
