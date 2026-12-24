@@ -743,6 +743,37 @@ describe('Authentication and permissions (e2e)', () => {
         .expect(200);
     });
 
+    it('writes to each patient in their own language', async () => {
+      const email = 'english@example.com';
+      const subjects = () =>
+        mailbox.filter({ to: email }).map((mail) => mail.subject);
+      const session = toSession(
+        await http()
+          .post('/website/auth/sign-up')
+          .set('x-lang', 'en')
+          .send({ name: 'Sam', email, password: PASSWORD })
+          .expect(201),
+      );
+      await vi.waitFor(() =>
+        expect(subjects()).toContain('Confirm your email address'),
+      );
+
+      const change = (lang: string) =>
+        as(session, 'patch', '/website/auth/language').send({ lang });
+      await change('fr').expect(400);
+      await change('ar').expect(204);
+      const me = await as(session, 'get', '/website/auth/me').expect(200);
+      expect(me.body.data.lang).toBe('ar');
+      // The account's language counts, not that of the request.
+      await http()
+        .post('/website/auth/password/forgot')
+        .set('x-lang', 'en')
+        .send({ email })
+        .expect(204);
+      await vi.waitFor(() => linkToken(email, '/reset-password'));
+      expect(subjects()).not.toContain('Reset your password');
+    });
+
     it('limits confirmation emails to one inbox', async () => {
       const { session } = await signUp();
       limiting = true;

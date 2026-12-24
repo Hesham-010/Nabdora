@@ -8,6 +8,7 @@ import {
   HttpStatus,
   Logger,
   Param,
+  Patch,
   Post,
   Req,
   Res,
@@ -20,6 +21,8 @@ import {
 } from '@nestjs/authentication';
 import type { Request, Response } from 'express';
 import { AppException } from '../../errors/app.exception.js';
+import type { Lang } from '../../i18n/messages.js';
+import { ReqLang } from '../../i18n/translate.js';
 import { PatientAccountsService } from '../../patient-accounts/services/patient-accounts.service.js';
 import { SignedInPatient } from '../access.decorators.js';
 import { LimitAttempts, LimitEmails } from '../limit-attempts.js';
@@ -29,6 +32,7 @@ import { DeviceSessionsService } from '../services/device-sessions.service.js';
 import {
   LinkTokenDto,
   PatientEmailDto,
+  PatientLanguageDto,
   PatientResetPasswordDto,
   PatientSignInDto,
   PatientSignUpDto,
@@ -56,10 +60,11 @@ export class PatientAuthController {
   @LimitAttempts()
   async signUp(
     @Body() { name, email, password }: PatientSignUpDto,
+    @ReqLang() lang: Lang,
     @Headers('user-agent') userAgent: string | undefined,
     @Res({ passthrough: true }) response: Response,
   ) {
-    const account = await this.patients.register(name, email, password);
+    const account = await this.patients.register(name, email, password, lang);
     try {
       await this.verification.send(account);
     } catch {
@@ -116,8 +121,19 @@ export class PatientAuthController {
 
   @Get('me')
   @SignedInPatient({ verifiedEmail: false })
-  me(@CurrentUser() { id, name, email, emailVerified }: AuthPatient) {
-    return { id, name, email, emailVerified };
+  me(@CurrentUser() { id, name, email, emailVerified, lang }: AuthPatient) {
+    return { id, name, email, emailVerified, lang };
+  }
+
+  /** The language of the messages sent to the patient. It starts as the `x-lang` of the sign-up. */
+  @Patch('language')
+  @HttpCode(204)
+  @SignedInPatient({ verifiedEmail: false })
+  async changeLanguage(
+    @CurrentUser() { id }: AuthPatient,
+    @Body() { lang }: PatientLanguageDto,
+  ) {
+    await this.patients.setLang(id, lang);
   }
 
   /** The page the link opens posts the token here: mail scanners open links themselves. */

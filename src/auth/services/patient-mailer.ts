@@ -33,15 +33,16 @@ export class PatientVerificationMailer extends EmailVerificationHandler {
     registry.registerHandler('emailVerification', this);
   }
 
-  send({
+  async send({
     userId,
     email,
     url,
     expiresAt,
   }: EmailVerificationLink): Promise<void> {
+    const lang = await this.patients.langOf(userId);
     return sendLink(this.notifications, {
       type: 'emailVerification',
-      to: { accountId: userId, email },
+      to: { accountId: userId, email, lang },
       url,
       expiresAt,
     });
@@ -67,10 +68,16 @@ export class PatientPasswordResetMailer extends PasswordResetHandler {
     return this.patients.findByEmail(email);
   }
 
-  send({ userId, email, url, expiresAt }: PasswordResetLink): Promise<void> {
+  async send({
+    userId,
+    email,
+    url,
+    expiresAt,
+  }: PasswordResetLink): Promise<void> {
+    const lang = await this.patients.langOf(userId);
     return sendLink(this.notifications, {
       type: 'passwordReset',
-      to: { accountId: userId, email },
+      to: { accountId: userId, email, lang },
       url,
       expiresAt,
     });

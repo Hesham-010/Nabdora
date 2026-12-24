@@ -4,7 +4,7 @@
 
 ## قبل أول تشغيل
 
-1. شغّل `database/001_search_normalize.sql` لو ما اتشغلش، وبعده `database/002_auth.sql` ثم `database/003_notifications.sql`، مرة واحدة على قاعدة البيانات.
+1. شغّل `database/001_search_normalize.sql` لو ما اتشغلش، وبعده `database/002_auth.sql` ثم `database/003_notifications.sql` ثم `database/004_patient_language.sql`، مرة واحدة على قاعدة البيانات.
 2. ضيف في `.env`: ‏`JWT_SECRET` و`WEBSITE_URL` و`CORS_ORIGINS`. الشرح وأمر توليد الـ secret في `.env.example`. السيرفر مش هيشتغل من غير أول اتنين.
 3. اعمل الـ super admin: ‏`npm run create-super-admin -- 01001234567 "الاسم"`. هيطبع باسورد مؤقت مرة واحدة. لو نسيته بعدين شغّل نفس الأمر بنفس الرقم.
 4. في الـ production لازم كمان `SMTP_URL` و`MAIL_FROM`، ولو السيرفر ورا proxy لازم `TRUST_PROXY`.
@@ -73,7 +73,7 @@
 
 **`/dashboard/platform/clinics`** (الـ super admin): ‏`GET` `POST` (العيادة وأدوارها وصاحبها مع بعض) `POST :id/disable` `POST :id/enable`
 
-**`/website/auth`**: ‏`POST sign-up` `POST sign-in` `POST refresh` `POST sign-out` `GET me` `POST email/verify` `POST email/resend` `POST password/forgot` `POST password/reset` `GET sessions` `DELETE sessions/:id` `DELETE sessions/others`
+**`/website/auth`**: ‏`POST sign-up` `POST sign-in` `POST refresh` `POST sign-out` `GET me` `PATCH language` `POST email/verify` `POST email/resend` `POST password/forgot` `POST password/reset` `GET sessions` `DELETE sessions/:id` `DELETE sessions/others`
 
 ## إيميلات التأكيد واستعادة الباسورد
 

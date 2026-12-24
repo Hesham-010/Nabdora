@@ -1,3 +1,4 @@
+import type { Lang } from '../i18n/messages.js';
 import type { Permission } from './permissions.js';
 
 /** The signed-in dashboard user, loaded from the database on every request. */
@@ -27,4 +28,5 @@ export interface AuthPatient {
   name: string;
   email: string;
   emailVerified: boolean;
+  lang: Lang;
 }

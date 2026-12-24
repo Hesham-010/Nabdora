@@ -2,6 +2,7 @@ import { HttpStatus, Injectable } from '@nestjs/common';
 import { PasswordHasher } from '@nestjs/authentication';
 import type { AuthPatient } from '../../auth/principals.js';
 import { AppException } from '../../errors/app.exception.js';
+import type { Lang } from '../../i18n/messages.js';
 import type { PatientAccount } from '../patient-account.entity.js';
 import { PatientAccountsRepository } from '../patient-accounts.repository.js';
 
@@ -25,6 +26,7 @@ export class PatientAccountsService {
         name: account.name,
         email: account.email,
         emailVerified: account.emailVerifiedAt !== null,
+        lang: account.lang,
       }
     );
   }
@@ -33,12 +35,13 @@ export class PatientAccountsService {
     name: string,
     email: string,
     password: string,
+    lang: Lang,
   ): Promise<PatientAccount> {
     if (await this.accounts.findByEmail(email)) {
       throw new AppException(HttpStatus.CONFLICT, 'EMAIL_TAKEN');
     }
     const passwordHash = await this.hasher.hash(password);
-    return this.accounts.insert({ name, email, passwordHash });
+    return this.accounts.insert({ name, email, passwordHash, lang });
   }
 
   /** The account's id, or null for a wrong email and a wrong password alike. */
@@ -54,6 +57,15 @@ export class PatientAccountsService {
 
   findByEmail(email: string): Promise<PatientAccount | null> {
     return this.accounts.findByEmail(email);
+  }
+
+  /** For the `lang` of a notification. */
+  async langOf(id: string): Promise<Lang | undefined> {
+    return (await this.accounts.findById(id))?.lang;
+  }
+
+  setLang(id: string, lang: Lang): Promise<void> {
+    return this.accounts.setLang(id, lang);
   }
 
   setPassword(id: string, passwordHash: string): Promise<void> {

@@ -13,12 +13,7 @@ const FIREBASE_SERVICE_ACCOUNT = {
     format: 'pem',
   }) as string,
 };
-const content = {
-  text: {
-    ar: { title: 'عنوان', body: 'نص' },
-    en: { title: 'Title', body: 'Text' },
-  },
-};
+const content = { lang: 'en' as const, title: 'Title', body: 'Text' };
 
 describe('PushChannel', () => {
   const deleteToken = vi.fn(async () => {});
@@ -68,7 +63,7 @@ describe('PushChannel', () => {
     expect(JSON.parse(init!.body as string)).toEqual({
       message: {
         token: 'device-1',
-        notification: { title: 'عنوان | Title', body: 'نص\nText' },
+        notification: { title: 'Title', body: 'Text' },
       },
     });
   });

@@ -125,7 +125,7 @@ Design and reasons: `docs/auth-design.md`.
 - SMS and push show on a locked screen, so their texts and params never hold medical details, such as a diagnosis, a treatment or a specialty.
 - Mark a type `required` only when people cannot use their account without it: the super admin cannot switch it off.
 - Each channel is a strategy (`NotificationChannel`). SMS goes through Twilio and push through Firebase (owner's decision). Another SMS company is another `SmsSender`: follow the rule on failures in `sms-sender.ts`, or one SMS may be paid for twice.
-- Every message holds both languages, Arabic first (owner's decision). Keep the texts short: an SMS is paid by its length.
+- Every message is in the reader's language only, and in Arabic when it is not known (owner's decision). Pass `to.lang`: for a patient with an account it is `PatientAccountsService.langOf(id)`. Staff have no stored language yet. Keep the texts short: an SMS is paid by its length.
 - The super admin's switches are for the whole system, so `notification_settings` has no `clinic_id`. `notification_deliveries.clinic_id` is null for messages of an account, and `push_devices` belongs to a session. Never store an address or a text in them.
 
 ## Responses
@@ -202,9 +202,14 @@ Nest already provides dependency injection, singletons, guards, pipes and interc
 - Both top-level folders set the bearer token for their requests; a `@Public()` route sets `noauth`. Reuse the collection variables, and save a created id in one with a test script.
 - Placeholders only: never a real password, token, phone or patient, and nothing from `.env`.
 
+## Setup file
+
+`SETUP.md` lists, in order and in Egyptian Arabic, everything the owner does by hand to run the project (owner's decision). A change that adds such a step, like a `database/*.sql` file, a setting in `.env` or an outside account, adds it there in the same task. Never a real secret in it.
+
 ## Before calling a task done
 
 - Run `npm run build`, `npm run lint`, `npm test` and `npm run test:e2e`, and report any failure as it is.
 - The Postman collection has every endpoint you added or changed.
 - New business rules have unit tests, including the failure cases.
+- When all of that passes, commit and push to `main` without asking (owner's decision). First check that no secret and no `.env` is in the commit. If `origin/main` has commits this device lacks, or the push is refused, stop and tell the owner: never force it.
 - If a request breaks a rule here, say so and suggest the alternative before writing the code.

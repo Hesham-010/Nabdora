@@ -1,3 +1,4 @@
+import type { Lang } from '../../i18n/messages.js';
 import type { ChannelName } from '../notification-types.js';
 
 export interface Recipient {
@@ -5,20 +6,18 @@ export interface Recipient {
   accountId?: string;
   email?: string;
   phone?: string;
+  /** Of the reader, such as `patient_accounts.lang`. Arabic when missing. */
+  lang?: Lang;
 }
 
 /** What a channel turns into its own message. */
 export interface Content {
-  text: Record<'ar' | 'en', { title: string; body: string }>;
+  lang: Lang;
+  title: string;
+  body: string;
   /** Shown in emails only. */
   url?: string;
 }
-
-// Both languages in one message: the language of the reader is not known here.
-// shortcut: an SMS in two languages costs more parts, send one when accounts store a language.
-export const titleOf = ({ ar, en }: Content['text']) =>
-  `${ar.title} | ${en.title}`;
-export const bodyOf = ({ ar, en }: Content['text']) => `${ar.body}\n${en.body}`;
 
 /** The one failure a channel throws on purpose. `code` is safe to log and to show. */
 export class DeliveryError extends Error {

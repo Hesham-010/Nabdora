@@ -4,6 +4,7 @@ import {
   Entity,
   PrimaryGeneratedColumn,
 } from 'typeorm';
+import type { Lang } from '../i18n/messages.js';
 
 /** A website sign-in. The medical file is another table, one per clinic. */
 @Entity('patient_accounts')
@@ -22,6 +23,10 @@ export class PatientAccount {
 
   @Column({ type: 'text', name: 'password_hash' })
   passwordHash: string;
+
+  /** Of the messages sent to the patient. */
+  @Column({ type: 'text', default: 'ar' })
+  lang: Lang;
 
   @CreateDateColumn({ type: 'timestamptz', name: 'created_at' })
   createdAt: Date;

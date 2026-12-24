@@ -167,7 +167,7 @@
                     "sign-up"
                   ]
                 },
-                "description": "إنشاء حساب مريض. بيسجل دخوله على طول وبيبعت إيميل تأكيد.\n\n- `name`: مطلوب، بحد أقصى 120 حرف.\n- `email`: مطلوب.\n- `password`: مطلوب، من 10 إلى 128 حرف.\n\nأخطاء: 409 `EMAIL_TAKEN`.\n\nالحد: 5 محاولات لكل حساب و30 لكل IP كل 15 دقيقة، وبعدها 429 `TOO_MANY_REQUESTS`."
+                "description": "إنشاء حساب مريض. بيسجل دخوله على طول وبيبعت إيميل تأكيد.\n\n- `name`: مطلوب، بحد أقصى 120 حرف.\n- `email`: مطلوب.\n- `password`: مطلوب، من 10 إلى 128 حرف.\n\nأخطاء: 409 `EMAIL_TAKEN`.\n\nالحد: 5 محاولات لكل حساب و30 لكل IP كل 15 دقيقة، وبعدها 429 `TOO_MANY_REQUESTS`.\n\nلغة الإيميلات والرسايل بعد كده هي لغة `x-lang` في الطلب ده، وتتغير من Change my message language."
               },
               "response": [
                 {
@@ -682,7 +682,7 @@
                     "me"
                   ]
                 },
-                "description": "بيانات المريض المسجل. بيشتغل حتى لو البريد لسه مش متأكد."
+                "description": "بيانات المريض المسجل. بيشتغل حتى لو البريد لسه مش متأكد. `lang` هي لغة الرسايل اللي بتوصله."
               },
               "response": [
                 {
@@ -718,7 +718,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"4ce0b4a9-42fb-4341-a11d-c7cb8675eee0\",\n    \"name\": \"أحمد محمد\",\n    \"email\": \"patient@example.com\",\n    \"emailVerified\": false\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"4ce0b4a9-42fb-4341-a11d-c7cb8675eee0\",\n    \"name\": \"أحمد محمد\",\n    \"email\": \"patient@example.com\",\n    \"emailVerified\": false,\n    \"lang\": \"ar\"\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -741,6 +741,185 @@
                         "auth",
                         "me"
                       ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Change my message language",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/website/auth/language",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "website",
+                    "auth",
+                    "language"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"lang\": \"en\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "لغة الإيميل والـ SMS والـ push اللي بيوصلوا للمريض. الموقع يبعته لما المريض يغير اللغة. بيشتغل حتى لو البريد لسه مش متأكد.\n\n- `lang`: مطلوب، `ar` أو `en`."
+              },
+              "response": [
+                {
+                  "name": "204 Success",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/website/auth/language",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "website",
+                        "auth",
+                        "language"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"lang\": \"en\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "No Content",
+                  "code": 204,
+                  "_postman_previewlanguage": "json",
+                  "header": [],
+                  "cookie": [],
+                  "body": ""
+                },
+                {
+                  "name": "400 VALIDATION_ERROR",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/website/auth/language",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "website",
+                        "auth",
+                        "language"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 400,\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"بعض البيانات غير صحيحة. راجع الحقول الموضحة.\",\n  \"errors\": [\n    {\n      \"field\": \"lang\",\n      \"code\": \"isIn\",\n      \"message\": \"القيم المسموحة هي: ar, en.\"\n    }\n  ]\n}"
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/website/auth/language",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "website",
+                        "auth",
+                        "language"
+                      ]
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"lang\": \"en\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
                     }
                   },
                   "status": "Unauthorized",
@@ -4227,7 +4406,7 @@
                     "test"
                   ]
                 },
-                "description": "بيبعت رسالة تجريبية حقيقية، حتى لو القناة مقفولة، والنتيجة تظهر في List notification deliveries. الـ SMS بيتحسب بفلوس على حساب Twilio. بحد أقصى 3 لنفس العنوان كل 15 دقيقة. الصلاحية: `platform.updateNotifications`.\n\n- `channel`: مطلوب، `email` أو `sms` أو `push`.\n- `email`: مطلوب مع `email`.\n- `phone`: مطلوب مع `sms`.\n- الـ `push` بيروح لأجهزة حسابك المسجلة بـ Register push device.\n\nأخطاء: 409 `NOTIFICATION_NOT_SENT`."
+                "description": "بيبعت رسالة تجريبية حقيقية بلغة `x-lang`، حتى لو القناة مقفولة، والنتيجة تظهر في List notification deliveries. الـ SMS بيتحسب بفلوس على حساب Twilio. بحد أقصى 3 لنفس العنوان كل 15 دقيقة. الصلاحية: `platform.updateNotifications`.\n\n- `channel`: مطلوب، `email` أو `sms` أو `push`.\n- `email`: مطلوب مع `email`.\n- `phone`: مطلوب مع `sms`.\n- الـ `push` بيروح لأجهزة حسابك المسجلة بـ Register push device.\n\nأخطاء: 409 `NOTIFICATION_NOT_SENT`."
               },
               "response": [
                 {

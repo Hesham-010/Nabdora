@@ -6,15 +6,15 @@ import {
   DeliveryError,
   type NotificationChannel,
   type Recipient,
-  titleOf,
 } from './notification-channel.js';
 
-const compose = (to: string, { text, url }: Content) => ({
+const compose = (to: string, { lang, title, body, url }: Content) => ({
   to,
-  subject: titleOf(text),
-  html: html`<div dir="rtl"><p>${text.ar.body}</p></div>
+  subject: title,
+  html: html`<div dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
+    <p>${body}</p>
     ${url ? html`<p><a href="${url}">${url}</a></p>` : ''}
-    <div dir="ltr"><p>${text.en.body}</p></div>`,
+  </div>`,
 });
 
 @Injectable()

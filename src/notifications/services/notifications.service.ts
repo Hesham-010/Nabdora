@@ -39,6 +39,7 @@ interface QueuedMessage {
   id: string;
   type: NotificationType;
   address: string;
+  lang?: Lang;
   params?: MessageParams;
   url?: string;
   /** Milliseconds since 1970. */
@@ -131,6 +132,7 @@ export class NotificationsService implements OnModuleInit {
           id,
           type,
           address,
+          lang: to.lang,
           params,
           url,
           expiresAt: expiresAt?.getTime(),
@@ -158,7 +160,7 @@ export class NotificationsService implements OnModuleInit {
 
   private async deliver(
     channel: NotificationChannel,
-    { id, type, address, params, url, expiresAt }: QueuedMessage,
+    { id, type, address, lang = 'ar', params, url, expiresAt }: QueuedMessage,
     lastTry: boolean,
   ): Promise<void> {
     if (expiresAt && expiresAt <= Date.now()) {
@@ -176,13 +178,11 @@ export class NotificationsService implements OnModuleInit {
     ]);
     if (!claimed) return;
 
-    const text = (lang: Lang) => ({
-      title: translate(lang, `notification.${type}.title`, params),
-      body: translate(lang, `notification.${type}.body`, params),
-    });
     try {
       await channel.send(address, {
-        text: { ar: text('ar'), en: text('en') },
+        lang,
+        title: translate(lang, `notification.${type}.title`, params),
+        body: translate(lang, `notification.${type}.body`, params),
         url,
       });
     } catch (error) {

@@ -3,12 +3,10 @@ import { Injectable } from '@nestjs/common';
 import { AppConfig, type FirebaseAccount } from '../../config/app-config.js';
 import { PushDevicesRepository } from '../push-devices.repository.js';
 import {
-  bodyOf,
   type Content,
   DeliveryError,
   type NotificationChannel,
   type Recipient,
-  titleOf,
 } from './notification-channel.js';
 
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
@@ -38,8 +36,7 @@ export class PushChannel implements NotificationChannel {
     return accountId ? this.devices.tokensOf(accountId) : [];
   }
 
-  async send(token: string, { text }: Content): Promise<void> {
-    const notification = { title: titleOf(text), body: bodyOf(text) };
+  async send(token: string, { title, body }: Content): Promise<void> {
     const access = await this.accessToken();
     const response = await request(
       `https://fcm.googleapis.com/v1/projects/${this.account!.projectId}/messages:send`,
@@ -49,7 +46,9 @@ export class PushChannel implements NotificationChannel {
           'Content-Type': 'application/json',
         },
         // shortcut: `token` takes registration tokens and the newer installation ids, move to `fid` when Firebase removes it.
-        body: JSON.stringify({ message: { token, notification } }),
+        body: JSON.stringify({
+          message: { token, notification: { title, body } },
+        }),
       },
     );
     if (response.ok) return;

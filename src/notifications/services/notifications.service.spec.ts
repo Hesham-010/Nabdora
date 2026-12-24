@@ -75,7 +75,7 @@ async function setup({
 }
 
 describe('NotificationsService', () => {
-  it('queues the message encrypted, and the consumer sends it in both languages', async () => {
+  it('queues the message encrypted, and the consumer sends it in Arabic when the language is unknown', async () => {
     const { service, channel, row, handle, sealed } = await setup();
     expect(await service.send(reset)).toBe(true);
     const plain = Buffer.from(sealed(), 'base64').toString('latin1') + sealed();
@@ -87,9 +87,20 @@ describe('NotificationsService', () => {
     expect(address).toBe('patient@example.com');
     expect(content).toMatchObject({
       url: reset.url,
-      text: { en: { title: 'Reset your password' } },
+      lang: 'ar',
+      title: 'استعادة كلمة المرور',
     });
     expect(row.status).toBe('sent');
+  });
+
+  it('sends in the language of the reader', async () => {
+    const { service, channel, handle, sealed } = await setup();
+    await service.send({ ...reset, to: { ...reset.to, lang: 'en' } });
+    await handle(sealed());
+    expect(channel.send.mock.calls[0][1]).toMatchObject({
+      lang: 'en',
+      title: 'Reset your password',
+    });
   });
 
   it('refuses a message that was changed', async () => {

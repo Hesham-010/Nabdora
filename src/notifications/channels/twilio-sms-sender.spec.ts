@@ -8,12 +8,7 @@ const settings = {
   TWILIO_AUTH_TOKEN: 'secret',
   TWILIO_FROM: 'Nabdora',
 } as AppConfig;
-const content = {
-  text: {
-    ar: { title: 'عنوان', body: 'نص' },
-    en: { title: 'Title', body: 'Text' },
-  },
-};
+const content = { lang: 'ar' as const, title: 'عنوان', body: 'نص' };
 
 describe('TwilioSmsSender', () => {
   const fetched = vi.fn<typeof fetch>();
@@ -32,7 +27,7 @@ describe('TwilioSmsSender', () => {
     expect(channel.provider).toBe('twilio');
   });
 
-  it('sends one SMS in both languages', async () => {
+  it('sends the text without its title', async () => {
     fetched.mockResolvedValue(Response.json({ sid: 'SM1' }, { status: 201 }));
     await channel.send('+201012345678', content);
     const [url, init] = fetched.mock.calls[0];
@@ -45,7 +40,7 @@ describe('TwilioSmsSender', () => {
     expect(Object.fromEntries(init!.body as URLSearchParams)).toEqual({
       To: '+201012345678',
       From: 'Nabdora',
-      Body: 'نص\nText',
+      Body: 'نص',
     });
   });
 

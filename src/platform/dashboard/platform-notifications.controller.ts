@@ -13,6 +13,8 @@ import { RequirePermission } from '../../auth/access.decorators.js';
 import { LimitEmails } from '../../auth/limit-attempts.js';
 import type { AuthUser } from '../../auth/principals.js';
 import { AppException } from '../../errors/app.exception.js';
+import type { Lang } from '../../i18n/messages.js';
+import { ReqLang } from '../../i18n/translate.js';
 import { NotificationSettingsService } from '../../notifications/services/notification-settings.service.js';
 import { NotificationsService } from '../../notifications/services/notifications.service.js';
 import { Page } from '../../response/response.interceptor.js';
@@ -53,10 +55,11 @@ export class PlatformNotificationsController {
   async test(
     @CurrentUser() { id: accountId }: AuthUser,
     @Body() { channel, email, phone }: TestNotificationDto,
+    @ReqLang() lang: Lang,
   ) {
     const sent = await this.notifications.send({
       type: 'test',
-      to: { accountId, email, phone },
+      to: { accountId, email, phone, lang },
       only: [channel],
     });
     if (!sent) {
