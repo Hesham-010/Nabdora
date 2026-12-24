@@ -1,26 +1,24 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { validateEnv } from './env.validation.js';
+import { AppConfig } from '../config/app-config.js';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true, validate: validateEnv }),
     TypeOrmModule.forRootAsync({
-      inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
+      inject: [AppConfig],
+      useFactory: (config: AppConfig) => ({
         type: 'postgres' as const,
-        // DATABASE_URL wins; otherwise connect with host/name/password (validated in validateEnv).
-        ...(config.get('DATABASE_URL')
-          ? { url: config.getOrThrow<string>('DATABASE_URL') }
+        // DATABASE_URL wins; otherwise connect with host/name/password.
+        ...(config.DATABASE_URL
+          ? { url: config.DATABASE_URL }
           : {
-              host: config.getOrThrow<string>('DATABASE_HOST'),
-              port: Number(config.get('DATABASE_PORT') ?? 5432),
-              username: config.get('DATABASE_USER') ?? 'postgres',
-              password: config.getOrThrow<string>('DATABASE_PASSWORD'),
-              database: config.getOrThrow<string>('DATABASE_NAME'),
+              host: config.DATABASE_HOST,
+              port: config.DATABASE_PORT,
+              username: config.DATABASE_USER,
+              password: config.DATABASE_PASSWORD,
+              database: config.DATABASE_NAME,
             }),
-        ssl: config.get('DATABASE_SSL') === 'true' ? { rejectUnauthorized: false } : false,
+        ssl: config.DATABASE_SSL ? { rejectUnauthorized: false } : false,
         autoLoadEntities: true,
         // Schema changes are SQL files in database/, never auto-sync.
         synchronize: false,
@@ -30,7 +28,7 @@ import { validateEnv } from './env.validation.js';
         logging: ['warn'],
         retryAttempts: 5,
         retryDelay: 3000,
-        extra: { max: Number(config.get('DATABASE_POOL_MAX') ?? 10) },
+        extra: { max: config.DATABASE_POOL_MAX },
       }),
     }),
   ],

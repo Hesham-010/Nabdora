@@ -3,6 +3,8 @@ import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { App } from 'supertest/types.js';
 import { AppModule } from './../src/app.module.js';
+import { QueueService } from '../src/rabbitmq/queue.service.js';
+import { TestQueues } from './support/test-queues.js';
 
 describe('AppController (e2e)', () => {
   let app: INestApplication<App>;
@@ -10,7 +12,10 @@ describe('AppController (e2e)', () => {
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
-    }).compile();
+    })
+      .overrideProvider(QueueService)
+      .useFactory({ factory: () => new TestQueues() })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     await app.init();

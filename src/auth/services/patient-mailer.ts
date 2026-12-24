@@ -6,34 +6,27 @@ import {
   PasswordResetHandler,
   type PasswordResetLink,
 } from '@nestjs/authentication';
-import { html, Mailer } from '@nestjs/mail';
-import { translate } from '../../i18n/translate.js';
 import { PatientAccountsService } from '../../patient-accounts/services/patient-accounts.service.js';
-
-/** Both languages in one email: the language of the reader is not known here. */
-const compose = (kind: 'verify' | 'reset', to: string, url: string) => ({
-  to,
-  subject: `${translate('ar', `email.${kind}.subject`)} | ${translate('en', `email.${kind}.subject`)}`,
-  html: html`<div dir="rtl">
-      <p>${translate('ar', `email.${kind}.body`)}</p>
-    </div>
-    <p><a href="${url}">${url}</a></p>
-    <div dir="ltr"><p>${translate('en', `email.${kind}.body`)}</p></div>`,
-});
+import { LinkEmails } from './link-emails.js';
 
 @Injectable()
 export class PatientVerificationMailer extends EmailVerificationHandler {
   constructor(
     private readonly patients: PatientAccountsService,
-    private readonly mailer: Mailer,
+    private readonly emails: LinkEmails,
     registry: AuthenticationRegistry,
   ) {
     super();
     registry.registerHandler('emailVerification', this);
   }
 
-  async send({ email, url }: EmailVerificationLink): Promise<void> {
-    await this.mailer.send(compose('verify', email, url));
+  send({ email, url, expiresAt }: EmailVerificationLink): Promise<void> {
+    return this.emails.send({
+      kind: 'verify',
+      to: email,
+      url,
+      expiresAt: expiresAt.getTime(),
+    });
   }
 
   markVerified(id: string, email: string): Promise<boolean> {
@@ -45,7 +38,7 @@ export class PatientVerificationMailer extends EmailVerificationHandler {
 export class PatientPasswordResetMailer extends PasswordResetHandler {
   constructor(
     private readonly patients: PatientAccountsService,
-    private readonly mailer: Mailer,
+    private readonly emails: LinkEmails,
     registry: AuthenticationRegistry,
   ) {
     super();
@@ -56,8 +49,13 @@ export class PatientPasswordResetMailer extends PasswordResetHandler {
     return this.patients.findByEmail(email);
   }
 
-  async send({ email, url }: PasswordResetLink): Promise<void> {
-    await this.mailer.send(compose('reset', email, url));
+  send({ email, url, expiresAt }: PasswordResetLink): Promise<void> {
+    return this.emails.send({
+      kind: 'reset',
+      to: email,
+      url,
+      expiresAt: expiresAt.getTime(),
+    });
   }
 
   updatePassword(id: string, passwordHash: string): Promise<void> {

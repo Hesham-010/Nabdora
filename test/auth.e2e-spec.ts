@@ -8,8 +8,10 @@ import request from 'supertest';
 import { DataSource } from 'typeorm';
 import { AppModule } from '../src/app.module.js';
 import { SignedInPatient } from '../src/auth/access.decorators.js';
+import { QueueService } from '../src/rabbitmq/queue.service.js';
 import { UsersService } from '../src/users/services/users.service.js';
 import { setupApp } from '../src/setup-app.js';
+import { TestQueues } from './support/test-queues.js';
 
 @Controller('test')
 class TestController {
@@ -54,6 +56,8 @@ describe('Authentication and permissions (e2e)', () => {
     })
       .overrideProvider(PasswordHasher)
       .useValue(new PasswordHasher({ logN: 10 }))
+      .overrideProvider(QueueService)
+      .useFactory({ factory: () => new TestQueues() })
       .overrideProvider(MailTransport)
       .useValue(mailbox)
       .compile();
@@ -685,7 +689,7 @@ describe('Authentication and permissions (e2e)', () => {
         'EMAIL_UNVERIFIED',
       );
 
-      const token = linkToken(email, '/verify-email');
+      const token = await vi.waitFor(() => linkToken(email, '/verify-email'));
       const verify = () =>
         http().post('/website/auth/email/verify').send({ token });
       await verify().expect(204);

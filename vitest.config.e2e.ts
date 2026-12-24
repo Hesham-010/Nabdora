@@ -12,6 +12,8 @@ export default defineConfig({
       WEBSITE_URL: 'http://localhost:3001',
       CORS_ORIGINS: 'http://localhost:3001',
       SMTP_URL: '',
+      REDIS_URL: 'redis://localhost:6379',
+      RABBITMQ_URL: 'amqp://localhost:5672',
     },
   },
 });

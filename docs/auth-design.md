@@ -75,6 +75,15 @@
 
 **`/website/auth`**: ‏`POST sign-up` `POST sign-in` `POST refresh` `POST sign-out` `GET me` `POST email/verify` `POST email/resend` `POST password/forgot` `POST password/reset` `GET sessions` `DELETE sessions/:id` `DELETE sessions/others`
 
+## إيميلات التأكيد واستعادة الباسورد
+
+بتتبعت عن طريق الـ queue (`src/auth/services/link-emails.ts`)، فالمريض ما يستناش سيرفر الإيميل.
+
+- الرابط بيفتح الحساب، فالرسالة متشفرة جوه RabbitMQ بمفتاح مشتق من `JWT_SECRET`. لو `JWT_SECRET` اتغير، الرسايل المستنية ما تتبعتش والمريض يطلب الرابط تاني.
+- سيرفر الإيميل واقع: إعادة كل دقيقة 10 مرات، وبعدها الرسالة تتحفظ في `nabdora.link-emails.failed`. رابط انتهت مدته ما يتبعتش.
+- الإيميل مرفوض نهائيًا، زي عنوان مش موجود: مفيش إعادة، وبيتسجل خطأ من غير العنوان.
+- RabbitMQ واقع أو رافض الرسايل (مثلًا الهارد مليان): الإيميل يتبعت على طول من غير queue. أول طلب ممكن يستنى 5 ثواني لو RabbitMQ متصل ومش بيرد.
+
 ## مطلوب من الـ frontend
 
 - **ما يبعتش طلبين refresh مع بعض.** تابين بيجددوا في نفس اللحظة شكلهم زي توكن مسروق، والجهاز هيخرج. استخدموا `navigator.locks` حوالين الـ refresh.

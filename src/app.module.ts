@@ -1,15 +1,26 @@
 import { Module } from '@nestjs/common';
 import { APP_INTERCEPTOR } from '@nestjs/core';
 import { AuthModule } from './auth/auth.module.js';
+import { AppConfigModule } from './config/app-config.module.js';
 import { DatabaseModule } from './database/database.module.js';
 import { ErrorsModule } from './errors/errors.module.js';
 import { PlatformModule } from './platform/platform.module.js';
+import { RabbitMqModule } from './rabbitmq/rabbitmq.module.js';
+import { RedisModule } from './redis/redis.module.js';
 import { ResponseInterceptor } from './response/response.interceptor.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 
 @Module({
-  imports: [DatabaseModule, ErrorsModule, AuthModule, PlatformModule],
+  imports: [
+    AppConfigModule,
+    DatabaseModule,
+    RedisModule,
+    RabbitMqModule,
+    ErrorsModule,
+    AuthModule,
+    PlatformModule,
+  ],
   controllers: [AppController],
   providers: [
     AppService,

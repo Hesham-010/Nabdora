@@ -41,6 +41,15 @@ When rules conflict: correctness and data isolation first, then simplicity, then
 - List endpoints are paginated. Index the columns used to filter and sort, usually starting with `clinic_id`.
 - Never put patient data, passwords or tokens in logs or error messages.
 
+## Configuration
+
+Every server setting is a field of `AppConfig` (`src/config/app-config.ts`), with its type, default and validation rule. The server does not start when one is missing or wrong.
+
+- Inject `AppConfig` and read `config.JWT_SECRET`. Never use `process.env` or `ConfigService` anywhere else in `src/`.
+- A new setting is a field there and a line in `.env.example`, added with the feature that uses it.
+- Error messages name the variable, never its value.
+- Only what differs between environments, or is secret, belongs there. Fixed rules, such as token lifetimes and sign-in limits, stay constants beside their code; settings of one clinic belong in the database.
+
 ## Query builder
 
 Every query that returns a list goes through `buildListQuery` (`src/database/list-query.ts`), which `BaseRepository.list()` calls. Never hand-write its clinic filter, search, filters, sorting or pagination.
@@ -83,6 +92,27 @@ Design and reasons: `docs/auth-design.md`.
 - Creating accounts, giving roles and resetting passwords go through `UsersService`, which stops anyone from managing an account with more permissions than theirs.
 - Put `@LimitAttempts()` on every route that checks a password, and `@LimitEmails()` on every route that sends an email.
 - The e2e tests start their own temporary PostgreSQL (`test/support/postgres.ts`) and never touch the database in `.env`. Add new `database/*.sql` files to its list.
+
+## Cache
+
+`CacheService` (`src/redis/cache.service.ts`) is the only way to use Redis.
+
+- `getOrLoad(clinicId, key, ttlSeconds, load)` and `delete(clinicId, key)`. The clinic id comes from `user.clinicIds`, never from the client.
+- Whatever changes the data calls `delete` after its transaction commits. When Redis is down that `delete` is lost, so the old value can live until its `ttlSeconds`: choose one the feature can bear.
+- Never cache sessions, roles or permissions: they are read from the database on every request.
+- Cache only what is measured to be slow or read very often. The API must give the same answer without Redis.
+
+## Queues
+
+`QueueService` (`src/rabbitmq/queue.service.ts`) is the only way to use RabbitMQ.
+
+- `send(queue, data)` from a service, after the transaction commits. It throws when RabbitMQ is down: the service decides whether its main action fails, or does the job directly as `LinkEmails` does.
+- `consume(queue, handle)` in `onModuleInit` of a provider in the feature's `services/`. A failing message is retried every minute, 10 times, then kept in `nabdora.<queue>.failed`.
+- A message can arrive twice, so handling it again must do no harm.
+- Send ids, with the `clinicId`, not patient data. The handler reads the row by that clinic id. A message that must hold a secret is encrypted, as in `src/auth/services/link-emails.ts`.
+- An error thrown by a handler is logged, so keep patient data out of it.
+- To change how a queue is declared, delete the old queue first: RabbitMQ refuses to declare it with other options.
+- The e2e tests need RabbitMQ on `localhost:5672` and `redis-server` in PATH. A test that imports `AppModule` overrides `QueueService` with `TestQueues` (`test/support/test-queues.ts`), or it takes messages from the real queues.
 
 ## Responses
 
@@ -149,8 +179,18 @@ Use a pattern only for a problem that exists now, and name that problem when pro
 
 Nest already provides dependency injection, singletons, guards, pipes and interceptors. Do not reimplement them.
 
+## Postman collection
+
+`postman/nabdora.postman_collection.json` holds every endpoint (owner's decision). Adding, changing or removing an endpoint updates it in the same task.
+
+- Two top-level folders only: `Website` and `Dashboard`, with a subfolder per feature. Super admin routes are in `Dashboard`.
+- Each request has its `x-lang` header, example body, path params, every query param (optional ones disabled), a description with the field rules, permission and error codes, and saved example responses taken from a real run.
+- Both top-level folders set the bearer token for their requests; a `@Public()` route sets `noauth`. Reuse the collection variables, and save a created id in one with a test script.
+- Placeholders only: never a real password, token, phone or patient, and nothing from `.env`.
+
 ## Before calling a task done
 
 - Run `npm run build`, `npm run lint`, `npm test` and `npm run test:e2e`, and report any failure as it is.
+- The Postman collection has every endpoint you added or changed.
 - New business rules have unit tests, including the failure cases.
 - If a request breaks a rule here, say so and suggest the alternative before writing the code.

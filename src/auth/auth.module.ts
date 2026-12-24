@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
 import { AuthenticationModule } from '@nestjs/authentication';
 import { AuthorizationModule } from '@nestjs/authorization';
 import { LogMailTransport, MailModule, SmtpTransport } from '@nestjs/mail';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { AppConfig } from '../config/app-config.js';
 import { PatientAccountsModule } from '../patient-accounts/patient-accounts.module.js';
 import { UsersModule } from '../users/users.module.js';
 import {
@@ -18,6 +18,7 @@ import { throttlers } from './limit-attempts.js';
 import { PermissionPolicy } from './permission.policy.js';
 import { ABSOLUTE_DAYS, IDLE_DAYS } from './refresh-cookie.js';
 import { DeviceSessionsService } from './services/device-sessions.service.js';
+import { LinkEmails } from './services/link-emails.js';
 import {
   PatientPasswordResetMailer,
   PatientVerificationMailer,
@@ -30,42 +31,36 @@ import { PatientAuthController } from './website/patient-auth.controller.js';
   imports: [
     // Before AuthorizationModule: global guards run in this order.
     AuthenticationModule.forRootAsync({
-      inject: [ConfigService],
-      useFactory: (config: ConfigService) => {
-        const website = config
-          .getOrThrow<string>('WEBSITE_URL')
-          .replace(/\/$/, '');
-        return {
-          session: {
-            idleTtl: `${IDLE_DAYS}d`,
-            absoluteTtl: `${ABSOLUTE_DAYS}d`,
-          },
-          accessToken: {
-            key: config.getOrThrow<string>('JWT_SECRET'),
-            issuer: 'nabdora-api',
-            audience: 'nabdora',
-            ttl: '10m',
-          },
-          refreshToken: {
-            ttl: `${IDLE_DAYS}d`,
-            absoluteTtl: `${ABSOLUTE_DAYS}d`,
-          },
-          emailVerification: { url: `${website}/verify-email` },
-          passwordReset: { url: `${website}/reset-password` },
-        };
-      },
+      inject: [AppConfig],
+      useFactory: (config: AppConfig) => ({
+        session: {
+          idleTtl: `${IDLE_DAYS}d`,
+          absoluteTtl: `${ABSOLUTE_DAYS}d`,
+        },
+        accessToken: {
+          key: config.JWT_SECRET,
+          issuer: 'nabdora-api',
+          audience: 'nabdora',
+          ttl: '10m',
+        },
+        refreshToken: {
+          ttl: `${IDLE_DAYS}d`,
+          absoluteTtl: `${ABSOLUTE_DAYS}d`,
+        },
+        emailVerification: { url: `${config.WEBSITE_URL}/verify-email` },
+        passwordReset: { url: `${config.WEBSITE_URL}/reset-password` },
+      }),
     }),
     AuthorizationModule.forRoot(),
     ThrottlerModule.forRoot(throttlers),
     MailModule.forRootAsync({
-      inject: [ConfigService],
-      useFactory: (config: ConfigService) => {
-        const url = config.get<string>('SMTP_URL');
-        return {
-          transport: url ? new SmtpTransport({ url }) : new LogMailTransport(),
-          from: config.get<string>('MAIL_FROM') ?? 'Nabdora <dev@localhost>',
-        };
-      },
+      inject: [AppConfig],
+      useFactory: (config: AppConfig) => ({
+        transport: config.SMTP_URL
+          ? new SmtpTransport({ url: config.SMTP_URL })
+          : new LogMailTransport(),
+        from: config.MAIL_FROM ?? 'Nabdora <dev@localhost>',
+      }),
     }),
     TypeOrmModule.forFeature([
       SessionEntity,
@@ -81,6 +76,7 @@ import { PatientAuthController } from './website/patient-auth.controller.js';
     UserAuthStrategy,
     PatientAuthStrategy,
     PermissionPolicy,
+    LinkEmails,
     PatientVerificationMailer,
     PatientPasswordResetMailer,
     DeviceSessionsService,
