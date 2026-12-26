@@ -96,6 +96,8 @@ describe('readConfig', () => {
     ['SMTP_URL', 'smtp.example.com'],
     ['TWILIO_ACCOUNT_SID', 'AC123'],
     ['TWILIO_FROM', '01001234567'],
+    ['S3_ENDPOINT', 'https://a.com/bucket'],
+    ['FILES_PUBLIC_URL', 'images.test'],
   ])('rejects a wrong %s without printing its value', (name, value) => {
     const read = () => readConfig({ ...required, [name]: value });
     expect(read).toThrow(name);
@@ -150,6 +152,11 @@ describe('readConfig', () => {
       TWILIO_AUTH_TOKEN: 'change-me',
       TWILIO_FROM: 'change-me',
       FIREBASE_SERVICE_ACCOUNT: 'change-me',
+      S3_ENDPOINT: 'change-me',
+      S3_ACCESS_KEY_ID: 'change-me',
+      S3_SECRET_ACCESS_KEY: 'change-me',
+      FILES_PUBLIC_BUCKET: 'change-me',
+      FILES_PUBLIC_URL: 'change-me',
     };
     const config = readConfig({ ...required, ...waiting });
     for (const name of Object.keys(waiting)) {

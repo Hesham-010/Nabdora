@@ -54,6 +54,7 @@ export default async function setup() {
     '002_auth.sql',
     '003_notifications.sql',
     '004_patient_language.sql',
+    '005_files.sql',
   ]) {
     await client.query(readFileSync(join(root, 'database', file), 'utf8'));
   }

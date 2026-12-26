@@ -51,6 +51,22 @@ export class ClinicsRepository {
     return clinic;
   }
 
+  /** Returns the logo before it, or undefined when there is no such main clinic. */
+  async replaceLogo(
+    manager: EntityManager,
+    id: string,
+    logoFileId: string | null,
+  ): Promise<string | null | undefined> {
+    const clinic = await manager.findOne(Clinic, {
+      where: { id, parentId: IsNull() },
+      // Not pessimistic_write: with the new file's foreign key, two uploads would deadlock.
+      lock: { mode: 'for_no_key_update' },
+    });
+    if (!clinic) return undefined;
+    await manager.update(Clinic, { id }, { logoFileId });
+    return clinic.logoFileId;
+  }
+
   async setDisabledAt(id: string, disabledAt: Date | null): Promise<boolean> {
     const { affected } = await this.repository.update(
       { id, parentId: IsNull() },

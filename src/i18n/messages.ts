@@ -131,6 +131,22 @@ export const messages = {
     ar: 'لا يمكنك تنفيذ هذا الإجراء على حسابك.',
     en: 'You cannot do this to your own account.',
   },
+  FILE_REQUIRED: {
+    ar: 'اختر ملفًا لرفعه.',
+    en: 'Choose a file to upload.',
+  },
+  FILE_TYPE_NOT_ALLOWED: {
+    ar: 'نوع الملف غير مسموح به. استخدم صورة JPEG أو PNG أو WebP.',
+    en: 'This type of file is not allowed. Use a JPEG, PNG or WebP image.',
+  },
+  IMAGE_UNREADABLE: {
+    ar: 'تعذر فتح الصورة. قد تكون تالفة أو أبعادها أكبر من المسموح.',
+    en: 'The image could not be opened. It may be damaged or its dimensions too large.',
+  },
+  FILES_OFF: {
+    ar: 'رفع الملفات غير متاح قبل إضافة إعدادات التخزين على السيرفر.',
+    en: 'Files cannot be uploaded until the storage is set up on the server.',
+  },
   NOTIFICATION_CHANNEL_NOT_SUPPORTED: {
     ar: 'هذا الإشعار لا يُرسل عبر هذه القناة.',
     en: 'This notification is not sent through this channel.',

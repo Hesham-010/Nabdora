@@ -2,6 +2,7 @@ import { applyDecorators, UseGuards } from '@nestjs/common';
 import {
   minutes,
   normalizeIp,
+  SkipThrottle,
   Throttle,
   ThrottlerGuard,
   type ThrottlerOptions,
@@ -37,6 +38,14 @@ export const throttlers: ThrottlerOptions[] = [
 
 /** For routes that check a password or send an email. */
 export const LimitAttempts = () => UseGuards(ThrottlerGuard);
+
+/** Counts per user only: a whole clinic shares one IP address. */
+export const LimitUploads = () =>
+  applyDecorators(
+    UseGuards(ThrottlerGuard),
+    SkipThrottle({ ip: true }),
+    Throttle({ account: { ttl: minutes(1), limit: 20 } }),
+  );
 
 /** Counts per address whatever the IP, so nobody can flood an inbox. */
 export const LimitEmails = () =>

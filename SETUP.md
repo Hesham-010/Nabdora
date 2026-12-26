@@ -63,6 +63,22 @@ node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 
 للإرسال في مصر، سجل اسم المرسل عند Twilio بدري: بياخد حوالي 3 أسابيع للشركات المصرية ([التفاصيل](https://www.twilio.com/en-us/guidelines/eg/sms)).
 
+**عشان رفع الصور يشتغل (Cloudflare R2):**
+
+من غير الخمس قيم دول السيرفر شغال عادي، بس رفع أي صورة بيرجع `FILES_OFF`.
+
+1. اعمل حساب على [Cloudflare](https://dash.cloudflare.com)، وفعّل R2 من **Storage & databases > R2 > Overview**. أول 10 جيجا مجاني، والزيادة بتتحاسب شهريًا.
+2. اعمل bucket باسم `nabdora-public`. ده للصور العامة بس، **ممنوع يتحط فيه أي ملف مريض**.
+3. من صفحة الـ bucket، **Settings**، وتحت **Custom Domains** اختار **Add** واكتب عنوان زي `files.example.com`. الدومين لازم يكون مضاف في نفس حساب Cloudflare. من غير دومين، عنوان `r2.dev` من نفس الصفحة ينفع للتجربة بس.
+4. من صفحة R2، جنب **API Tokens** اختار **Manage**، واعمل token بصلاحية **Object Read & Write** على الـ bucket ده لوحده. المفتاح السري بيظهر مرة واحدة.
+
+| المتغير | القيمة منين |
+|---|---|
+| `S3_ENDPOINT` | `https://<ACCOUNT_ID>.r2.cloudflarestorage.com`. رقم الحساب من لوحة Cloudflare |
+| `S3_ACCESS_KEY_ID` `S3_SECRET_ACCESS_KEY` | من خطوة 4 |
+| `FILES_PUBLIC_BUCKET` | اسم الـ bucket من خطوة 2 |
+| `FILES_PUBLIC_URL` | العنوان من خطوة 3، زي `https://files.example.com`، من غير `/` في الآخر |
+
 ## 4. قاعدة البيانات 🔴
 
 لو لسه ما عملتش قاعدة البيانات، اعملها. حط اسم المستخدم واسم القاعدة اللي في `.env` بدل `postgres` و`nabdora` في كل الأوامر:
@@ -89,12 +105,16 @@ psql -h localhost -U postgres -d nabdora -v ON_ERROR_STOP=1 -f database/003_noti
 psql -h localhost -U postgres -d nabdora -v ON_ERROR_STOP=1 -f database/004_patient_language.sql
 ```
 
+```powershell
+psql -h localhost -U postgres -d nabdora -v ON_ERROR_STOP=1 -f database/005_files.sql
+```
+
 لو ظهر `already exists` يبقى الملف ده اتشغل قبل كده، ومفيش حاجة اتغيرت. كمل اللي بعده.
 
-للتأكد إن الأربعة اتشغلوا، لازم كل الأعمدة تطلع `t`:
+للتأكد إن الخمسة اتشغلوا، لازم كل الأعمدة تطلع `t`:
 
 ```powershell
-psql -h localhost -U postgres -d nabdora -c "SELECT to_regproc('search_normalize') IS NOT NULL AS f001, to_regclass('users') IS NOT NULL AS f002, to_regclass('push_devices') IS NOT NULL AS f003, EXISTS (SELECT FROM information_schema.columns WHERE table_name = 'patient_accounts' AND column_name = 'lang') AS f004"
+psql -h localhost -U postgres -d nabdora -c "SELECT to_regproc('search_normalize') IS NOT NULL AS f001, to_regclass('users') IS NOT NULL AS f002, to_regclass('push_devices') IS NOT NULL AS f003, EXISTS (SELECT FROM information_schema.columns WHERE table_name = 'patient_accounts' AND column_name = 'lang') AS f004, to_regclass('files') IS NOT NULL AS f005"
 ```
 
 | الملف | من غيره |
@@ -103,6 +123,7 @@ psql -h localhost -U postgres -d nabdora -c "SELECT to_regproc('search_normalize
 | `002_auth.sql` | مفيش حسابات ولا دخول |
 | `003_notifications.sql` | مفيش أي رسالة تتبعت، ولا إيميل تأكيد الحساب |
 | `004_patient_language.sql` | المرضى ما يقدروش يسجلوا ولا يدخلوا |
+| `005_files.sql` | محدش يقدر يدخل الـ dashboard، لأن جدول العيادات ناقصه عمود اللوجو |
 
 ## 5. حساب الـ super admin 🔴
 
@@ -129,6 +150,8 @@ npm run start:dev
 - [ ] **Platform clinics > Create clinic** ينشئ أول عيادة. احفظ الباسورد المؤقت بتاع صاحبها، بيظهر مرة واحدة.
 - [ ] **Website > Auth > Sign up** يسجل مريض، ورابط التأكيد يوصل على الإيميل، أو يظهر في الـ log لو `SMTP_URL` لسه فاضي.
 
+- [ ] **Clinics > Upload clinic logo** لو ضبطت R2: اختار صورة، وافتح الـ `url` اللي في الرد في المتصفح. لازم الصورة تظهر. لو الرد `SERVICE_UNAVAILABLE` يبقى المفتاح أو اسم الـ bucket غلط، ولو الرفع نجح والرابط ما فتحش يبقى `FILES_PUBLIC_URL` غلط.
+
 ## 8. قنوات الإشعارات
 
 من فولدر **Platform notifications (super admin)** في Postman:
@@ -150,5 +173,6 @@ npm run start:dev
 - [ ] `DATABASE_SSL=true` لو قاعدة البيانات على سيرفر تاني.
 - [ ] الـ API والـ dashboard والموقع على نفس الدومين الأساسي، زي `api.example.com` و`app.example.com`، وكلهم HTTPS.
 - [ ] نسخة احتياطية يومية لقاعدة البيانات.
-- [ ] ملفات الـ SQL الأربعة تتشغل على قاعدة البيانات الحقيقية كمان.
+- [ ] bucket ومفتاح تانيين للصور غير بتوع التجربة، وعلى دومين حقيقي مش `r2.dev`.
+- [ ] ملفات الـ SQL الخمسة تتشغل على قاعدة البيانات الحقيقية كمان.
 - [ ] التشغيل بـ `npm run build` وبعده `npm run start:prod`.

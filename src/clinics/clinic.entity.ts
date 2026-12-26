@@ -20,6 +20,10 @@ export class Clinic {
   @Column({ type: 'text', name: 'name_en', nullable: true })
   nameEn: string | null;
 
+  /** Main clinics only: branches use the logo of their main clinic. */
+  @Column({ type: 'uuid', name: 'logo_file_id', nullable: true })
+  logoFileId: string | null;
+
   @Column({ type: 'timestamptz', name: 'disabled_at', nullable: true })
   disabledAt: Date | null;
 

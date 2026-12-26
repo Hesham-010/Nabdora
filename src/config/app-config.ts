@@ -169,6 +169,32 @@ export class AppConfig {
       'TWILIO_FROM must be a Twilio number like +15551234567, or a sender name of up to 11 English letters and digits',
   })
   TWILIO_FROM?: string;
+
+  @ValidateIf((c: AppConfig) => c.S3_ENDPOINT !== undefined)
+  @Matches(/^https?:\/\/[^/\s]+$/, {
+    message:
+      'S3_ENDPOINT must be an address like https://<account>.r2.cloudflarestorage.com, with no path or slash at the end',
+  })
+  S3_ENDPOINT?: string;
+
+  @IsOptional()
+  @IsNotEmpty()
+  S3_ACCESS_KEY_ID?: string;
+
+  @IsOptional()
+  @IsNotEmpty()
+  S3_SECRET_ACCESS_KEY?: string;
+
+  @IsOptional()
+  @IsNotEmpty()
+  FILES_PUBLIC_BUCKET?: string;
+
+  @ValidateIf((c: AppConfig) => c.FILES_PUBLIC_URL !== undefined)
+  @Matches(/^https?:\/\/[^/\s]+$/, {
+    message:
+      'FILES_PUBLIC_URL must be an address like https://files.example.com, with no path or slash at the end',
+  })
+  FILES_PUBLIC_URL?: string;
 }
 
 /** What `.env` holds until the owner puts the real value. */

@@ -128,6 +128,18 @@ Design and reasons: `docs/auth-design.md`.
 - Every message is in the reader's language only, and in Arabic when it is not known (owner's decision). Pass `to.lang`: for a patient with an account it is `PatientAccountsService.langOf(id)`. Staff have no stored language yet. Keep the texts short: an SMS is paid by its length.
 - The super admin's switches are for the whole system, so `notification_settings` has no `clinic_id`. `notification_deliveries.clinic_id` is null for messages of an account, and `push_devices` belongs to a session. Never store an address or a text in them.
 
+## Files
+
+`FilesService` (`src/files/services/files.service.ts`) is the only way to store, replace or delete a public image: clinic logos, and images of specializations and services.
+
+- `src/files` has no routes. Each feature has the upload route of its own images, `PUT` and `DELETE <feature>/:id/<image>`, with its own permission and `@UploadImage(purpose)`.
+- A new public image is a line in `imageRules` (`src/files/images.ts`), a `<image>_file_id` column on the feature's table, and a `link` function passed to `setImage` and `removeImage`. The column has a foreign key on `(<image>_file_id, clinic_id)` to `files (id, clinic_id)`, so the database refuses another clinic's file. `link` locks the row with `for_no_key_update`: `clinics.repository.ts` is the example.
+- The service checks that the user may change the row before calling `setImage`.
+- `files.clinic_id` is null only for `specializationIcon` and `specializationImage` (owner's decision), and a check in the database enforces it.
+- Images are drawn again as WebP, which drops the photo's location and anything hidden in the file. Never store an upload as it came. SVG, GIF and HEIC are refused.
+- `PUBLIC_DISK` is a Cloudflare R2 bucket that anyone can read. **Never put a patient's file in it.** Patient files get a private bucket, and are downloaded only through the API, with the patients module.
+- Without the storage settings the server runs and uploads answer `FILES_OFF`. The e2e tests use `InMemoryDisk` in place of `PUBLIC_DISK`.
+
 ## Responses
 
 Every successful JSON response has one shape, built by `ResponseInterceptor` (`src/response/response.interceptor.ts`). A list also has `meta`:

@@ -4734,6 +4734,896 @@
           ]
         },
         {
+          "name": "Clinics",
+          "item": [
+            {
+              "name": "Upload clinic logo",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": [],
+                      "description": "صورة JPEG أو PNG أو WebP لحد 2 ميجا. اختارها من جهازك"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/clinics/:id/logo",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "clinics",
+                    ":id",
+                    "logo"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{clinicId}}",
+                      "description": "id العيادة الرئيسية (UUID). الفرع مالوش لوجو لوحده"
+                    }
+                  ]
+                },
+                "description": "يرفع لوجو العيادة الرئيسية، ويمسح القديم لو موجود. الجسم `form-data` فيه حقل واحد اسمه `file`.\n\nالصورة بتتحول WebP وتتصغر لـ512 بكسل لأطول ضلع. `smallUrl` فاضي دايمًا في اللوجو. الصلاحية: `clinic.update`، ولحساب شايف العيادة الرئيسية. الحد 20 رفعة في الدقيقة لكل مستخدم.\n\nأخطاء: 400 `FILE_REQUIRED`، 400 `IMAGE_UNREADABLE` لو تالفة أو أبعادها ضخمة، 404 `NOT_FOUND`، 413 `PAYLOAD_TOO_LARGE`، 415 `FILE_TYPE_NOT_ALLOWED`، 429 `TOO_MANY_REQUESTS`، 503 `FILES_OFF` لو إعدادات التخزين ناقصة، 503 `SERVICE_UNAVAILABLE` لو التخزين واقع."
+              },
+              "response": [
+                {
+                  "name": "200 Success",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "file",
+                          "type": "file",
+                          "src": [],
+                          "description": "صورة JPEG أو PNG أو WebP لحد 2 ميجا. اختارها من جهازك"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/clinics/:id/logo",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "clinics",
+                        ":id",
+                        "logo"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{clinicId}}",
+                          "description": "id العيادة الرئيسية (UUID). الفرع مالوش لوجو لوحده"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": {\n    \"url\": \"https://files.example.com/17ee6862-e818-461d-8322-b85687bfa0d0.webp\",\n    \"smallUrl\": null,\n    \"width\": 512,\n    \"height\": 256\n  }\n}"
+                },
+                {
+                  "name": "400 FILE_REQUIRED",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "file",
+                          "type": "file",
+                          "src": [],
+                          "description": "صورة JPEG أو PNG أو WebP لحد 2 ميجا. اختارها من جهازك"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/clinics/:id/logo",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "clinics",
+                        ":id",
+                        "logo"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{clinicId}}",
+                          "description": "id العيادة الرئيسية (UUID). الفرع مالوش لوجو لوحده"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 400,\n  \"code\": \"FILE_REQUIRED\",\n  \"message\": \"اختر ملفًا لرفعه.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "400 IMAGE_UNREADABLE",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "file",
+                          "type": "file",
+                          "src": [],
+                          "description": "صورة JPEG أو PNG أو WebP لحد 2 ميجا. اختارها من جهازك"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/clinics/:id/logo",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "clinics",
+                        ":id",
+                        "logo"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{clinicId}}",
+                          "description": "id العيادة الرئيسية (UUID). الفرع مالوش لوجو لوحده"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 400,\n  \"code\": \"IMAGE_UNREADABLE\",\n  \"message\": \"تعذر فتح الصورة. قد تكون تالفة أو أبعادها أكبر من المسموح.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "file",
+                          "type": "file",
+                          "src": [],
+                          "description": "صورة JPEG أو PNG أو WebP لحد 2 ميجا. اختارها من جهازك"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/clinics/:id/logo",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "clinics",
+                        ":id",
+                        "logo"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{clinicId}}",
+                          "description": "id العيادة الرئيسية (UUID). الفرع مالوش لوجو لوحده"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "file",
+                          "type": "file",
+                          "src": [],
+                          "description": "صورة JPEG أو PNG أو WebP لحد 2 ميجا. اختارها من جهازك"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/clinics/:id/logo",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "clinics",
+                        ":id",
+                        "logo"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{clinicId}}",
+                          "description": "id العيادة الرئيسية (UUID). الفرع مالوش لوجو لوحده"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "404 NOT_FOUND",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "file",
+                          "type": "file",
+                          "src": [],
+                          "description": "صورة JPEG أو PNG أو WebP لحد 2 ميجا. اختارها من جهازك"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/clinics/:id/logo",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "clinics",
+                        ":id",
+                        "logo"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{clinicId}}",
+                          "description": "id العيادة الرئيسية (UUID). الفرع مالوش لوجو لوحده"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 404,\n  \"code\": \"NOT_FOUND\",\n  \"message\": \"العنصر المطلوب غير موجود.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "413 PAYLOAD_TOO_LARGE",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "file",
+                          "type": "file",
+                          "src": [],
+                          "description": "صورة JPEG أو PNG أو WebP لحد 2 ميجا. اختارها من جهازك"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/clinics/:id/logo",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "clinics",
+                        ":id",
+                        "logo"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{clinicId}}",
+                          "description": "id العيادة الرئيسية (UUID). الفرع مالوش لوجو لوحده"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Payload Too Large",
+                  "code": 413,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 413,\n  \"code\": \"PAYLOAD_TOO_LARGE\",\n  \"message\": \"حجم البيانات المرسلة أكبر من المسموح.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "415 FILE_TYPE_NOT_ALLOWED",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "file",
+                          "type": "file",
+                          "src": [],
+                          "description": "صورة JPEG أو PNG أو WebP لحد 2 ميجا. اختارها من جهازك"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/clinics/:id/logo",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "clinics",
+                        ":id",
+                        "logo"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{clinicId}}",
+                          "description": "id العيادة الرئيسية (UUID). الفرع مالوش لوجو لوحده"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unsupported Media Type",
+                  "code": 415,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 415,\n  \"code\": \"FILE_TYPE_NOT_ALLOWED\",\n  \"message\": \"نوع الملف غير مسموح به. استخدم صورة JPEG أو PNG أو WebP.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "429 TOO_MANY_REQUESTS",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "file",
+                          "type": "file",
+                          "src": [],
+                          "description": "صورة JPEG أو PNG أو WebP لحد 2 ميجا. اختارها من جهازك"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/clinics/:id/logo",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "clinics",
+                        ":id",
+                        "logo"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{clinicId}}",
+                          "description": "id العيادة الرئيسية (UUID). الفرع مالوش لوجو لوحده"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Too Many Requests",
+                  "code": 429,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 429,\n  \"code\": \"TOO_MANY_REQUESTS\",\n  \"message\": \"عدد المحاولات كبير. انتظر قليلًا ثم حاول مرة أخرى.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "503 FILES_OFF",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "file",
+                          "type": "file",
+                          "src": [],
+                          "description": "صورة JPEG أو PNG أو WebP لحد 2 ميجا. اختارها من جهازك"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/clinics/:id/logo",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "clinics",
+                        ":id",
+                        "logo"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{clinicId}}",
+                          "description": "id العيادة الرئيسية (UUID). الفرع مالوش لوجو لوحده"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Service Unavailable",
+                  "code": 503,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 503,\n  \"code\": \"FILES_OFF\",\n  \"message\": \"رفع الملفات غير متاح قبل إضافة إعدادات التخزين على السيرفر.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "503 SERVICE_UNAVAILABLE",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "file",
+                          "type": "file",
+                          "src": [],
+                          "description": "صورة JPEG أو PNG أو WebP لحد 2 ميجا. اختارها من جهازك"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/clinics/:id/logo",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "clinics",
+                        ":id",
+                        "logo"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{clinicId}}",
+                          "description": "id العيادة الرئيسية (UUID). الفرع مالوش لوجو لوحده"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Service Unavailable",
+                  "code": 503,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 503,\n  \"code\": \"SERVICE_UNAVAILABLE\",\n  \"message\": \"الخدمة غير متاحة الآن. حاول مرة أخرى بعد قليل.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Delete clinic logo",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/clinics/:id/logo",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "clinics",
+                    ":id",
+                    "logo"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{clinicId}}",
+                      "description": "id العيادة الرئيسية (UUID). الفرع مالوش لوجو لوحده"
+                    }
+                  ]
+                },
+                "description": "يمسح لوجو العيادة الرئيسية. لو مفيش لوجو يرجع 204 برضه. الصلاحية: `clinic.update`.\n\nأخطاء: 404 `NOT_FOUND`، 503 `FILES_OFF`."
+              },
+              "response": [
+                {
+                  "name": "204 Success",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/clinics/:id/logo",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "clinics",
+                        ":id",
+                        "logo"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{clinicId}}",
+                          "description": "id العيادة الرئيسية (UUID). الفرع مالوش لوجو لوحده"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "No Content",
+                  "code": 204,
+                  "_postman_previewlanguage": "json",
+                  "header": [],
+                  "cookie": [],
+                  "body": ""
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/clinics/:id/logo",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "clinics",
+                        ":id",
+                        "logo"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{clinicId}}",
+                          "description": "id العيادة الرئيسية (UUID). الفرع مالوش لوجو لوحده"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/clinics/:id/logo",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "clinics",
+                        ":id",
+                        "logo"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{clinicId}}",
+                          "description": "id العيادة الرئيسية (UUID). الفرع مالوش لوجو لوحده"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "404 NOT_FOUND",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/clinics/:id/logo",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "clinics",
+                        ":id",
+                        "logo"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{clinicId}}",
+                          "description": "id العيادة الرئيسية (UUID). الفرع مالوش لوجو لوحده"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 404,\n  \"code\": \"NOT_FOUND\",\n  \"message\": \"العنصر المطلوب غير موجود.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "503 FILES_OFF",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/clinics/:id/logo",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "clinics",
+                        ":id",
+                        "logo"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{clinicId}}",
+                          "description": "id العيادة الرئيسية (UUID). الفرع مالوش لوجو لوحده"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Service Unavailable",
+                  "code": 503,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 503,\n  \"code\": \"FILES_OFF\",\n  \"message\": \"رفع الملفات غير متاح قبل إضافة إعدادات التخزين على السيرفر.\",\n  \"errors\": []\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "name": "Notifications",
           "item": [
             {
