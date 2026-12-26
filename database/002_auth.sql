@@ -1,6 +1,4 @@
--- Run once on each database, after 001. Clinics, roles, users, website patient accounts and sign-in state.
-SET client_encoding = 'UTF8';
-BEGIN;
+-- Clinics, roles, users, website patient accounts and sign-in state.
 
 -- A branch is a clinic whose parent_id is its main clinic.
 CREATE TABLE clinics (
@@ -96,5 +94,3 @@ CREATE TABLE email_tokens (
 );
 CREATE INDEX email_tokens_user_id_purpose_idx ON email_tokens (user_id, purpose);
 CREATE INDEX email_tokens_expires_at_idx ON email_tokens (expires_at);
-
-COMMIT;

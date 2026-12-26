@@ -4,7 +4,7 @@
 
 ## قبل التشغيل
 
-شغّل `database/003_notifications.sql` مرة واحدة على قاعدة البيانات، بعد `002_auth.sql`، وبعده `database/004_patient_language.sql`. من غير الأول مفيش أي رسالة هتتبعت، ومن غير التاني المرضى ما يقدروش يسجلوا ولا يدخلوا.
+الجداول بتتعمل لوحدها أول ما السيرفر يقوم، من `database/003_notifications.sql` و`database/004_patient_language.sql`.
 
 ## اللغة
 

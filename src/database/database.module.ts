@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { DataSource } from 'typeorm';
 import { AppConfig } from '../config/app-config.js';
+import { applySqlFiles, SqlFileError } from './apply-sql-files.js';
 
 @Module({
   imports: [
@@ -20,7 +22,7 @@ import { AppConfig } from '../config/app-config.js';
             }),
         ssl: config.DATABASE_SSL ? { rejectUnauthorized: false } : false,
         autoLoadEntities: true,
-        // Schema changes are SQL files in database/, never auto-sync.
+        // Never true: it drops the constraints and indexes that only database/*.sql has.
         synchronize: false,
         // Wraps each condition in parentheses, so an OR inside andWhere() cannot bypass the clinic filter.
         isolateWhereStatements: true,
@@ -28,8 +30,19 @@ import { AppConfig } from '../config/app-config.js';
         logging: ['warn'],
         retryAttempts: 5,
         retryDelay: 3000,
+        toRetry: (error) => !(error instanceof SqlFileError),
         extra: { max: config.DATABASE_POOL_MAX },
       }),
+      dataSourceFactory: async (options) => {
+        const dataSource = await new DataSource(options!).initialize();
+        try {
+          await applySqlFiles(dataSource);
+        } catch (error) {
+          await dataSource.destroy();
+          throw error;
+        }
+        return dataSource;
+      },
     }),
   ],
 })

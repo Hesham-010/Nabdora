@@ -81,49 +81,17 @@ node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 
 ## 4. قاعدة البيانات 🔴
 
-لو لسه ما عملتش قاعدة البيانات، اعملها. حط اسم المستخدم واسم القاعدة اللي في `.env` بدل `postgres` و`nabdora` في كل الأوامر:
+لو لسه ما عملتش قاعدة البيانات، اعملها. حط اسم المستخدم واسم القاعدة اللي في `.env` بدل `postgres` و`nabdora` في الأمر:
 
 ```powershell
 createdb -h localhost -U postgres nabdora
 ```
 
-شغّل الملفات دي بالترتيب، كل واحد مرة واحدة:
+**الجداول بتتعمل لوحدها.** السيرفر أول ما يقوم بيشغل ملفات `database/*.sql` اللي القاعدة دي لسه ما شغلتهاش، ويكتب `Applied database/...` لكل ملف. مش محتاج تشغل أي ملف SQL بإيدك، لا دلوقتي ولا لما ينضاف module جديد.
 
-```powershell
-psql -h localhost -U postgres -d nabdora -v ON_ERROR_STOP=1 -f database/001_search_normalize.sql
-```
+لو ملف فشل، السيرفر بيقف ويكتب اسمه، ومفيش حاجة منه بتتحفظ. ولو الرسالة `already exists` يبقى الجداول اتعملت قبل كده بطريقة تانية: ابدأ بقاعدة فاضية جديدة لو مفيهاش بيانات مهمة.
 
-```powershell
-psql -h localhost -U postgres -d nabdora -v ON_ERROR_STOP=1 -f database/002_auth.sql
-```
-
-```powershell
-psql -h localhost -U postgres -d nabdora -v ON_ERROR_STOP=1 -f database/003_notifications.sql
-```
-
-```powershell
-psql -h localhost -U postgres -d nabdora -v ON_ERROR_STOP=1 -f database/004_patient_language.sql
-```
-
-```powershell
-psql -h localhost -U postgres -d nabdora -v ON_ERROR_STOP=1 -f database/005_files.sql
-```
-
-لو ظهر `already exists` يبقى الملف ده اتشغل قبل كده، ومفيش حاجة اتغيرت. كمل اللي بعده.
-
-للتأكد إن الخمسة اتشغلوا، لازم كل الأعمدة تطلع `t`:
-
-```powershell
-psql -h localhost -U postgres -d nabdora -c "SELECT to_regproc('search_normalize') IS NOT NULL AS f001, to_regclass('users') IS NOT NULL AS f002, to_regclass('push_devices') IS NOT NULL AS f003, EXISTS (SELECT FROM information_schema.columns WHERE table_name = 'patient_accounts' AND column_name = 'lang') AS f004, to_regclass('files') IS NOT NULL AS f005"
-```
-
-| الملف | من غيره |
-|---|---|
-| `001_search_normalize.sql` | البحث في القوايم يفشل |
-| `002_auth.sql` | مفيش حسابات ولا دخول |
-| `003_notifications.sql` | مفيش أي رسالة تتبعت، ولا إيميل تأكيد الحساب |
-| `004_patient_language.sql` | المرضى ما يقدروش يسجلوا ولا يدخلوا |
-| `005_files.sql` | محدش يقدر يدخل الـ dashboard، لأن جدول العيادات ناقصه عمود اللوجو |
+ممنوع `synchronize: true`: بيمسح الروابط وقيود منع التكرار من الجداول.
 
 ## 5. حساب الـ super admin 🔴
 
@@ -174,5 +142,5 @@ npm run start:dev
 - [ ] الـ API والـ dashboard والموقع على نفس الدومين الأساسي، زي `api.example.com` و`app.example.com`، وكلهم HTTPS.
 - [ ] نسخة احتياطية يومية لقاعدة البيانات.
 - [ ] bucket ومفتاح تانيين للصور غير بتوع التجربة، وعلى دومين حقيقي مش `r2.dev`.
-- [ ] ملفات الـ SQL الخمسة تتشغل على قاعدة البيانات الحقيقية كمان.
+- [ ] نسخة احتياطية من قاعدة البيانات قبل كل تحديث فيه ملف SQL جديد، لأن السيرفر هيشغله أول ما يقوم.
 - [ ] التشغيل بـ `npm run build` وبعده `npm run start:prod`.

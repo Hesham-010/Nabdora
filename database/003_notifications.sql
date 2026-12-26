@@ -1,6 +1,4 @@
--- Run once on each database, after 002. Notification switches, delivery log and push devices.
-SET client_encoding = 'UTF8';
-BEGIN;
+-- Notification switches, delivery log and push devices.
 
 -- Only what the super admin changed; the defaults are in src/notifications/notification-types.ts.
 -- For the whole system, so it has no clinic_id.
@@ -37,5 +35,3 @@ CREATE TABLE push_devices (
   token text NOT NULL UNIQUE
 );
 CREATE INDEX push_devices_account_id_idx ON push_devices (account_id);
-
-COMMIT;

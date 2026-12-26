@@ -1,6 +1,4 @@
--- Run once on each database, after 004. Uploaded files, and the logo of a clinic.
-SET client_encoding = 'UTF8';
-BEGIN;
+-- Uploaded files, and the logo of a clinic.
 
 -- The file itself is in the storage; this is only its record.
 CREATE TABLE files (
@@ -25,5 +23,3 @@ ALTER TABLE clinics
   ADD FOREIGN KEY (logo_file_id, id) REFERENCES files (id, clinic_id),
   ADD CHECK (logo_file_id IS NULL OR parent_id IS NULL); -- branches use the logo of their main clinic
 CREATE INDEX clinics_logo_file_id_idx ON clinics (logo_file_id);
-
-COMMIT;

@@ -1,5 +1,4 @@
--- Run once on each database, before the first list that supports search.
-SET client_encoding = 'UTF8'; -- psql on Windows would otherwise misread the Arabic letters
+-- Search that ignores the ways of writing Arabic letters.
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
 -- Makes search ignore hamza forms, ى/ي, ة/ه, diacritics and Arabic digits.

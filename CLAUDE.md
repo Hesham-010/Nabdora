@@ -35,7 +35,7 @@ When rules conflict: correctness and data isolation first, then simplicity, then
 
 - A clinic is the tenant and has one or more branches. Clinics and branches are rows in the same `clinics` table, a branch pointing to its main clinic (self relation). Every table is linked to `clinics` by a required `clinic_id`, and every read, update and delete is scoped by it. Agree any exception with the owner first; `clinics` itself is scoped by its own `id`. There is no `branch_id`: a row that belongs to a branch stores the branch's id in `clinic_id`.
 - Take the allowed clinic ids (a branch, or a main clinic with its branches) from the authenticated user's own `clinic_id`. One account belongs to exactly one clinic, so there is no memberships table. The sign-in strategy loads them on every request into `request.user.clinicIds`; controllers take `@CurrentUser() user: AuthUser` and pass it, or its `clinicIds`, to services. Never take them on trust from the body, query or URL. A client may only narrow within them. Every feature touching clinic data has a test proving clinic A cannot read or change clinic B's data.
-- Do not use migrations (owner's decision). Never turn on `synchronize` against real data. Enforce invariants in the database too (foreign keys, unique, not null, checks).
+- The tables come from the numbered files of `database/`. The server runs the ones a database has not run yet when it starts (owner's decision), in `src/database/apply-sql-files.ts`. A change to the tables is a new file with the next number: never edit or rename one that was pushed, because databases that ran it will not run it again. Each file is one transaction, so it holds no `BEGIN` or `COMMIT`. No TypeORM migrations, and never turn on `synchronize`: it drops the constraints and indexes that the entities do not have. Enforce invariants in the database too (foreign keys, unique, not null, checks).
 - Writes that must succeed together share one transaction. Never call an external service inside it.
 - Store money as integer minor units or `numeric`, never as a float. Store times as `timestamptz`.
 - List endpoints are paginated. Index the columns used to filter and sort, usually starting with `clinic_id`.
@@ -60,7 +60,7 @@ Every query that returns a list goes through `buildListQuery` (`src/database/lis
 - `query` is a DTO extending `ListQueryDto`. Use `@ToArray()` on `in` filters and `@IsIn(sortOptions(config.sort))` on `sort`.
 - `config` (`ListConfig`) lists the only fields a client may filter, search and sort by. Dashboard and website each have their own.
 - After it, add conditions with `andWhere` only: `where` and `orWhere` throw because they would break clinic isolation. Do not name parameters `lq_*`, and keep `isolateWhereStatements` on in `database.module.ts`.
-- Search needs `database/001_search_normalize.sql` run on the database.
+- Search uses the function `search_normalize` of `database/001_search_normalize.sql`.
 
 Example and reasons: `docs/list-query-design.md`.
 
@@ -92,7 +92,7 @@ Design and reasons: `docs/auth-design.md`.
 - The super admin stays (owner's decision). Two-step verification for it must be built before production; until then, do not release to production.
 - Creating accounts, giving roles and resetting passwords go through `UsersService`, which stops anyone from managing an account with more permissions than theirs.
 - Put `@LimitAttempts()` on every route that checks a password, and `@LimitEmails()` on every route that sends an email.
-- The e2e tests start their own temporary PostgreSQL (`test/support/postgres.ts`) and never touch the database in `.env`. Add new `database/*.sql` files to its list.
+- The e2e tests start their own temporary PostgreSQL (`test/support/postgres.ts`) and never touch the database in `.env`.
 
 ## Cache
 
@@ -216,7 +216,7 @@ Nest already provides dependency injection, singletons, guards, pipes and interc
 
 ## Setup file
 
-`SETUP.md` lists, in order and in Egyptian Arabic, everything the owner does by hand to run the project (owner's decision). A change that adds such a step, like a `database/*.sql` file, a setting in `.env` or an outside account, adds it there in the same task. Never a real secret in it.
+`SETUP.md` lists, in order and in Egyptian Arabic, everything the owner does by hand to run the project (owner's decision). A change that adds such a step, like a setting in `.env` or an outside account, adds it there in the same task. Never a real secret in it.
 
 ## Before calling a task done
 

@@ -4,7 +4,7 @@
 
 ## قبل أول تشغيل
 
-1. شغّل `database/001_search_normalize.sql` لو ما اتشغلش، وبعده `database/002_auth.sql` ثم `database/003_notifications.sql` ثم `database/004_patient_language.sql`، مرة واحدة على قاعدة البيانات.
+1. الجداول بتتعمل لوحدها أول ما السيرفر يقوم، من ملفات `database/`.
 2. ضيف في `.env`: ‏`JWT_SECRET` و`WEBSITE_URL` و`CORS_ORIGINS`. الشرح وأمر توليد الـ secret في `.env.example`. السيرفر مش هيشتغل من غير أول اتنين.
 3. اعمل الـ super admin: ‏`npm run create-super-admin -- 01001234567 "الاسم"`. هيطبع باسورد مؤقت مرة واحدة. لو نسيته بعدين شغّل نفس الأمر بنفس الرقم.
 4. في الـ production لازم كمان `SMTP_URL` و`MAIL_FROM`، ولو السيرفر ورا proxy لازم `TRUST_PROXY`.

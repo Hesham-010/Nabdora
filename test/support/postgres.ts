@@ -1,11 +1,10 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DataSource } from 'typeorm';
-
-const root = join(import.meta.dirname, '../..');
+import { applySqlFiles } from '../../src/database/apply-sql-files.js';
 
 /**
  * Starts a temporary PostgreSQL for the e2e tests and deletes it afterwards.
@@ -49,15 +48,7 @@ export default async function setup() {
   process.env.DATABASE_URL = url;
 
   const client = await new DataSource({ type: 'postgres', url }).initialize();
-  for (const file of [
-    '001_search_normalize.sql',
-    '002_auth.sql',
-    '003_notifications.sql',
-    '004_patient_language.sql',
-    '005_files.sql',
-  ]) {
-    await client.query(readFileSync(join(root, 'database', file), 'utf8'));
-  }
+  await applySqlFiles(client);
   await client.destroy();
 
   return () => {
