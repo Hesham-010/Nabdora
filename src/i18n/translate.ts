@@ -14,6 +14,13 @@ export const ReqLang = createParamDecorator(
     requestLang(ctx.switchToHttp().getRequest<Request>()),
 );
 
+/** Clinic data in the reader's language, or in Arabic when the English is missing. */
+export const localize = <T extends string | null>(
+  lang: Lang,
+  ar: T,
+  en: string | null,
+): T | string => (lang === 'en' && en) || ar;
+
 export const translate = (
   lang: Lang,
   key: MessageKey,

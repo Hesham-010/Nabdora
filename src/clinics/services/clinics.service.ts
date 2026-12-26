@@ -55,6 +55,24 @@ export class ClinicsService {
     return clinic.parentId ?? clinic.id;
   }
 
+  /** A main clinic and its branches, the disabled ones too. */
+  async familyIds(mainClinicId: string): Promise<string[]> {
+    const family = await this.clinics.findFamily(mainClinicId);
+    return family.map(({ id }) => id);
+  }
+
+  /** What a visitor of the website may see of a clinic: itself and its branches, without the disabled ones. */
+  async openPlacesOf(
+    clinicId: string,
+  ): Promise<{ mainClinicId: string; places: Clinic[] }> {
+    const access = await this.accessOf(clinicId);
+    if (!access) throw new AppException(HttpStatus.NOT_FOUND, 'NOT_FOUND');
+    return {
+      mainClinicId: access.mainClinicId,
+      places: await this.clinics.findOpen(access.clinicIds),
+    };
+  }
+
   listMain(query: ListQueryDto): Promise<[Clinic[], number]> {
     return this.clinics.listMain(query);
   }

@@ -116,6 +116,7 @@ npm run start:dev
 - [ ] **Dashboard > Auth > Sign in** يرجع 200.
 - [ ] **Change my password** يرجع 204. لازم تغير الباسورد المؤقت الأول، وغير كده أي طلب تاني هيرد `PASSWORD_CHANGE_REQUIRED`.
 - [ ] **Platform clinics > Create clinic** ينشئ أول عيادة. احفظ الباسورد المؤقت بتاع صاحبها، بيظهر مرة واحدة.
+- [ ] **Platform specializations > Create specialization** يضيف أول تخصص. القايمة بتبدأ فاضية، ومفيش عيادة تقدر تختار تخصص قبل ما تضيفه.
 - [ ] **Website > Auth > Sign up** يسجل مريض، ورابط التأكيد يوصل على الإيميل، أو يظهر في الـ log لو `SMTP_URL` لسه فاضي.
 
 - [ ] **Clinics > Upload clinic logo** لو ضبطت R2: اختار صورة، وافتح الـ `url` اللي في الرد في المتصفح. لازم الصورة تظهر. لو الرد `SERVICE_UNAVAILABLE` يبقى المفتاح أو اسم الـ bucket غلط، ولو الرفع نجح والرابط ما فتحش يبقى `FILES_PUBLIC_URL` غلط.

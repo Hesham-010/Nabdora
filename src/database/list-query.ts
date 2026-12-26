@@ -6,13 +6,16 @@ const OPERATORS = {
   in: (column: string, param: string) => `${column} = ANY(:${param})`,
   gte: (column: string, param: string) => `${column} >= :${param}`,
   lt: (column: string, param: string) => `${column} < :${param}`,
+  isSet: (column: string, param: string) =>
+    `(${column} IS NOT NULL) = :${param}`,
 };
 
 export interface ListConfig {
   alias: string;
   filters: Record<string, { column: string; op: keyof typeof OPERATORS }>;
   search: string[];
-  sort: Record<string, string>;
+  /** Several columns sort by the first, then the next. */
+  sort: Record<string, string | string[]>;
   defaultSort: string;
 }
 
@@ -34,13 +37,27 @@ export function buildListQuery<T extends { id: string; clinicId: string }>(
     throw new Error('buildListQuery needs at least one clinic id');
   }
 
-  const { alias } = config;
   const qb = repository
-    .createQueryBuilder(alias)
-    .where(`${alias}.clinicId = ANY(:lq_clinicIds)`, {
+    .createQueryBuilder(config.alias)
+    .where(`${config.alias}.clinicId = ANY(:lq_clinicIds)`, {
       lq_clinicIds: clinicIds,
     });
+  return applyListQuery(qb, query, config);
+}
 
+/** `buildListQuery` for a table that belongs to no clinic, such as the list of specializations. */
+export const buildSystemListQuery = <T extends { id: string }>(
+  repository: Repository<T>,
+  query: ListQueryDto,
+  config: ListConfig,
+): SelectQueryBuilder<T> =>
+  applyListQuery(repository.createQueryBuilder(config.alias), query, config);
+
+function applyListQuery<T extends { id: string }>(
+  qb: SelectQueryBuilder<T>,
+  query: ListQueryDto,
+  config: ListConfig,
+): SelectQueryBuilder<T> {
   for (const [name, { column, op }] of Object.entries(config.filters)) {
     const value = (query as unknown as Record<string, unknown>)[name];
     if (value === undefined) continue;
@@ -65,8 +82,10 @@ export function buildListQuery<T extends { id: string; clinicId: string }>(
   const name = sort.replace(/^-/, '');
   if (!Object.hasOwn(config.sort, name))
     throw new Error(`Unknown sort: ${name}`);
-  qb.orderBy(config.sort[name], sort.startsWith('-') ? 'DESC' : 'ASC')
-    .addOrderBy(`${alias}.id`, 'ASC')
+  for (const column of [config.sort[name]].flat()) {
+    qb.addOrderBy(column, sort.startsWith('-') ? 'DESC' : 'ASC');
+  }
+  qb.addOrderBy(`${config.alias}.id`, 'ASC')
     .take(query.limit)
     .skip((query.page - 1) * query.limit);
 

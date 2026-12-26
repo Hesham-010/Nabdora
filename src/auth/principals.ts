@@ -13,7 +13,10 @@ export interface AuthUser {
   clinicId: string | null;
   /** The clinics whose data this user may touch. Pass it to services and repositories. */
   clinicIds: string[];
-  /** The clinics whose roles this user may see: a branch uses the roles of its main clinic. */
+  /**
+   * The clinics whose roles, specializations and services this user may see: a
+   * branch uses those of its main clinic, and changes them only when `clinicIds` has it.
+   */
   roleClinicIds: string[];
   role: { id: string; name: string } | null;
   permissions: Permission[];

@@ -117,6 +117,32 @@ export class FilesService implements OnModuleInit {
     return this.toResponse(disk, saved.file);
   }
 
+  /** The images behind these file ids, by id. Empty while the storage is not set up. */
+  async imagesOf(
+    ids: (string | null)[],
+  ): Promise<Map<string | null, ImageResponse>> {
+    const { disk } = this;
+    const wanted = ids.filter((id) => id !== null);
+    if (!disk || wanted.length === 0) return new Map();
+    const files = await this.files.findByIds(this.dataSource.manager, wanted);
+    return new Map(files.map((file) => [file.id, this.toResponse(disk, file)]));
+  }
+
+  /** Deletes a row together with its images. `deleteRow` returns the ids they had. */
+  async deleteWithImages(
+    deleteRow: (manager: EntityManager) => Promise<(string | null)[]>,
+  ): Promise<void> {
+    const keys = await this.dataSource.transaction(async (manager) => {
+      const deleted: string[] = [];
+      for (const id of await deleteRow(manager)) {
+        if (id) deleted.push(...keysOf(await this.files.delete(manager, id)));
+      }
+      if (deleted.length > 0) this.requireDisk();
+      return deleted;
+    });
+    if (keys.length > 0) await this.discard(this.requireDisk(), keys);
+  }
+
   /** Does nothing when there is no image. */
   async removeImage(link: LinkImage): Promise<void> {
     const disk = this.requireDisk();

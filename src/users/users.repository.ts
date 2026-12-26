@@ -8,12 +8,33 @@ import {
   Repository,
 } from 'typeorm';
 import { BaseRepository } from '../database/base.repository.js';
+import type { ListQueryDto } from '../database/list-query.dto.js';
+import { buildListQuery, type ListConfig } from '../database/list-query.js';
 import { User } from './user.entity.js';
 
 @Injectable()
 export class UsersRepository extends BaseRepository<User> {
   constructor(@InjectRepository(User) repository: Repository<User>) {
     super(repository);
+  }
+
+  /** `list()`, of these users only. */
+  listAmong(
+    clinicIds: string[],
+    ids: string[],
+    query: ListQueryDto,
+    config: ListConfig,
+  ): Promise<[User[], number]> {
+    return buildListQuery(this.repository, clinicIds, query, config)
+      .andWhere('user.id = ANY(:ids)', { ids })
+      .getManyAndCount();
+  }
+
+  findActive(clinicIds: string[], ids: string[]): Promise<User[]> {
+    return this.repository.find({
+      where: { id: In(ids), clinicId: In(clinicIds), disabledAt: IsNull() },
+      order: { nameAr: 'ASC', id: 'ASC' },
+    });
   }
 
   // The three methods below take no clinicIds: at sign-in the clinic is not

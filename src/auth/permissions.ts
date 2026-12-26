@@ -7,6 +7,7 @@ export const clinicSections = {
   branches: ['view', 'create', 'update', 'disable'],
   users: ['view', 'create', 'update', 'disable', 'resetPassword'],
   roles: ['view', 'create', 'update', 'delete'],
+  specializations: ['view', 'update'],
   services: ['view', 'create', 'update', 'delete'],
 
   // Reception
@@ -34,6 +35,8 @@ export const platformSections = {
     'disableClinic',
     'viewNotifications',
     'updateNotifications',
+    'viewSpecializations',
+    'updateSpecializations',
   ],
 } as const;
 
@@ -70,11 +73,15 @@ export const grantablePermissions = clinicPermissions.filter(
 export const defaultRoles = {
   'role.manager': grantablePermissions.filter(
     (permission) =>
-      !['clinic.update', 'branches.create', 'branches.disable'].includes(
-        permission,
-      ),
+      ![
+        'clinic.update',
+        'branches.create',
+        'branches.disable',
+        'specializations.update',
+      ].includes(permission),
   ),
   'role.doctor': [
+    'specializations.view',
     'services.view',
     'patients.view',
     'patients.create',
@@ -96,6 +103,7 @@ export const defaultRoles = {
     'dentalChart.update',
   ],
   'role.receptionist': [
+    'specializations.view',
     'services.view',
     'patients.view',
     'patients.create',
@@ -110,6 +118,7 @@ export const defaultRoles = {
     'payments.create',
   ],
   'role.accountant': [
+    'specializations.view',
     'services.view',
     'patients.view',
     'treatmentPlans.view',

@@ -37,6 +37,12 @@ export class ListQueryDto {
   sort?: string;
 }
 
+/** For `isSet` filters: `?disabled=true`. */
+export const ToBoolean = () =>
+  Transform(({ value }: { value: unknown }) =>
+    value === 'true' ? true : value === 'false' ? false : value,
+  );
+
 /** For `in` filters: `?status=a` arrives as a string, `?status=a&status=b` as an array. */
 export const ToArray = () =>
   Transform(({ value }: { value: unknown }) =>

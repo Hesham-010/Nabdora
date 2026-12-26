@@ -147,6 +147,54 @@ export const messages = {
     ar: 'رفع الملفات غير متاح قبل إضافة إعدادات التخزين على السيرفر.',
     en: 'Files cannot be uploaded until the storage is set up on the server.',
   },
+  SPECIALIZATION_NAME_TAKEN: {
+    ar: 'يوجد تخصص آخر بنفس الاسم.',
+    en: 'Another specialization has this name.',
+  },
+  SPECIALIZATION_SLUG_TAKEN: {
+    ar: 'يوجد تخصص آخر بنفس الرابط.',
+    en: 'Another specialization has this link name.',
+  },
+  SPECIALIZATION_ALREADY_ADDED: {
+    ar: 'هذا التخصص مضاف إلى العيادة من قبل.',
+    en: 'The clinic already has this specialization.',
+  },
+  SPECIALIZATION_DISABLED: {
+    ar: 'هذا التخصص موقوف ولا يمكن إضافته.',
+    en: 'This specialization is disabled and cannot be added.',
+  },
+  SLUG_INVALID: {
+    ar: 'استخدم حروفًا إنجليزية صغيرة وأرقامًا وشرطة بينها، مثل internal-medicine.',
+    en: 'Use lowercase English letters and digits with hyphens between them, such as internal-medicine.',
+  },
+  COLOR_INVALID: {
+    ar: 'اكتب اللون بالشكل ‎#1a2b3c‎.',
+    en: 'Write the color like #1a2b3c.',
+  },
+  DOCTOR_ALREADY_ADDED: {
+    ar: 'هذا الطبيب مضاف إلى التخصص من قبل.',
+    en: 'The specialization already has this doctor.',
+  },
+  DOCTOR_TIME_OVERLAP: {
+    ar: 'لدى هذا الطبيب موعد آخر يتداخل مع هذا الوقت، في هذا التخصص أو في تخصص أو فرع آخر.',
+    en: 'This doctor has another time that overlaps this one, in this specialization or in another one or another branch.',
+  },
+  TIME_SHORTER_THAN_SLOT: {
+    ar: 'المدة من البداية إلى النهاية أقصر من مدة الكشف الواحد.',
+    en: 'The time from start to end is shorter than one visit.',
+  },
+  CLOSURE_DATES_REVERSED: {
+    ar: 'يجب ألا يكون آخر يوم قبل أول يوم.',
+    en: 'The last day cannot be before the first day.',
+  },
+  SERVICE_NAME_TAKEN: {
+    ar: 'توجد خدمة أخرى بنفس الاسم في هذا التخصص.',
+    en: 'Another service in this specialization has this name.',
+  },
+  PRICE_TYPE_MISMATCH: {
+    ar: 'اكتب السعر، أو اتركه فارغًا إذا كان يتحدد بعد الكشف.',
+    en: 'Enter a price, or leave it empty when it is set after the exam.',
+  },
   NOTIFICATION_CHANNEL_NOT_SUPPORTED: {
     ar: 'هذا الإشعار لا يُرسل عبر هذه القناة.',
     en: 'This notification is not sent through this channel.',
@@ -292,6 +340,10 @@ export const messages = {
   'validation.isIso8601': {
     ar: 'التاريخ غير صحيح.',
     en: 'The date is not valid.',
+  },
+  'validation.isMilitaryTime': {
+    ar: 'اكتب الوقت بنظام 24 ساعة، مثل 17:30.',
+    en: 'Write the time in 24-hour form, such as 17:30.',
   },
   'validation.isArray': {
     ar: 'يجب أن تكون القيمة قائمة.',

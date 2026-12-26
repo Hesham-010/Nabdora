@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { type EntityManager, IsNull, Repository } from 'typeorm';
+import { type EntityManager, In, IsNull, Repository } from 'typeorm';
 import type { ListQueryDto } from '../database/list-query.dto.js';
 import { Clinic } from './clinic.entity.js';
 
@@ -25,6 +25,10 @@ export class ClinicsRepository {
         'clinic.id = (SELECT own.parent_id FROM clinics own WHERE own.id = :id)',
       )
       .getMany();
+  }
+
+  findOpen(ids: string[]): Promise<Clinic[]> {
+    return this.repository.findBy({ id: In(ids), disabledAt: IsNull() });
   }
 
   async findAllIds(): Promise<string[]> {

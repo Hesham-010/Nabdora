@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { DeepPartial, EntityManager } from 'typeorm';
+import { type DeepPartial, type EntityManager, In } from 'typeorm';
 import { StoredFile } from './file.entity.js';
 
 /**
@@ -15,6 +15,10 @@ export class FilesRepository {
     const file = manager.create(StoredFile, data);
     await manager.insert(StoredFile, file);
     return file;
+  }
+
+  findByIds(manager: EntityManager, ids: string[]): Promise<StoredFile[]> {
+    return manager.findBy(StoredFile, { id: In(ids) });
   }
 
   async delete(manager: EntityManager, id: string): Promise<StoredFile> {

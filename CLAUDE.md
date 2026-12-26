@@ -62,6 +62,8 @@ Every query that returns a list goes through `buildListQuery` (`src/database/lis
 - After it, add conditions with `andWhere` only: `where` and `orWhere` throw because they would break clinic isolation. Do not name parameters `lq_*`, and keep `isolateWhereStatements` on in `database.module.ts`.
 - Search uses the function `search_normalize` of `database/001_search_normalize.sql`.
 
+- A table that belongs to no clinic, such as `specializations`, uses `buildSystemListQuery`, which has no clinic filter. Never use it for clinic data.
+
 Example and reasons: `docs/list-query-design.md`.
 
 ## Base repository
@@ -134,11 +136,24 @@ Design and reasons: `docs/auth-design.md`.
 
 - `src/files` has no routes. Each feature has the upload route of its own images, `PUT` and `DELETE <feature>/:id/<image>`, with its own permission and `@UploadImage(purpose)`.
 - A new public image is a line in `imageRules` (`src/files/images.ts`), a `<image>_file_id` column on the feature's table, and a `link` function passed to `setImage` and `removeImage`. The column has a foreign key on `(<image>_file_id, clinic_id)` to `files (id, clinic_id)`, so the database refuses another clinic's file. `link` locks the row with `for_no_key_update`: `clinics.repository.ts` is the example.
-- The service checks that the user may change the row before calling `setImage`.
+- The service checks that the user may change the row before calling `setImage`. It reads the images of its rows with `imagesOf(fileIds)`, and deletes a row that has images through `deleteWithImages`, or the files stay in the storage.
 - `files.clinic_id` is null only for `specializationIcon` and `specializationImage` (owner's decision), and a check in the database enforces it.
 - Images are drawn again as WebP, which drops the photo's location and anything hidden in the file. Never store an upload as it came. SVG, GIF and HEIC are refused.
 - `PUBLIC_DISK` is a Cloudflare R2 bucket that anyone can read. **Never put a patient's file in it.** Patient files get a private bucket, and are downloaded only through the API, with the patients module.
 - Without the storage settings the server runs and uploads answer `FILES_OFF`. The e2e tests use `InMemoryDisk` in place of `PUBLIC_DISK`.
+
+## Specializations and services
+
+- `specializations` is one list for the whole system and has no `clinic_id` (owner's decision). Only the super admin changes it, in `src/platform/dashboard`. It starts empty: no data in the SQL files.
+- `clinic_specializations` is what each clinic chose. Doctors, times, services and, later, bookings link to its `id`, never to the general one. In the API that id is `clinicSpecializationId`.
+- `clinic_specializations`, their doctors, and `services` belong to the main clinic. Read them with `user.roleClinicIds`, so a branch account sees them; change them only when `user.clinicIds` has the main clinic, else `FORBIDDEN`.
+- Times and closures belong to a place, the main clinic or a branch: read and change them with `user.clinicIds`.
+- Any account the clinic puts in a specialization is a doctor in it. Never tell a doctor by the role's name.
+- `doctor_times_no_overlap` in the database keeps a doctor in one place at a time, past midnight too.
+- Specialty screens open by `module_key`, never by the name. A new one is a line in `specialtyModules`.
+- A service has one price for all branches (owner's decision), in piasters. An invoice must copy its name and price, never read the current ones.
+- Choosing a service is optional when booking (owner's decision).
+- The website finds the clinic with `ClinicsService.openPlacesOf(clinicId)`, which answers 404 for a disabled one. Doctors' phones, the reason of a closure and a price the clinic hides never reach it.
 
 ## Responses
 
@@ -165,7 +180,7 @@ Every error response has one shape, built by `AllExceptionsFilter` (`src/errors/
 - `code` never changes with the language; clients branch on it, never on `message`. `errors` is empty except for validation.
 - Services throw `new AppException(HttpStatus.CONFLICT, 'APPOINTMENT_OVERLAP', params?)`. Add the code to `messages.ts` first. The text of Nest's own exceptions (`NotFoundException('...')`) never reaches the client; only their status does.
 - Validation messages come from the rule's name. For a special message, pass a key: `@Matches(/.../, { message: 'SOME_KEY' satisfies MessageKey })`.
-- Database errors are mapped in `ERROR_CODES` as a safety net with a general message. When the user needs to know what is duplicated, the service checks first and throws its own code.
+- Database errors are mapped in `ERROR_CODES` as a safety net with a general message. When the user needs to know what is duplicated or overlaps, name the constraint in the SQL file and turn it into its own code with `.catch(onConstraint({ constraint_name: 'CODE' }))` (`src/errors/on-constraint.ts`): a check before the write misses two requests at the same moment.
 - 5xx and database errors are logged on the server. Query values are left out because they may be patient data, so keep TypeORM's `error` logging off and pass values as query parameters, never inside the SQL.
 
 ## Translation

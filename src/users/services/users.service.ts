@@ -5,6 +5,7 @@ import type { EntityManager, QueryDeepPartialEntity } from 'typeorm';
 import { allPermissions, permissionsOf } from '../../auth/permissions.js';
 import type { AuthUser } from '../../auth/principals.js';
 import { ClinicsService } from '../../clinics/services/clinics.service.js';
+import type { ListQueryDto } from '../../database/list-query.dto.js';
 import type { ListConfig } from '../../database/list-query.js';
 import { AppException } from '../../errors/app.exception.js';
 import type { Role } from '../../roles/role.entity.js';
@@ -115,6 +116,25 @@ export class UsersService {
 
   list(user: AuthUser, query: UserListDto): Promise<[User[], number]> {
     return this.users.list(user.clinicIds, query, userList);
+  }
+
+  /** For a list of doctors: whoever sees it may not search phones. */
+  listAmong(
+    clinicIds: string[],
+    ids: string[],
+    query: ListQueryDto,
+  ): Promise<[User[], number]> {
+    return this.users.listAmong(clinicIds, ids, query, {
+      ...userList,
+      filters: {},
+      search: ['user.nameAr', 'user.nameEn'],
+      defaultSort: 'name',
+    });
+  }
+
+  /** Of these users, the ones that are not disabled, by name. */
+  findActive(clinicIds: string[], ids: string[]): Promise<User[]> {
+    return this.users.findActive(clinicIds, ids);
   }
 
   async create(

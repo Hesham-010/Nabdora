@@ -7,9 +7,8 @@ import {
   IsString,
   IsUUID,
   MaxLength,
-  ValidateIf,
 } from 'class-validator';
-import { ToEmail, ToPhone, Trim } from '../../auth/contact.js';
+import { IfSent, ToEmail, ToPhone, Trim } from '../../auth/contact.js';
 import { ListQueryDto } from '../../database/list-query.dto.js';
 import type { User } from '../user.entity.js';
 
@@ -57,9 +56,6 @@ export class CreateUserDto {
   @IsEmail()
   email?: string;
 }
-
-/** Validates a field only when it was sent. Unlike `@IsOptional()`, null is refused. */
-const IfSent = () => ValidateIf((_, value: unknown) => value !== undefined);
 
 export class UpdateUserDto {
   @IfSent()
