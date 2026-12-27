@@ -10,11 +10,14 @@ import {
 } from '@nestjs/common';
 import { RequirePermission } from '../../auth/access.decorators.js';
 import { ClinicsService } from '../../clinics/services/clinics.service.js';
-import { ListQueryDto } from '../../database/list-query.dto.js';
 import { Page } from '../../response/response.interceptor.js';
 import { toUserResponse } from '../../users/dashboard/users.dto.js';
 import { PlatformService } from '../services/platform.service.js';
-import { CreateClinicDto, toClinicResponse } from './platform-clinics.dto.js';
+import {
+  ClinicListDto,
+  CreateClinicDto,
+  toClinicResponse,
+} from './platform-clinics.dto.js';
 
 /** The super admin's screens. */
 @Controller('dashboard/platform/clinics')
@@ -26,7 +29,7 @@ export class PlatformClinicsController {
 
   @Get()
   @RequirePermission('platform.viewClinics')
-  async list(@Query() query: ListQueryDto) {
+  async list(@Query() query: ClinicListDto) {
     const [items, total] = await this.clinics.listMain(query);
     return new Page(items.map(toClinicResponse), total, query);
   }

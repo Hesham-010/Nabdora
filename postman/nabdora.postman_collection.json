@@ -3231,7 +3231,7 @@
                     "me"
                   ]
                 },
-                "description": "بيانات المستخدم وصلاحياته، عشان الداشبورد تعرف تظهر أنهي شاشات. `clinicId` و`role` بيكونوا null للسوبر أدمن."
+                "description": "بيانات المستخدم وصلاحياته، عشان الداشبورد تعرف تظهر أنهي شاشات. `clinic` اسم عيادة الحساب أو فرعه، و`mainClinic` اسم العيادة الرئيسية لو الحساب على فرع، وغير كده null. `clinicId` و`clinic` و`role` بيكونوا null للسوبر أدمن."
               },
               "response": [
                 {
@@ -3267,7 +3267,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"5983a66d-7df6-4406-b5c4-270635b7537b\",\n    \"nameAr\": \"Admin\",\n    \"nameEn\": null,\n    \"isSuperAdmin\": true,\n    \"clinicId\": null,\n    \"role\": null,\n    \"permissions\": [\n      \"clinic.view\",\n      \"clinic.update\",\n      \"branches.view\",\n      \"branches.create\",\n      \"branches.update\",\n      \"branches.disable\",\n      \"users.view\",\n      \"users.create\",\n      \"users.update\",\n      \"users.disable\",\n      \"users.resetPassword\",\n      \"roles.view\",\n      \"roles.create\",\n      \"roles.update\",\n      \"roles.delete\",\n      \"specializations.view\",\n      \"specializations.update\",\n      \"services.view\",\n      \"services.create\",\n      \"services.update\",\n      \"services.delete\",\n      \"patients.view\",\n      \"patients.create\",\n      \"patients.update\",\n      \"patients.delete\",\n      \"appointments.view\",\n      \"appointments.create\",\n      \"appointments.update\",\n      \"appointments.cancel\",\n      \"doctorSchedules.view\",\n      \"doctorSchedules.update\",\n      \"medicalHistory.view\",\n      \"medicalHistory.update\",\n      \"visits.view\",\n      \"visits.create\",\n      \"visits.update\",\n      \"treatmentPlans.view\",\n      \"treatmentPlans.create\",\n      \"treatmentPlans.update\",\n      \"dentalChart.view\",\n      \"dentalChart.update\",\n      \"payments.view\",\n      \"payments.create\",\n      \"payments.discount\",\n      \"payments.refund\",\n      \"platform.viewClinics\",\n      \"platform.createClinic\",\n      \"platform.disableClinic\"\n    ],\n    \"mustChangePassword\": false\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"5983a66d-7df6-4406-b5c4-270635b7537b\",\n    \"nameAr\": \"Admin\",\n    \"nameEn\": null,\n    \"isSuperAdmin\": true,\n    \"clinicId\": null,\n    \"clinic\": null,\n    \"mainClinic\": null,\n    \"role\": null,\n    \"permissions\": [\n      \"clinic.view\",\n      \"clinic.update\",\n      \"branches.view\",\n      \"branches.create\",\n      \"branches.update\",\n      \"branches.disable\",\n      \"users.view\",\n      \"users.create\",\n      \"users.update\",\n      \"users.disable\",\n      \"users.resetPassword\",\n      \"roles.view\",\n      \"roles.create\",\n      \"roles.update\",\n      \"roles.delete\",\n      \"specializations.view\",\n      \"specializations.update\",\n      \"services.view\",\n      \"services.create\",\n      \"services.update\",\n      \"services.delete\",\n      \"patients.view\",\n      \"patients.create\",\n      \"patients.update\",\n      \"patients.delete\",\n      \"appointments.view\",\n      \"appointments.create\",\n      \"appointments.update\",\n      \"appointments.cancel\",\n      \"doctorSchedules.view\",\n      \"doctorSchedules.update\",\n      \"medicalHistory.view\",\n      \"medicalHistory.update\",\n      \"visits.view\",\n      \"visits.create\",\n      \"visits.update\",\n      \"treatmentPlans.view\",\n      \"treatmentPlans.create\",\n      \"treatmentPlans.update\",\n      \"dentalChart.view\",\n      \"dentalChart.update\",\n      \"payments.view\",\n      \"payments.create\",\n      \"payments.discount\",\n      \"payments.refund\",\n      \"platform.viewClinics\",\n      \"platform.createClinic\",\n      \"platform.disableClinic\"\n    ],\n    \"mustChangePassword\": false\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -3961,10 +3961,22 @@
                       "key": "limit",
                       "value": "20",
                       "description": "عدد العناصر، من 1 إلى 100. الافتراضي 20"
+                    },
+                    {
+                      "key": "search",
+                      "value": "النور",
+                      "description": "بحث في الاسم العربي والإنجليزي، من 2 إلى 100 حرف. الهمزات والتاء المربوطة مش بتفرق",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sort",
+                      "value": "-createdAt",
+                      "description": "name أو -name أو createdAt أو -createdAt. علامة - معناها تنازلي. الافتراضي -createdAt",
+                      "disabled": true
                     }
                   ]
                 },
-                "description": "العيادات الرئيسية، الأحدث أولًا. الصلاحية: `platform.viewClinics`.\n\nالكود بيقبل `search` و`sort` هنا من غير خطأ، لكن مالهمش أي تأثير على النتيجة، عشان كده مش مضافين."
+                "description": "العيادات الرئيسية، الأحدث أولًا. الصلاحية: `platform.viewClinics`."
               },
               "response": [
                 {
@@ -3998,6 +4010,18 @@
                           "key": "limit",
                           "value": "20",
                           "description": "عدد العناصر، من 1 إلى 100. الافتراضي 20"
+                        },
+                        {
+                          "key": "search",
+                          "value": "النور",
+                          "description": "بحث في الاسم العربي والإنجليزي، من 2 إلى 100 حرف. الهمزات والتاء المربوطة مش بتفرق",
+                          "disabled": true
+                        },
+                        {
+                          "key": "sort",
+                          "value": "-createdAt",
+                          "description": "name أو -name أو createdAt أو -createdAt. علامة - معناها تنازلي. الافتراضي -createdAt",
+                          "disabled": true
                         }
                       ]
                     }
@@ -4045,6 +4069,18 @@
                           "key": "limit",
                           "value": "20",
                           "description": "عدد العناصر، من 1 إلى 100. الافتراضي 20"
+                        },
+                        {
+                          "key": "search",
+                          "value": "النور",
+                          "description": "بحث في الاسم العربي والإنجليزي، من 2 إلى 100 حرف. الهمزات والتاء المربوطة مش بتفرق",
+                          "disabled": true
+                        },
+                        {
+                          "key": "sort",
+                          "value": "-createdAt",
+                          "description": "name أو -name أو createdAt أو -createdAt. علامة - معناها تنازلي. الافتراضي -createdAt",
+                          "disabled": true
                         }
                       ]
                     }

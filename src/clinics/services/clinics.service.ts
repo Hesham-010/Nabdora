@@ -2,6 +2,7 @@ import { HttpStatus, Injectable } from '@nestjs/common';
 import type { EntityManager } from 'typeorm';
 import type { AuthUser } from '../../auth/principals.js';
 import type { ListQueryDto } from '../../database/list-query.dto.js';
+import type { ListConfig } from '../../database/list-query.js';
 import { AppException } from '../../errors/app.exception.js';
 import {
   FilesService,
@@ -11,7 +12,18 @@ import {
 import type { Clinic } from '../clinic.entity.js';
 import { ClinicsRepository } from '../clinics.repository.js';
 
+export const clinicList: ListConfig = {
+  alias: 'clinic',
+  filters: {},
+  search: ['clinic.nameAr', 'clinic.nameEn'],
+  sort: { name: 'clinic.nameAr', createdAt: 'clinic.createdAt' },
+  defaultSort: '-createdAt',
+};
+
 export interface ClinicAccess {
+  clinic: Clinic;
+  /** `clinic` itself, unless it is a branch. */
+  mainClinic: Clinic;
   mainClinicId: string;
   /** What an account of this clinic may use: a branch, or a main clinic with its branches. */
   clinicIds: string[];
@@ -34,6 +46,8 @@ export class ClinicsService {
       : own;
     if (!main || own.disabledAt || main.disabledAt) return null;
     return {
+      clinic: own,
+      mainClinic: main,
       mainClinicId: main.id,
       clinicIds: family
         .filter(({ id, parentId }) => id === clinicId || parentId === clinicId)
@@ -74,7 +88,7 @@ export class ClinicsService {
   }
 
   listMain(query: ListQueryDto): Promise<[Clinic[], number]> {
-    return this.clinics.listMain(query);
+    return this.clinics.listMain(query, clinicList);
   }
 
   createMain(

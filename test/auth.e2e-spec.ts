@@ -224,6 +224,54 @@ describe('Authentication and permissions (e2e)', () => {
       );
       await as(admin, 'get', '/dashboard/platform/clinics').expect(200);
     });
+
+    it('searches and sorts the main clinics by name', async () => {
+      const [first, second] = [await newClinic(), await newClinic()];
+      for (const [id, name] of [
+        [first.id, 'عيادة الأمل ب'],
+        [first.branchId, 'عيادة الأمل فرع'],
+        [second.id, 'عيادة الأمل أ'],
+      ]) {
+        await dataSource.query(
+          'UPDATE clinics SET name_ar = $1 WHERE id = $2',
+          [name, id],
+        );
+      }
+      const list = (query: string) =>
+        as(admin, 'get', `/dashboard/platform/clinics?${query}`);
+      const search = `search=${encodeURIComponent('الامل')}`;
+      const { body } = await list(`${search}&sort=name`).expect(200);
+      expect(body.data.map((row: { id: string }) => row.id)).toEqual([
+        second.id,
+        first.id,
+      ]);
+      expect(body.meta.total).toBe(2);
+      await expectCode(list('sort=phone'), 400, 'VALIDATION_ERROR');
+    });
+
+    it('tells every account the name of its clinic', async () => {
+      const clinic = await newClinic();
+      const { session } = await addUser(
+        clinic.owner,
+        clinic.branchId,
+        clinic.doctorRole,
+      );
+      const main = { id: clinic.id, nameAr: 'عيادة', nameEn: null };
+      for (const [who, names] of [
+        [
+          session,
+          {
+            clinic: { id: clinic.branchId, nameAr: 'فرع', nameEn: null },
+            mainClinic: main,
+          },
+        ],
+        [clinic.owner, { clinic: main, mainClinic: null }],
+        [admin, { clinic: null, mainClinic: null }],
+      ] as const) {
+        const me = await as(who, 'get', '/dashboard/auth/me').expect(200);
+        expect(me.body.data).toMatchObject(names);
+      }
+    });
   });
 
   describe('sign-in', () => {

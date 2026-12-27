@@ -2,6 +2,7 @@ import { Type } from 'class-transformer';
 import {
   IsDefined,
   IsEmail,
+  IsIn,
   IsNotEmpty,
   IsOptional,
   IsPhoneNumber,
@@ -11,6 +12,15 @@ import {
 } from 'class-validator';
 import { ToEmail, ToPhone, Trim } from '../../auth/contact.js';
 import type { Clinic } from '../../clinics/clinic.entity.js';
+import { clinicList } from '../../clinics/services/clinics.service.js';
+import { ListQueryDto } from '../../database/list-query.dto.js';
+import { sortOptions } from '../../database/list-query.js';
+
+export class ClinicListDto extends ListQueryDto {
+  @IsOptional()
+  @IsIn(sortOptions(clinicList.sort))
+  declare sort?: string;
+}
 
 export class CreateOwnerDto {
   @Trim()

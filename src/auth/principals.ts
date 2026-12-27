@@ -1,6 +1,12 @@
 import type { Lang } from '../i18n/messages.js';
 import type { Permission } from './permissions.js';
 
+export interface ClinicName {
+  id: string;
+  nameAr: string;
+  nameEn: string | null;
+}
+
 /** The signed-in dashboard user, loaded from the database on every request. */
 export interface AuthUser {
   kind: 'user';
@@ -11,6 +17,10 @@ export interface AuthUser {
   isSuperAdmin: boolean;
   /** Null for the super admin. */
   clinicId: string | null;
+  /** Its name, for screens. Null for the super admin. */
+  clinic: ClinicName | null;
+  /** Only for an account on a branch: the clinic the branch belongs to. */
+  mainClinic: ClinicName | null;
   /** The clinics whose data this user may touch. Pass it to services and repositories. */
   clinicIds: string[];
   /**

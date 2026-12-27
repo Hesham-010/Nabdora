@@ -78,6 +78,7 @@ export class DashboardAuthController {
   @SignedInUser()
   me(@CurrentUser() user: AuthUser) {
     const { id, nameAr, nameEn, isSuperAdmin, clinicId, role } = user;
+    const { clinic, mainClinic } = user;
     const { permissions, mustChangePassword } = user;
     return {
       id,
@@ -85,6 +86,8 @@ export class DashboardAuthController {
       nameEn,
       isSuperAdmin,
       clinicId,
+      clinic,
+      mainClinic,
       role,
       permissions,
       mustChangePassword,

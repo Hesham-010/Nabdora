@@ -2,6 +2,10 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { type EntityManager, In, IsNull, Repository } from 'typeorm';
 import type { ListQueryDto } from '../database/list-query.dto.js';
+import {
+  buildSystemListQuery,
+  type ListConfig,
+} from '../database/list-query.js';
 import { Clinic } from './clinic.entity.js';
 
 /** `clinics` is the tenant itself and has no clinic_id, so this does not extend `BaseRepository`. */
@@ -36,14 +40,14 @@ export class ClinicsRepository {
     return rows.map(({ id }) => id);
   }
 
-  /** Main clinics, newest first. For the super admin only. */
-  listMain({ page, limit }: ListQueryDto): Promise<[Clinic[], number]> {
-    return this.repository.findAndCount({
-      where: { parentId: IsNull() },
-      order: { createdAt: 'DESC', id: 'ASC' },
-      take: limit,
-      skip: (page - 1) * limit,
-    });
+  /** Every main clinic. For the super admin only. */
+  listMain(
+    query: ListQueryDto,
+    config: ListConfig,
+  ): Promise<[Clinic[], number]> {
+    return buildSystemListQuery(this.repository, query, config)
+      .andWhere('clinic.parentId IS NULL')
+      .getManyAndCount();
   }
 
   async insertMain(

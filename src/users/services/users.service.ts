@@ -4,6 +4,7 @@ import { PasswordHasher, SessionService } from '@nestjs/authentication';
 import type { EntityManager, QueryDeepPartialEntity } from 'typeorm';
 import { allPermissions, permissionsOf } from '../../auth/permissions.js';
 import type { AuthUser } from '../../auth/principals.js';
+import type { Clinic } from '../../clinics/clinic.entity.js';
 import { ClinicsService } from '../../clinics/services/clinics.service.js';
 import type { ListQueryDto } from '../../database/list-query.dto.js';
 import type { ListConfig } from '../../database/list-query.js';
@@ -28,6 +29,8 @@ export const userList: ListConfig = {
   sort: { name: 'user.nameAr', createdAt: 'user.createdAt' },
   defaultSort: '-createdAt',
 };
+
+const nameOf = ({ id, nameAr, nameEn }: Clinic) => ({ id, nameAr, nameEn });
 
 /** Shown once to whoever creates or resets the account. The user must replace it. */
 export interface TemporaryPassword {
@@ -62,6 +65,8 @@ export class UsersService {
       const clinicIds = await this.clinics.allIds();
       return {
         ...common,
+        clinic: null,
+        mainClinic: null,
         clinicIds,
         roleClinicIds: clinicIds,
         role: null,
@@ -74,6 +79,8 @@ export class UsersService {
     const role = await this.roles.get(roleClinicIds, user.roleId);
     return {
       ...common,
+      clinic: nameOf(access.clinic),
+      mainClinic: access.clinic.parentId ? nameOf(access.mainClinic) : null,
       clinicIds: access.clinicIds,
       roleClinicIds,
       role: { id: role.id, name: role.name },
