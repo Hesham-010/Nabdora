@@ -33,6 +33,10 @@ export class User {
   @Column({ type: 'text', nullable: true })
   email: string | null;
 
+  /** A forgotten password is reset by email only once this is set. */
+  @Column({ type: 'timestamptz', name: 'email_verified_at', nullable: true })
+  emailVerifiedAt: Date | null;
+
   @Column({ type: 'text', name: 'password_hash' })
   passwordHash: string;
 

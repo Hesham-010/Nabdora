@@ -4,6 +4,7 @@ import { AuthorizationModule } from '@nestjs/authorization';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppConfig } from '../config/app-config.js';
+import { ClinicsModule } from '../clinics/clinics.module.js';
 import { NotificationsModule } from '../notifications/notifications.module.js';
 import { PatientAccountsModule } from '../patient-accounts/patient-accounts.module.js';
 import { UsersModule } from '../users/users.module.js';
@@ -14,6 +15,7 @@ import {
 } from './auth.entities.js';
 import { AuthStore } from './auth.store.js';
 import { DashboardAuthController } from './dashboard/auth.controller.js';
+import { StaffEmailsController } from './dashboard/staff-emails.controller.js';
 import { throttlers } from './limit-attempts.js';
 import { PermissionPolicy } from './permission.policy.js';
 import { ABSOLUTE_DAYS, IDLE_DAYS } from './refresh-cookie.js';
@@ -22,6 +24,7 @@ import {
   PatientPasswordResetMailer,
   PatientVerificationMailer,
 } from './services/patient-mailer.js';
+import { StaffEmailsService } from './services/staff-emails.service.js';
 import { PatientAuthStrategy } from './strategies/patient-auth.strategy.js';
 import { UserAuthStrategy } from './strategies/user-auth.strategy.js';
 import { PatientAuthController } from './website/patient-auth.controller.js';
@@ -57,11 +60,16 @@ import { PatientAuthController } from './website/patient-auth.controller.js';
       RefreshTokenEntity,
       EmailTokenEntity,
     ]),
+    ClinicsModule,
     NotificationsModule,
     UsersModule,
     PatientAccountsModule,
   ],
-  controllers: [DashboardAuthController, PatientAuthController],
+  controllers: [
+    DashboardAuthController,
+    StaffEmailsController,
+    PatientAuthController,
+  ],
   providers: [
     AuthStore,
     UserAuthStrategy,
@@ -70,6 +78,8 @@ import { PatientAuthController } from './website/patient-auth.controller.js';
     PatientVerificationMailer,
     PatientPasswordResetMailer,
     DeviceSessionsService,
+    StaffEmailsService,
   ],
+  exports: [StaffEmailsService],
 })
 export class AuthModule {}

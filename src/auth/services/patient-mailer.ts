@@ -13,7 +13,7 @@ import {
 import { PatientAccountsService } from '../../patient-accounts/services/patient-accounts.service.js';
 
 /** The email is all this does, so a failure must reach the caller. */
-async function sendLink(
+export async function sendLink(
   notifications: NotificationsService,
   notification: Notification,
 ): Promise<void> {

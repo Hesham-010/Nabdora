@@ -5,6 +5,7 @@ import {
   HttpCode,
   Param,
   ParseUUIDPipe,
+  Patch,
   Post,
   Query,
 } from '@nestjs/common';
@@ -17,6 +18,8 @@ import {
   ClinicListDto,
   CreateClinicDto,
   toClinicResponse,
+  toClinicReview,
+  UpdateSlugDto,
 } from './platform-clinics.dto.js';
 
 /** The super admin's screens. */
@@ -30,7 +33,7 @@ export class PlatformClinicsController {
   @Get()
   @RequirePermission('platform.viewClinics')
   async list(@Query() query: ClinicListDto) {
-    const [items, total] = await this.clinics.listMain(query);
+    const [items, total] = await this.platform.listClinics(query);
     return new Page(items.map(toClinicResponse), total, query);
   }
 
@@ -41,9 +44,34 @@ export class PlatformClinicsController {
     const { clinic, owner, temporaryPassword } =
       await this.platform.createClinic(dto);
     return {
-      ...toClinicResponse(clinic),
+      ...toClinicResponse({ clinic, branchesCount: 0 }),
       owner: { ...toUserResponse(owner), temporaryPassword },
     };
+  }
+
+  /** With its details and owners, to review it. */
+  @Get(':id')
+  @RequirePermission('platform.viewClinics')
+  async get(@Param('id', ParseUUIDPipe) id: string) {
+    return toClinicReview(await this.platform.getClinic(id));
+  }
+
+  /** The website shows it from now on. The owner gets a message. */
+  @Post(':id/approve')
+  @HttpCode(204)
+  @RequirePermission('platform.approveClinic')
+  async approve(@Param('id', ParseUUIDPipe) id: string) {
+    await this.platform.approveClinic(id);
+  }
+
+  /** The old link stops working. Null removes the clinic's page. */
+  @Patch(':id')
+  @RequirePermission('platform.updateClinic')
+  async updateSlug(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() { slug }: UpdateSlugDto,
+  ) {
+    return toClinicResponse(await this.platform.setSlug(id, slug));
   }
 
   /** Every account of the clinic and its branches stops at once. Nothing is deleted. */

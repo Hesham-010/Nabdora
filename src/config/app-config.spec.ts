@@ -108,12 +108,15 @@ describe('readConfig', () => {
 
   it('requires real email settings in production', () => {
     const production = { ...required, NODE_ENV: 'production' };
-    expect(() => readConfig(production)).toThrow(/SMTP_URL[^]*MAIL_FROM/);
+    expect(() => readConfig(production)).toThrow(
+      /DASHBOARD_URL[^]*SMTP_URL[^]*MAIL_FROM/,
+    );
     expect(() =>
       readConfig({
         ...production,
         SMTP_URL: 'smtps://u:p@smtp.example.com',
         MAIL_FROM: 'Nabdora <no-reply@example.com>',
+        DASHBOARD_URL: 'https://app.example.com/',
       }),
     ).not.toThrow();
   });

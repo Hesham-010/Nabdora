@@ -34,7 +34,7 @@ When rules conflict: correctness and data isolation first, then simplicity, then
 ## System design
 
 - A clinic is the tenant and has one or more branches. Clinics and branches are rows in the same `clinics` table, a branch pointing to its main clinic (self relation). Every table is linked to `clinics` by a required `clinic_id`, and every read, update and delete is scoped by it. Agree any exception with the owner first; `clinics` itself is scoped by its own `id`. There is no `branch_id`: a row that belongs to a branch stores the branch's id in `clinic_id`.
-- Take the allowed clinic ids (a branch, or a main clinic with its branches) from the authenticated user's own `clinic_id`. One account belongs to exactly one clinic, so there is no memberships table. The sign-in strategy loads them on every request into `request.user.clinicIds`; controllers take `@CurrentUser() user: AuthUser` and pass it, or its `clinicIds`, to services. Never take them on trust from the body, query or URL. A client may only narrow within them. Every feature touching clinic data has a test proving clinic A cannot read or change clinic B's data.
+- Take the allowed clinic ids from the authenticated user's own `clinic_id`: that place only, or the main clinic with all its branches when the role has `branches.viewAll` (owner's decision). One account belongs to exactly one clinic, so there is no memberships table. The sign-in strategy loads them on every request into `request.user.clinicIds`; controllers take `@CurrentUser() user: AuthUser` and pass it, or its `clinicIds`, to services. Never take them on trust from the body, query or URL. A client may only narrow within them. Every feature touching clinic data has a test proving clinic A cannot read or change clinic B's data.
 - The tables come from the numbered files of `database/`. The server runs the ones a database has not run yet when it starts (owner's decision), in `src/database/apply-sql-files.ts`. A change to the tables is a new file with the next number: never edit or rename one that was pushed, because databases that ran it will not run it again. Each file is one transaction, so it holds no `BEGIN` or `COMMIT`. No TypeORM migrations, and never turn on `synchronize`: it drops the constraints and indexes that the entities do not have. Enforce invariants in the database too (foreign keys, unique, not null, checks).
 - Writes that must succeed together share one transaction. Never call an external service inside it.
 - Store money as integer minor units or `numeric`, never as a float. Store times as `timestamptz`.
@@ -86,14 +86,15 @@ Design and reasons: `docs/auth-design.md`.
   - `@SignedInUser()`: dashboard, any signed-in user.
   - `@SignedInPatient()`: website, a patient with a confirmed email. `{ verifiedEmail: false }` also lets in one who has not confirmed it.
   - `@Public()`: anyone, such as a website visitor.
-- Permissions live in `src/auth/permissions.ts`, by section. A new feature adds its section there and nowhere else. Owners get a new permission at once; other roles get it when the owner ticks it. Never check a role's name in code, only a permission.
+- Permissions live in `src/auth/permissions.ts`, by section. A new feature adds its section there and nowhere else. The super admin has them all, except changing roles: each clinic's roles belong to its owner (owner's decision). Owners get a new permission at once; other roles get it when the owner ticks it. Never check a role's name in code, only a permission.
 - A permission says what a user may do, `clinicIds` says to whose data. A route needs both.
 - The access token is a JWT of 10 minutes that holds only ids. Role, permissions, clinics and the device session are read from the database on every request, so never put them in the token.
-- `patient_accounts` has no `clinic_id` (owner's decision): one patient may go to several clinics with the same account. The medical file is separate per clinic (owner's decision): it has a `clinic_id`, and no clinic sees another clinic's file. A main clinic and its branches share one file per patient. Reception confirms the link between an account and a file; never link them automatically by phone number. Not built yet: a branch account's `clinicIds` holds only its branch, so agree how it reaches the shared file before building patients.
+- `patient_accounts` has no `clinic_id` (owner's decision): one patient may go to several clinics with the same account. The medical file is separate per clinic (owner's decision): it has a `clinic_id`, and no clinic sees another clinic's file. A main clinic and its branches share one file per patient. Reception confirms the link between an account and a file; never link them automatically by phone number. Not built yet: the `clinicIds` of an account without `branches.viewAll` holds only its own place, so agree how it reaches the shared file before building patients.
 - `sessions`, `refresh_tokens` and `email_tokens` have no `clinic_id` either: they belong to an account. A super admin's row in `users` has a null `clinic_id`.
 - The super admin stays (owner's decision). Two-step verification for it must be built before production; until then, do not release to production.
 - Creating accounts, giving roles and resetting passwords go through `UsersService`, which stops anyone from managing an account with more permissions than theirs.
 - Put `@LimitAttempts()` on every route that checks a password, and `@LimitEmails()` on every route that sends an email.
+- `StaffEmailsService` confirms staff emails and resets forgotten passwords, for a confirmed email only and never for a super admin. Its links open on `DASHBOARD_URL`.
 - The e2e tests start their own temporary PostgreSQL (`test/support/postgres.ts`) and never touch the database in `.env`.
 
 ## Cache
@@ -142,6 +143,16 @@ Design and reasons: `docs/auth-design.md`.
 - `PUBLIC_DISK` is a Cloudflare R2 bucket that anyone can read. **Never put a patient's file in it.** Patient files get a private bucket, and are downloaded only through the API, with the patients module.
 - Without the storage settings the server runs and uploads answer `FILES_OFF`. The e2e tests use `InMemoryDisk` in place of `PUBLIC_DISK`.
 
+## Clinics and branches
+
+- `RegistrationService.open` (`src/registration`) is the only way to open a clinic: with its roles and its owner, in one transaction. The owner registers it, or the super admin adds it (owner's decision).
+- A clinic that registers itself is `unconfirmed` until its owner confirms the email: nobody signs in, and it is deleted after 7 days. Then it is `pending`: the dashboard works, and the website shows nothing until the super admin approves it. One the super admin adds is confirmed and approved from the start.
+- The settings, logo and `slug` belong to the main clinic. The clinic changes its settings; only the super admin changes the `slug` and the approval. A main clinic without a `slug` has no page.
+- `branches.create` and `branches.disable` need `branches.viewAll` in the same role.
+- Disabling the main clinic does not touch its branches, so enabling it does not open a branch that was disabled on its own.
+- A place has 10 photos at most, in `clinic_images`. The first is the cover.
+- The database refuses a branch of a branch.
+
 ## Specializations and services
 
 - `specializations` is one list for the whole system and has no `clinic_id` (owner's decision). Only the super admin changes it, in `src/platform/dashboard`. It starts empty: no data in the SQL files.
@@ -153,7 +164,7 @@ Design and reasons: `docs/auth-design.md`.
 - Specialty screens open by `module_key`, never by the name. A new one is a line in `specialtyModules`.
 - A service has one price for all branches (owner's decision), in piasters. An invoice must copy its name and price, never read the current ones.
 - Choosing a service is optional when booking (owner's decision).
-- The website finds the clinic with `ClinicsService.openPlacesOf(clinicId)`, which answers 404 for a disabled one. Doctors' phones, the reason of a closure and a price the clinic hides never reach it.
+- The website finds the clinic with `ClinicsService.openPlacesOf(clinicId)`, which answers 404 for one that is disabled, hidden or not approved. Doctors' phones, the reason of a closure and a price the clinic hides never reach it.
 
 ## Responses
 

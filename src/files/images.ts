@@ -19,6 +19,7 @@ const picture: ImageRule = { maxBytes: 5 * MB, side: 1600, smallSide: 400 };
 /** Every public image of the system. A new one is a line here. */
 export const imageRules = {
   clinicLogo: icon,
+  clinicImage: picture,
   specializationIcon: icon,
   specializationImage: picture,
   serviceImage: picture,

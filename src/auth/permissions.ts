@@ -4,7 +4,7 @@ import type { MessageKey } from '../i18n/messages.js';
 export const clinicSections = {
   // Management
   clinic: ['view', 'update'],
-  branches: ['view', 'create', 'update', 'disable'],
+  branches: ['view', 'viewAll', 'create', 'update', 'disable'],
   users: ['view', 'create', 'update', 'disable', 'resetPassword'],
   roles: ['view', 'create', 'update', 'delete'],
   specializations: ['view', 'update'],
@@ -33,6 +33,8 @@ export const platformSections = {
     'viewClinics',
     'createClinic',
     'disableClinic',
+    'approveClinic',
+    'updateClinic',
     'viewNotifications',
     'updateNotifications',
     'viewSpecializations',
@@ -52,12 +54,8 @@ const keysOf = (sections: Record<string, readonly string[]>) =>
   );
 
 export const clinicPermissions = keysOf(clinicSections) as ClinicPermission[];
-export const allPermissions = [
-  ...clinicPermissions,
-  ...keysOf(platformSections),
-] as Permission[];
 
-/** The owner's alone: a role holding one of these could give itself everything else. */
+/** The owner's alone, not even the super admin's: a role holding one of these could give itself everything else. */
 const ownerOnly: ClinicPermission[] = [
   'roles.create',
   'roles.update',
@@ -69,12 +67,25 @@ export const grantablePermissions = clinicPermissions.filter(
   (permission) => !ownerOnly.includes(permission),
 );
 
+export const superAdminPermissions = [
+  ...grantablePermissions,
+  ...keysOf(platformSections),
+] as Permission[];
+
+/** These are about the whole clinic, so they need `branches.viewAll` beside them. */
+const wholeClinicOnly: string[] = ['branches.create', 'branches.disable'];
+
+export const lacksViewAll = (permissions: string[]): boolean =>
+  !permissions.includes('branches.viewAll') &&
+  permissions.some((key) => wholeClinicOnly.includes(key));
+
 /** The roles a new clinic starts with, besides the owner. The owner edits the copies in the database. */
 export const defaultRoles = {
   'role.manager': grantablePermissions.filter(
     (permission) =>
       ![
         'clinic.update',
+        'branches.viewAll',
         'branches.create',
         'branches.disable',
         'specializations.update',
@@ -135,4 +146,8 @@ export const permissionsOf = (role: {
 }): ClinicPermission[] =>
   role.isOwner
     ? clinicPermissions
-    : grantablePermissions.filter((key) => role.permissions.includes(key));
+    : grantablePermissions.filter(
+        (key) =>
+          role.permissions.includes(key) &&
+          !(wholeClinicOnly.includes(key) && lacksViewAll(role.permissions)),
+      );

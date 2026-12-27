@@ -1,4 +1,10 @@
-import { IsNotEmpty, IsString, MaxLength, MinLength } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsPhoneNumber,
+  IsString,
+  MaxLength,
+  MinLength,
+} from 'class-validator';
 import { ToPhone } from '../contact.js';
 
 export class SignInDto {
@@ -23,4 +29,10 @@ export class ChangePasswordDto {
   @MinLength(10)
   @MaxLength(128)
   newPassword: string;
+}
+
+export class PhoneDto {
+  @ToPhone()
+  @IsPhoneNumber()
+  phone: string;
 }

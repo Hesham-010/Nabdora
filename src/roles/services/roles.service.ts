@@ -1,6 +1,10 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
 import type { EntityManager } from 'typeorm';
-import { defaultRoles, permissionsOf } from '../../auth/permissions.js';
+import {
+  defaultRoles,
+  lacksViewAll,
+  permissionsOf,
+} from '../../auth/permissions.js';
 import type { AuthUser } from '../../auth/principals.js';
 import { ClinicsService } from '../../clinics/services/clinics.service.js';
 import type { ListConfig } from '../../database/list-query.js';
@@ -35,12 +39,14 @@ export class RolesService {
 
   async create(user: AuthUser, dto: CreateRoleDto): Promise<Role> {
     const clinicId = await this.clinics.mainIdOf(user.clinicIds, dto.clinicId);
+    assertComplete(dto.permissions);
     await this.assertNameFree(clinicId, dto.name);
     return this.roles.insert(user.clinicIds, { ...dto, clinicId });
   }
 
   async update(user: AuthUser, id: string, dto: UpdateRoleDto): Promise<Role> {
     const role = await this.findEditable(user, id);
+    if (dto.permissions) assertComplete(dto.permissions);
     if (dto.name !== undefined && dto.name !== role.name) {
       await this.assertNameFree(role.clinicId, dto.name);
     }
@@ -60,11 +66,23 @@ export class RolesService {
     return role;
   }
 
+  async ownerRoleOf(mainClinicId: string): Promise<Role> {
+    const role = await this.roles.findOwner(mainClinicId);
+    if (!role) throw new AppException(HttpStatus.NOT_FOUND, 'NOT_FOUND');
+    return role;
+  }
+
+  /** The roles of registrations nobody confirmed. */
+  deleteOf(manager: EntityManager, clinicIds: string[]): Promise<void> {
+    return this.roles.deleteWith(manager, clinicIds);
+  }
+
   /**
    * Nobody gives a role, or manages an account, with more permissions than
    * their own: a manager could otherwise reset the owner's password and sign in as them.
    */
   assertWithin(user: AuthUser, role: Role): void {
+    if (user.isSuperAdmin) return;
     if (!permissionsOf(role).every((key) => user.permissions.includes(key))) {
       throw new AppException(HttpStatus.FORBIDDEN, 'ROLE_ABOVE_YOURS');
     }
@@ -104,5 +122,11 @@ export class RolesService {
     if (await this.roles.existsByName([clinicId], name)) {
       throw new AppException(HttpStatus.CONFLICT, 'ROLE_NAME_TAKEN');
     }
+  }
+}
+
+function assertComplete(permissions: string[]): void {
+  if (lacksViewAll(permissions)) {
+    throw new AppException(HttpStatus.BAD_REQUEST, 'NEEDS_VIEW_ALL_BRANCHES');
   }
 }

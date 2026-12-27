@@ -16,6 +16,10 @@ interface TypeRule {
 export const notificationTypes = {
   emailVerification: { channels: ['email'], required: true },
   passwordReset: { channels: ['email'], required: true },
+  /** To the super admin: it waits for approval. */
+  clinicRegistered: { channels: ['email', 'push'] },
+  /** To its owners: the website shows it now. */
+  clinicApproved: { channels: ['email', 'push'] },
   /** The super admin's test, which also works before a channel is switched on. */
   test: { channels: ['email', 'sms', 'push'], required: true },
 } satisfies Record<string, TypeRule>;

@@ -4,6 +4,7 @@ import {
   type EntityManager,
   In,
   IsNull,
+  Not,
   type QueryDeepPartialEntity,
   Repository,
 } from 'typeorm';
@@ -35,6 +36,45 @@ export class UsersRepository extends BaseRepository<User> {
       where: { id: In(ids), clinicId: In(clinicIds), disabledAt: IsNull() },
       order: { nameAr: 'ASC', id: 'ASC' },
     });
+  }
+
+  findByRole(roleId: string): Promise<User[]> {
+    return this.repository.find({
+      where: { roleId, disabledAt: IsNull() },
+      order: { createdAt: 'ASC', id: 'ASC' },
+    });
+  }
+
+  findSuperAdmins(): Promise<User[]> {
+    return this.repository.findBy({ isSuperAdmin: true, disabledAt: IsNull() });
+  }
+
+  /** Not the super admin, whose password is reset on the server only. */
+  findByVerifiedEmail(email: string): Promise<User | null> {
+    return this.repository.findOneBy({
+      email,
+      emailVerifiedAt: Not(IsNull()),
+      disabledAt: IsNull(),
+      isSuperAdmin: false,
+    });
+  }
+
+  /** Returns false when the account has another email now. */
+  async markVerified(
+    manager: EntityManager,
+    id: string,
+    email: string,
+  ): Promise<boolean> {
+    const { affected } = await manager.update(
+      User,
+      { id, email },
+      { emailVerifiedAt: new Date() },
+    );
+    return affected === 1;
+  }
+
+  async deleteWith(manager: EntityManager, clinicIds: string[]): Promise<void> {
+    await manager.delete(User, { clinicId: In(clinicIds) });
   }
 
   // The three methods below take no clinicIds: at sign-in the clinic is not

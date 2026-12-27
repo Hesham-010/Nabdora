@@ -25,15 +25,13 @@ import type { Lang } from '../../i18n/messages.js';
 import { ReqLang } from '../../i18n/translate.js';
 import { PatientAccountsService } from '../../patient-accounts/services/patient-accounts.service.js';
 import { SignedInPatient } from '../access.decorators.js';
+import { EmailDto, LinkTokenDto, ResetPasswordDto } from '../email.dto.js';
 import { LimitAttempts, LimitEmails } from '../limit-attempts.js';
 import type { AuthPatient } from '../principals.js';
 import { RefreshCookie } from '../refresh-cookie.js';
 import { DeviceSessionsService } from '../services/device-sessions.service.js';
 import {
-  LinkTokenDto,
-  PatientEmailDto,
   PatientLanguageDto,
-  PatientResetPasswordDto,
   PatientSignInDto,
   PatientSignUpDto,
 } from './patient-auth.dto.js';
@@ -162,7 +160,7 @@ export class PatientAuthController {
   @HttpCode(204)
   @Public()
   @LimitEmails()
-  forgotPassword(@Body() { email }: PatientEmailDto) {
+  forgotPassword(@Body() { email }: EmailDto) {
     this.passwordReset.request(email);
   }
 
@@ -170,7 +168,7 @@ export class PatientAuthController {
   @Post('password/reset')
   @HttpCode(204)
   @Public()
-  async resetPassword(@Body() { token, password }: PatientResetPasswordDto) {
+  async resetPassword(@Body() { token, password }: ResetPasswordDto) {
     if (!(await this.passwordReset.reset(token, password))) {
       throw new AppException(HttpStatus.BAD_REQUEST, 'INVALID_LINK');
     }

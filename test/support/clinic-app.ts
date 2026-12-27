@@ -1,4 +1,5 @@
 import { PasswordHasher } from '@nestjs/authentication';
+import { InMemoryMailTransport, MailTransport } from '@nestjs/mail';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { InMemoryDisk } from '@nestjs/storage';
 import { Test } from '@nestjs/testing';
@@ -18,11 +19,14 @@ const PASSWORD = 'a good password';
 export async function startClinicApp() {
   vi.spyOn(ThrottlerGuard.prototype, 'canActivate').mockResolvedValue(true);
   const disk = new InMemoryDisk({ publicUrl: 'https://files.test' });
+  const mailbox = new InMemoryMailTransport();
   const module = await Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(PasswordHasher)
     .useValue(new PasswordHasher({ logN: 10 }))
     .overrideProvider(QueueService)
     .useFactory({ factory: () => new TestQueues() })
+    .overrideProvider(MailTransport)
+    .useValue(mailbox)
     .overrideProvider(PUBLIC_DISK)
     .useValue(disk)
     .compile();
@@ -102,7 +106,9 @@ export async function startClinicApp() {
     app,
     dataSource,
     disk,
+    mailbox,
     admin,
+    newPhone,
     as,
     newClinic,
     addUser,

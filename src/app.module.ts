@@ -8,6 +8,7 @@ import { PlatformModule } from './platform/platform.module.js';
 import { RabbitMqModule } from './rabbitmq/rabbitmq.module.js';
 import { RedisModule } from './redis/redis.module.js';
 import { ResponseInterceptor } from './response/response.interceptor.js';
+import { RegistrationModule } from './registration/registration.module.js';
 import { ServicesModule } from './services/services.module.js';
 import { SpecializationsModule } from './specializations/specializations.module.js';
 import { AppController } from './app.controller.js';
@@ -22,6 +23,7 @@ import { AppService } from './app.service.js';
     ErrorsModule,
     AuthModule,
     PlatformModule,
+    RegistrationModule,
     SpecializationsModule,
     ServicesModule,
   ],

@@ -1,5 +1,4 @@
 import {
-  IsEmail,
   IsIn,
   IsNotEmpty,
   IsString,
@@ -7,22 +6,17 @@ import {
   MinLength,
 } from 'class-validator';
 import type { Lang } from '../../i18n/messages.js';
-import { ToEmail, Trim } from '../contact.js';
+import { Trim } from '../contact.js';
+import { EmailDto } from '../email.dto.js';
 
-export class PatientEmailDto {
-  @ToEmail()
-  @IsEmail()
-  email: string;
-}
-
-export class PatientSignInDto extends PatientEmailDto {
+export class PatientSignInDto extends EmailDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(128)
   password: string;
 }
 
-export class PatientSignUpDto extends PatientEmailDto {
+export class PatientSignUpDto extends EmailDto {
   @Trim()
   @IsString()
   @IsNotEmpty()
@@ -38,17 +32,4 @@ export class PatientSignUpDto extends PatientEmailDto {
 export class PatientLanguageDto {
   @IsIn(['ar', 'en'])
   lang: Lang;
-}
-
-export class LinkTokenDto {
-  @IsString()
-  @IsNotEmpty()
-  token: string;
-}
-
-export class PatientResetPasswordDto extends LinkTokenDto {
-  @IsString()
-  @MinLength(10)
-  @MaxLength(128)
-  password: string;
 }

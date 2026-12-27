@@ -1,12 +1,5 @@
-import { applyDecorators } from '@nestjs/common';
-import {
-  IsBoolean,
-  IsIn,
-  IsOptional,
-  Matches,
-  MaxLength,
-} from 'class-validator';
-import { IfSent, IsText } from '../../auth/contact.js';
+import { IsBoolean, IsIn, IsOptional, Matches } from 'class-validator';
+import { IfSent, IsSlug, IsText } from '../../auth/contact.js';
 import { ListQueryDto, ToBoolean } from '../../database/list-query.dto.js';
 import { sortOptions } from '../../database/list-query.js';
 import type { MessageKey } from '../../i18n/messages.js';
@@ -19,14 +12,6 @@ import {
   type SpecialtyModule,
   specialtyModules,
 } from '../../specializations/specialization.entities.js';
-
-const IsSlug = () =>
-  applyDecorators(
-    Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/, {
-      message: 'SLUG_INVALID' satisfies MessageKey,
-    }),
-    MaxLength(60),
-  );
 
 export class SpecializationListDto extends ListQueryDto {
   @IsOptional()

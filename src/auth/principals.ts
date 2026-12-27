@@ -21,7 +21,10 @@ export interface AuthUser {
   clinic: ClinicName | null;
   /** Only for an account on a branch: the clinic the branch belongs to. */
   mainClinic: ClinicName | null;
-  /** The clinics whose data this user may touch. Pass it to services and repositories. */
+  /**
+   * The clinics whose data this user may touch: their own place, or the whole
+   * clinic with `branches.viewAll`. Pass it to services and repositories.
+   */
   clinicIds: string[];
   /**
    * The clinics whose roles, specializations and services this user may see: a

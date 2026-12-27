@@ -14,6 +14,14 @@ export class RolesRepository extends BaseRepository<Role> {
     return this.repository.existsBy({ clinicId: In(clinicIds), name });
   }
 
+  findOwner(clinicId: string): Promise<Role | null> {
+    return this.repository.findOneBy({ clinicId, isOwner: true });
+  }
+
+  async deleteWith(manager: EntityManager, clinicIds: string[]): Promise<void> {
+    await manager.delete(Role, { clinicId: In(clinicIds) });
+  }
+
   async insertAll(
     manager: EntityManager,
     rows: Pick<Role, 'clinicId' | 'name' | 'isOwner' | 'permissions'>[],

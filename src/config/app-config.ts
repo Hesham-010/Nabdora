@@ -82,6 +82,24 @@ export class AppConfig {
   })
   WEBSITE_URL: string;
 
+  @Transform(({ value }) => String(value).replace(/\/$/, ''))
+  @ValidateIf(
+    (c: AppConfig) =>
+      c.NODE_ENV === 'production' || c.DASHBOARD_URL !== undefined,
+  )
+  @IsUrl(
+    {
+      protocols: ['http', 'https'],
+      require_protocol: true,
+      require_tld: false,
+    },
+    {
+      message:
+        'DASHBOARD_URL must be an address like https://app.example.com. It is required in production',
+    },
+  )
+  DASHBOARD_URL?: string;
+
   @MinLength(32)
   JWT_SECRET: string;
 

@@ -38,6 +38,7 @@ npm install
 | `DATABASE_HOST` `DATABASE_PORT` `DATABASE_USER` `DATABASE_PASSWORD` `DATABASE_NAME` | بيانات PostgreSQL عندك. أو `DATABASE_URL` واحد بدلهم كلهم، ولو موجود هو اللي بيتاخد بيه |
 | `JWT_SECRET` | 32 حرف على الأقل. ولّده بالأمر اللي تحت الجدول |
 | `WEBSITE_URL` | عنوان موقع المرضى، زي `http://localhost:3001`. الروابط اللي في الإيميلات بتفتح عليه |
+| `DASHBOARD_URL` | عنوان الـ dashboard، زي `http://localhost:3002`. روابط إيميلات أصحاب العيادات بتفتح عليه. على جهازك ممكن تسيبه، وفي الـ production إجباري |
 | `REDIS_URL` | `redis://localhost:6379` على جهازك |
 | `RABBITMQ_URL` | `amqp://guest:guest@localhost:5672` على جهازك |
 
@@ -119,6 +120,8 @@ npm run start:dev
 - [ ] **Platform specializations > Create specialization** يضيف أول تخصص. القايمة بتبدأ فاضية، ومفيش عيادة تقدر تختار تخصص قبل ما تضيفه.
 - [ ] **Website > Auth > Sign up** يسجل مريض، ورابط التأكيد يوصل على الإيميل، أو يظهر في الـ log لو `SMTP_URL` لسه فاضي.
 
+- [ ] **Dashboard > Auth > Register clinic** يسجل عيادة بنفسها. رابط التأكيد في الإيميل أو في الـ log: خد الـ `token` منه وابعته في **Verify email**. بعدها ادخل بحسابك تاني، وراجعها من **Platform clinics > Get clinic**، ووافق من **Approve clinic**. صفحتها تظهر في **Website > Clinics > Get clinic page**.
+- [ ] العيادات اللي عملتها قبل التحديث ده مالهاش صفحة على الموقع لحد ما تكتب لها رابط من **Platform clinics > Change clinic link**.
 - [ ] **Clinics > Upload clinic logo** لو ضبطت R2: اختار صورة، وافتح الـ `url` اللي في الرد في المتصفح. لازم الصورة تظهر. لو الرد `SERVICE_UNAVAILABLE` يبقى المفتاح أو اسم الـ bucket غلط، ولو الرفع نجح والرابط ما فتحش يبقى `FILES_PUBLIC_URL` غلط.
 
 ## 8. قنوات الإشعارات
@@ -137,7 +140,7 @@ npm run start:dev
 - [ ] الـ GitHub repository يبقى Private.
 - [ ] التحقق بخطوتين لحساب الـ super admin. **لسه ما اتبناش، وما ينفعش نطلع من غيره.**
 - [ ] `.env` جديد على السيرفر بباسوردات و`JWT_SECRET` غير اللي على جهازك.
-- [ ] `NODE_ENV=production`. ساعتها `SMTP_URL` و`MAIL_FROM` يبقوا إجباري.
+- [ ] `NODE_ENV=production`. ساعتها `SMTP_URL` و`MAIL_FROM` و`DASHBOARD_URL` يبقوا إجباري.
 - [ ] `TRUST_PROXY=1` لو السيرفر ورا proxy زي Nginx. من غيره كل الزوار يتحسبوا شخص واحد في حد المحاولات.
 - [ ] `DATABASE_SSL=true` لو قاعدة البيانات على سيرفر تاني.
 - [ ] الـ API والـ dashboard والموقع على نفس الدومين الأساسي، زي `api.example.com` و`app.example.com`، وكلهم HTTPS.

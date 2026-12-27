@@ -195,6 +195,38 @@ export const messages = {
     ar: 'اكتب السعر، أو اتركه فارغًا إذا كان يتحدد بعد الكشف.',
     en: 'Enter a price, or leave it empty when it is set after the exam.',
   },
+  NEEDS_VIEW_ALL_BRANCHES: {
+    ar: 'إضافة الفروع وإيقافها تحتاج أيضًا صلاحية رؤية كل الفروع.',
+    en: 'Adding and disabling branches also needs the permission to see all branches.',
+  },
+  CLINIC_SLUG_TAKEN: {
+    ar: 'هذا الرابط غير متاح. اختر رابطًا آخر.',
+    en: 'This link name is not available. Choose another one.',
+  },
+  BRANCH_NAME_TAKEN: {
+    ar: 'يوجد فرع آخر بنفس الاسم.',
+    en: 'Another branch has this name.',
+  },
+  ARABIC_TEXT_REQUIRED: {
+    ar: 'اكتب النص العربي أولًا، ثم أضف الإنجليزي.',
+    en: 'Enter the Arabic text before the English one.',
+  },
+  CLINIC_DISABLED: {
+    ar: 'هذا الفرع أو العيادة موقوف. شغّله أولًا.',
+    en: 'This clinic or branch is disabled. Enable it first.',
+  },
+  CLINIC_UNCONFIRMED: {
+    ar: 'لم يؤكد صاحب العيادة بريده الإلكتروني بعد.',
+    en: 'The owner of this clinic has not confirmed the email address yet.',
+  },
+  TOO_MANY_IMAGES: {
+    ar: 'أكبر عدد من الصور هو {max}. احذف صورة أولًا.',
+    en: 'The highest number of images is {max}. Delete one first.',
+  },
+  IMAGES_CHANGED: {
+    ar: 'تغيرت الصور. حدّث الصفحة ثم رتبها مرة أخرى.',
+    en: 'The images have changed. Refresh the page, then order them again.',
+  },
   NOTIFICATION_CHANNEL_NOT_SUPPORTED: {
     ar: 'هذا الإشعار لا يُرسل عبر هذه القناة.',
     en: 'This notification is not sent through this channel.',
@@ -234,6 +266,22 @@ export const messages = {
   'notification.passwordReset.body': {
     ar: 'لاختيار كلمة مرور جديدة افتح الرابط التالي. الرابط صالح لمدة ساعة واحدة. إذا لم تطلب ذلك فتجاهل هذه الرسالة.',
     en: 'Open the link below to choose a new password. It works for one hour. If you did not ask for this, ignore this email.',
+  },
+  'notification.clinicRegistered.title': {
+    ar: 'عيادة جديدة تنتظر موافقتك',
+    en: 'A new clinic waits for your approval',
+  },
+  'notification.clinicRegistered.body': {
+    ar: 'سجلت {clinic} نفسها وأكد صاحبها بريده الإلكتروني. راجع بياناتها ثم وافق عليها لتظهر على الموقع.',
+    en: '{clinic} registered and its owner confirmed the email address. Review it, then approve it to show it on the website.',
+  },
+  'notification.clinicApproved.title': {
+    ar: 'تمت الموافقة على عيادتك',
+    en: 'Your clinic is approved',
+  },
+  'notification.clinicApproved.body': {
+    ar: 'تمت الموافقة على {clinic}، ويمكن للمرضى رؤية صفحتها على الموقع.',
+    en: '{clinic} is approved, and patients can see its page on the website.',
   },
   'notification.test.title': {
     ar: 'رسالة تجريبية من نبضورا',

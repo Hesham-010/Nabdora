@@ -641,15 +641,30 @@ describe('Authentication and permissions (e2e)', () => {
         403,
         'FORBIDDEN',
       );
-      for (const actor of [clinic.owner, admin]) {
-        await expectCode(
-          as(actor, 'patch', `/dashboard/roles/${clinic.ownerRole}`).send({
-            permissions: [],
-          }),
-          409,
-          'OWNER_ROLE_FIXED',
-        );
+      await expectCode(
+        as(clinic.owner, 'patch', `/dashboard/roles/${clinic.ownerRole}`).send({
+          permissions: [],
+        }),
+        409,
+        'OWNER_ROLE_FIXED',
+      );
+    });
+
+    it('are the clinic owner’s: the super admin only sees them', async () => {
+      const clinic = await newClinic();
+      const role = `/dashboard/roles/${clinic.doctorRole}`;
+      for (const change of [
+        as(admin, 'post', '/dashboard/roles').send({
+          clinicId: clinic.id,
+          name: 'x',
+          permissions: [],
+        }),
+        as(admin, 'patch', role).send({ permissions: [] }),
+        as(admin, 'delete', role),
+      ]) {
+        await expectCode(change, 403, 'FORBIDDEN');
       }
+      await as(admin, 'get', '/dashboard/roles').expect(200);
     });
   });
 

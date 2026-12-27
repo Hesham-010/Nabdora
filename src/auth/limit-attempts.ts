@@ -47,6 +47,20 @@ export const LimitUploads = () =>
     Throttle({ account: { ttl: minutes(1), limit: 20 } }),
   );
 
+/** Counts per email whatever the phone or the IP: each registration sends an email. */
+export const LimitRegistrations = () =>
+  applyDecorators(
+    UseGuards(ThrottlerGuard),
+    Throttle({
+      account: {
+        ttl: minutes(15),
+        limit: 10,
+        getTracker: ({ body }: Req) =>
+          typeof body?.email === 'string' ? normalizeEmail(body.email) : '',
+      },
+    }),
+  );
+
 /** Counts per address whatever the IP, so nobody can flood an inbox. */
 export const LimitEmails = () =>
   applyDecorators(

@@ -1,14 +1,22 @@
 import { randomBytes } from 'node:crypto';
 import { HttpStatus, Injectable } from '@nestjs/common';
 import { PasswordHasher, SessionService } from '@nestjs/authentication';
-import type { EntityManager, QueryDeepPartialEntity } from 'typeorm';
-import { allPermissions, permissionsOf } from '../../auth/permissions.js';
+import {
+  DataSource,
+  type EntityManager,
+  type QueryDeepPartialEntity,
+} from 'typeorm';
+import {
+  permissionsOf,
+  superAdminPermissions,
+} from '../../auth/permissions.js';
 import type { AuthUser } from '../../auth/principals.js';
 import type { Clinic } from '../../clinics/clinic.entity.js';
 import { ClinicsService } from '../../clinics/services/clinics.service.js';
 import type { ListQueryDto } from '../../database/list-query.dto.js';
 import type { ListConfig } from '../../database/list-query.js';
 import { AppException } from '../../errors/app.exception.js';
+import { onConstraint } from '../../errors/on-constraint.js';
 import type { Role } from '../../roles/role.entity.js';
 import { RolesService } from '../../roles/services/roles.service.js';
 import type {
@@ -45,6 +53,7 @@ export class UsersService {
     private readonly clinics: ClinicsService,
     private readonly hasher: PasswordHasher,
     private readonly sessions: SessionService,
+    private readonly dataSource: DataSource,
   ) {}
 
   /** Null when the user or the clinic is disabled: the request is then refused with 401. */
@@ -70,21 +79,25 @@ export class UsersService {
         clinicIds,
         roleClinicIds: clinicIds,
         role: null,
-        permissions: allPermissions,
+        permissions: superAdminPermissions,
       };
     }
     const access = await this.clinics.accessOf(user.clinicId);
     if (!access) return null;
-    const roleClinicIds = [access.mainClinicId];
+    const { clinic, mainClinic, family } = access;
+    const roleClinicIds = [mainClinic.id];
     const role = await this.roles.get(roleClinicIds, user.roleId);
+    const permissions = permissionsOf(role);
     return {
       ...common,
-      clinic: nameOf(access.clinic),
-      mainClinic: access.clinic.parentId ? nameOf(access.mainClinic) : null,
-      clinicIds: access.clinicIds,
+      clinic: nameOf(clinic),
+      mainClinic: clinic.parentId ? nameOf(mainClinic) : null,
+      clinicIds: permissions.includes('branches.viewAll')
+        ? family.map((place) => place.id)
+        : [clinic.id],
       roleClinicIds,
       role: { id: role.id, name: role.name },
-      permissions: permissionsOf(role),
+      permissions,
     };
   }
 
@@ -98,7 +111,11 @@ export class UsersService {
     const valid = await this.hasher.verify(password, user?.passwordHash);
     if (!user || !valid || user.disabledAt) return null;
     if (user.isSuperAdmin) return user.id;
-    return (await this.clinics.accessOf(user.clinicId)) ? user.id : null;
+    if (await this.clinics.accessOf(user.clinicId)) return user.id;
+    if (await this.clinics.isUnconfirmed(user.clinicId)) {
+      throw new AppException(HttpStatus.FORBIDDEN, 'EMAIL_UNVERIFIED');
+    }
+    return null;
   }
 
   async changeOwnPassword(
@@ -149,6 +166,7 @@ export class UsersService {
     dto: CreateUserDto,
   ): Promise<{ user: User } & TemporaryPassword> {
     await this.roleFor(actor, dto.clinicId, dto.roleId);
+    await this.clinics.assertOpen(dto.clinicId);
     await this.assertPhoneFree(dto.phone);
     const { temporaryPassword, passwordHash } = await this.newPassword();
     const user = await this.users.insert(actor.clinicIds, {
@@ -162,10 +180,12 @@ export class UsersService {
   async createOwner(
     manager: EntityManager,
     owner: Pick<User, 'nameAr' | 'phone' | 'clinicId' | 'roleId'> &
-      Partial<Pick<User, 'nameEn' | 'email'>>,
+      Partial<Pick<User, 'nameEn' | 'email' | 'mustChangePassword'>>,
     passwordHash: string,
   ): Promise<User> {
-    return this.users.insertWith(manager, { ...owner, passwordHash });
+    return this.users
+      .insertWith(manager, { ...owner, passwordHash })
+      .catch(onConstraint({ users_phone_key: 'PHONE_TAKEN' }));
   }
 
   async update(actor: AuthUser, id: string, dto: UpdateUserDto): Promise<User> {
@@ -179,10 +199,15 @@ export class UsersService {
       }
       await this.roleFor(actor, clinicId, roleId);
     }
+    if (clinicId !== user.clinicId) await this.clinics.assertOpen(clinicId);
     if (dto.phone !== undefined && dto.phone !== user.phone) {
       await this.assertPhoneFree(dto.phone);
     }
-    await this.save(actor, user, role, { ...dto }, roleId !== user.roleId);
+    const changes: QueryDeepPartialEntity<User> = { ...dto };
+    if (dto.email !== undefined && dto.email !== user.email) {
+      changes.emailVerifiedAt = null;
+    }
+    await this.save(actor, user, role, changes, roleId !== user.roleId);
     return (await this.findManageable(actor, id)).user;
   }
 
@@ -213,6 +238,57 @@ export class UsersService {
     });
     await this.sessions.revokeAll(id);
     return { temporaryPassword };
+  }
+
+  /** The active owners of a main clinic. */
+  async ownersOf(mainClinicId: string): Promise<User[]> {
+    const { id } = await this.roles.ownerRoleOf(mainClinicId);
+    return this.users.findByRole(id);
+  }
+
+  superAdmins(): Promise<User[]> {
+    return this.users.findSuperAdmins();
+  }
+
+  findByPhone(phone: string): Promise<User | null> {
+    return this.users.findByPhone(phone);
+  }
+
+  findByVerifiedEmail(email: string): Promise<User | null> {
+    return this.users.findByVerifiedEmail(email);
+  }
+
+  /** With a password the person chose. */
+  setPassword(id: string, passwordHash: string): Promise<void> {
+    return this.users.setOwnPassword(id, passwordHash, false);
+  }
+
+  /**
+   * Null when the account has another email now. `newClinicId` is set when this
+   * opens a clinic that registered itself.
+   */
+  async markVerified(
+    id: string,
+    email: string,
+  ): Promise<{ newClinicId: string | null } | null> {
+    const user = await this.users.findSelf(id);
+    if (!user || user.email !== email) return null;
+    return this.dataSource
+      .transaction(async (manager) => {
+        // The clinic first, as in the transaction that deletes old registrations.
+        const opened =
+          user.clinicId && (await this.clinics.confirm(manager, user.clinicId));
+        if (!(await this.users.markVerified(manager, id, email))) {
+          throw new AppException(HttpStatus.BAD_REQUEST, 'INVALID_LINK');
+        }
+        return { newClinicId: opened ? user.clinicId : null };
+      })
+      .catch(onConstraint({ users_verified_email_key: 'EMAIL_TAKEN' }));
+  }
+
+  /** The accounts of registrations nobody confirmed. */
+  deleteOf(manager: EntityManager, clinicIds: string[]): Promise<void> {
+    return this.users.deleteWith(manager, clinicIds);
   }
 
   /** From the server's command line only. Run again with the same phone, it resets a forgotten password. */

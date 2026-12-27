@@ -7,7 +7,7 @@
 1. الجداول بتتعمل لوحدها أول ما السيرفر يقوم، من ملفات `database/`.
 2. ضيف في `.env`: ‏`JWT_SECRET` و`WEBSITE_URL` و`CORS_ORIGINS`. الشرح وأمر توليد الـ secret في `.env.example`. السيرفر مش هيشتغل من غير أول اتنين.
 3. اعمل الـ super admin: ‏`npm run create-super-admin -- 01001234567 "الاسم"`. هيطبع باسورد مؤقت مرة واحدة. لو نسيته بعدين شغّل نفس الأمر بنفس الرقم.
-4. في الـ production لازم كمان `SMTP_URL` و`MAIL_FROM`، ولو السيرفر ورا proxy لازم `TRUST_PROXY`.
+4. في الـ production لازم كمان `SMTP_URL` و`MAIL_FROM` و`DASHBOARD_URL`، ولو السيرفر ورا proxy لازم `TRUST_PROXY`.
 
 ## مين بيدخل منين
 
@@ -15,8 +15,8 @@
 |---|---|---|
 | مين | super admin وموظفين العيادات | المرضى |
 | الدخول بـ | الموبايل، وما يتكررش في السيستم كله | الإيميل، إجباري |
-| التسجيل | حد أعلى منه يعمله الحساب | بنفسه، وبعدها يأكد الإيميل |
-| نسي الباسورد | صاحب العيادة أو المدير يعمله باسورد مؤقت. صاحب العيادة نفسه الـ super admin يعمله | رابط على الإيميل، صالح ساعة |
+| التسجيل | صاحب العيادة يسجل عيادته ويأكد الإيميل، أو الـ super admin يضيفها. باقي الموظفين حد أعلى منهم يعملهم الحساب | بنفسه، وبعدها يأكد الإيميل |
+| نسي الباسورد | صاحب العيادة أو المدير يعمله باسورد مؤقت. ولو إيميله متأكد، رابط على الإيميل. صاحب العيادة من غير إيميل متأكد الـ super admin يعمله | رابط على الإيميل، صالح ساعة |
 | الـ strategy | `UserAuthStrategy` | `PatientAuthStrategy` |
 
 توكن المريض ما يفتحش أي route في الـ dashboard، والعكس.
@@ -35,8 +35,9 @@
 
 - الصلاحيات في `src/auth/permissions.ts` مقسمة أقسام. غلطة في اسم صلاحية ما تعديش الـ build.
 - الأدوار في جدول `roles`. كل عيادة جديدة تبدأ بـ: صاحب العيادة، مدير، طبيب، استقبال، محاسب. الفروع بتستخدم أدوار العيادة الرئيسية.
-- **صاحب العيادة بس** هو اللي يضيف ويعدل ويمسح أدوار، ومعاه الـ super admin. الصلاحية دي ما ينفعش تتحط في دور تاني، لأن اللي معاه يقدر يدي نفسه كل حاجة.
+- **صاحب العيادة بس** هو اللي يضيف ويعدل ويمسح أدوار عيادته. الـ super admin يشوفها بس. الصلاحية دي ما ينفعش تتحط في دور تاني، لأن اللي معاه يقدر يدي نفسه كل حاجة.
 - دور صاحب العيادة ثابت ومعاه كل صلاحيات العيادة. الدور اللي عليه موظفين ما يتمسحش.
+- الموظف يشوف مكانه بس، العيادة الرئيسية أو الفرع. اللي دوره فيه `branches.viewAll` يشوف العيادة وكل فروعها.
 - صلاحية جديدة في الملف: صاحب العيادة ياخدها لوحده، وباقي الأدوار لما هو يضيفها.
 
 **توزيع البداية، راجعه:** الطبيب ما يشوفش المدفوعات. الاستقبال ما يشوفش التاريخ المرضي ولا الزيارات، ويقبض من غير خصم ولا استرداد. مسح مريض للمدير وصاحب العيادة بس.
@@ -65,13 +66,13 @@
 
 ## الـ routes
 
-**`/dashboard/auth`**: ‏`POST sign-in` `POST refresh` `POST sign-out` `GET me` `PATCH password` `GET sessions` `DELETE sessions/:id` `DELETE sessions/others`
+**`/dashboard/auth`**: ‏`POST sign-in` `POST refresh` `POST sign-out` `GET me` `PATCH password` `GET sessions` `DELETE sessions/:id` `DELETE sessions/others` `POST register` `POST email/verify` `POST email/resend` `POST password/forgot` `POST password/reset`
 
 **`/dashboard/users`**: ‏`GET` `POST` `PATCH :id` `POST :id/disable` `POST :id/enable` `POST :id/reset-password`
 
 **`/dashboard/roles`**: ‏`GET` `GET permissions` `POST` `PATCH :id` `DELETE :id`
 
-**`/dashboard/platform/clinics`** (الـ super admin): ‏`GET` `POST` (العيادة وأدوارها وصاحبها مع بعض) `POST :id/disable` `POST :id/enable`
+**`/dashboard/platform/clinics`** (الـ super admin): ‏`GET` `POST` (العيادة وأدوارها وصاحبها مع بعض) `GET :id` `PATCH :id` (الرابط) `POST :id/approve` `POST :id/disable` `POST :id/enable`
 
 **`/website/auth`**: ‏`POST sign-up` `POST sign-in` `POST refresh` `POST sign-out` `GET me` `PATCH language` `POST email/verify` `POST email/resend` `POST password/forgot` `POST password/reset` `GET sessions` `DELETE sessions/:id` `DELETE sessions/others`
 
@@ -88,7 +89,7 @@
 
 - **ما يبعتش طلبين refresh مع بعض.** تابين بيجددوا في نفس اللحظة شكلهم زي توكن مسروق، والجهاز هيخرج. استخدموا `navigator.locks` حوالين الـ refresh.
 - يبعت `credentials: 'include'` في sign-in و sign-up و refresh و sign-out.
-- الـ website يعمل صفحتين: `/verify-email` و`/reset-password`، ياخدوا `token` من الرابط ويبعتوه للـ API.
+- الـ website والـ dashboard كل واحد يعمل صفحتين: `/verify-email` و`/reset-password`، ياخدوا `token` من الرابط ويبعتوه للـ API.
 - يستخدم `permissions` من `GET me` عشان يخبي الأزرار. الحماية نفسها في السيرفر.
 
 ## مخاطر لازم تعرفها

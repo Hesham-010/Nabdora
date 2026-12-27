@@ -27,7 +27,7 @@ export class UserListDto extends ListQueryDto {
 }
 
 export class CreateUserDto {
-  /** A main clinic account sees the clinic and all its branches. */
+  /** Where the account works. It sees the other places only with `branches.viewAll`. */
   @IsUUID()
   clinicId: string;
 

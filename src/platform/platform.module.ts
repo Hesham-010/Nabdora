@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ClinicsModule } from '../clinics/clinics.module.js';
 import { NotificationsModule } from '../notifications/notifications.module.js';
-import { RolesModule } from '../roles/roles.module.js';
+import { RegistrationModule } from '../registration/registration.module.js';
 import { SpecializationsModule } from '../specializations/specializations.module.js';
 import { UsersModule } from '../users/users.module.js';
 import { PlatformClinicsController } from './dashboard/platform-clinics.controller.js';
@@ -13,7 +13,7 @@ import { PlatformService } from './services/platform.service.js';
   imports: [
     ClinicsModule,
     NotificationsModule,
-    RolesModule,
+    RegistrationModule,
     SpecializationsModule,
     UsersModule,
   ],
