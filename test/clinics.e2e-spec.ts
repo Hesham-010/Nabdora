@@ -43,8 +43,8 @@ describe('Clinics and branches (e2e)', () => {
     it('is its own place, unless the role has branches.viewAll', async () => {
       const a = await t.newClinic();
       const other = await t.newClinic();
-      const main = await t.addUser(a.owner, a.id, 'مدير');
-      const branch = await t.addUser(a.owner, a.branchId, 'مدير');
+      const main = await t.addUser(a.owner, a.id, 'مدير الفرع');
+      const branch = await t.addUser(a.owner, a.branchId, 'مدير الفرع');
       const seen = async (token: string) =>
         idsOf((await t.as(token, 'get', '/dashboard/users').expect(200)).body);
 
@@ -56,7 +56,7 @@ describe('Clinics and branches (e2e)', () => {
       );
       expect(await seen(branch.token)).toEqual([branch.id]);
 
-      await setRole(a.id, 'مدير', ['users.view', 'branches.viewAll']);
+      await setRole(a.id, 'مدير الفرع', ['users.view', 'branches.viewAll']);
       for (const { token } of [main, branch]) {
         expect(await seen(token)).toHaveLength(3);
         expect(
@@ -66,13 +66,13 @@ describe('Clinics and branches (e2e)', () => {
         ).toEqual([200, undefined]);
         expect(await seen(token)).not.toContain(other.ownerId);
       }
-      await setRole(a.id, 'مدير', ['users.view']);
+      await setRole(a.id, 'مدير الفرع', ['users.view']);
       expect(await seen(branch.token)).toEqual([branch.id]);
     });
 
     it('cannot be widened by someone without the permission', async () => {
       const a = await t.newClinic();
-      const { token } = await t.addUser(a.owner, a.id, 'مدير');
+      const { token } = await t.addUser(a.owner, a.id, 'مدير الفرع');
       await setRole(a.id, 'طبيب', ['branches.viewAll']);
       const { id } = await t.addUser(a.owner, a.id, 'طبيب');
       const [{ role_id: roleId }] = await t.dataSource.query(
@@ -104,8 +104,8 @@ describe('Clinics and branches (e2e)', () => {
       ]);
       await add(['branches.create', 'branches.viewAll']).expect(201);
       // Even when the row was edited by hand.
-      await setRole(a.id, 'مدير', ['branches.create']);
-      const { token } = await t.addUser(a.owner, a.branchId, 'مدير');
+      await setRole(a.id, 'مدير الفرع', ['branches.create']);
+      const { token } = await t.addUser(a.owner, a.branchId, 'مدير الفرع');
       expect(await errorOf(addBranch(token, a.id))).toEqual([403, 'FORBIDDEN']);
     });
   });
@@ -158,7 +158,7 @@ describe('Clinics and branches (e2e)', () => {
       const a = await t.newClinic();
       const b = await t.newClinic();
       const doctor = await t.addUser(a.owner, a.id, 'طبيب');
-      const branchManager = await t.addUser(a.owner, a.branchId, 'مدير');
+      const branchManager = await t.addUser(a.owner, a.branchId, 'مدير الفرع');
       for (const [token, id, expected] of [
         [b.owner, a.id, [404, 'NOT_FOUND']],
         [branchManager.token, a.id, [404, 'NOT_FOUND']],
@@ -203,7 +203,7 @@ describe('Clinics and branches (e2e)', () => {
       expect(idsOf(list.body).sort()).toEqual(
         [a.branchId, body.data.id].sort(),
       );
-      const { token } = await t.addUser(a.owner, a.branchId, 'مدير');
+      const { token } = await t.addUser(a.owner, a.branchId, 'مدير الفرع');
       const own = await t.as(token, 'get', BRANCHES).expect(200);
       expect(idsOf(own.body)).toEqual([a.branchId]);
       await t
@@ -312,7 +312,7 @@ describe('Clinics and branches (e2e)', () => {
       const b = await t.newClinic();
       const branch = `${BRANCHES}/${a.branchId}`;
       const { body } = await upload(a.owner, branch).expect(201);
-      const { token } = await t.addUser(a.owner, a.id, 'مدير');
+      const { token } = await t.addUser(a.owner, a.id, 'مدير الفرع');
       for (const attempt of [
         upload(b.owner, settings(a.id)),
         upload(b.owner, branch),

@@ -288,10 +288,14 @@ describe('Specializations (e2e)', () => {
       const other = await addToList();
       await t.dataSource.query(
         `UPDATE roles SET permissions = permissions || '{specializations.update}'
-         WHERE clinic_id = $1 AND name = 'مدير'`,
+         WHERE clinic_id = $1 AND name = 'مدير الفرع'`,
         [clinicId],
       );
-      const { token, id: userId } = await t.addUser(owner, branchId, 'مدير');
+      const { token, id: userId } = await t.addUser(
+        owner,
+        branchId,
+        'مدير الفرع',
+      );
       const { body } = await t.as(token, 'get', OWN).expect(200);
       expect(body.data.map((row: { id: string }) => row.id)).toEqual([id]);
       for (const test of [
@@ -462,7 +466,7 @@ describe('Specializations (e2e)', () => {
 
     it('of another branch are out of reach of a branch manager', async () => {
       const { id, branchId, first, owner, doctors, add } = await withDoctors();
-      const { token } = await t.addUser(owner, branchId, 'مدير');
+      const { token } = await t.addUser(owner, branchId, 'مدير الفرع');
       const main = await add(first, {}).expect(201);
       const own = await add(
         first,
@@ -508,7 +512,7 @@ describe('Specializations (e2e)', () => {
 
     it('are added, listed and deleted in the allowed places only', async () => {
       const [a, b] = [await t.newClinic(), await t.newClinic()];
-      const { token } = await t.addUser(a.owner, a.branchId, 'مدير');
+      const { token } = await t.addUser(a.owner, a.branchId, 'مدير الفرع');
       const add = (user: string, data: object) =>
         t.as(user, 'post', URL).send({ ...days, ...data });
       const main = await add(a.owner, {

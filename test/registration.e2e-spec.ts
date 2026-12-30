@@ -88,7 +88,9 @@ describe('Clinics that register themselves (e2e)', () => {
       role: { name: 'صاحب العيادة' },
     });
     const roles = await t.as(token, 'get', '/dashboard/roles').expect(200);
-    expect(roles.body.data).toHaveLength(5);
+    expect(
+      roles.body.data.map(({ name }: { name: string }) => name).sort(),
+    ).toEqual(['صاحب العيادة', 'طبيب', 'مدير الفرع']);
     await vi.waitFor(() =>
       expect(
         t.mailbox

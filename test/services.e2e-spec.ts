@@ -147,7 +147,7 @@ describe('Services (e2e)', () => {
     const { branchId, owner, add } = await clinicWithSpecialization();
     const { body } = await add().expect(201);
     const path = `${URL}/${body.data.id}`;
-    const { token } = await t.addUser(owner, branchId, 'مدير');
+    const { token } = await t.addUser(owner, branchId, 'مدير الفرع');
     await t.as(token, 'get', path).expect(200);
     for (const test of [
       add({}, token),

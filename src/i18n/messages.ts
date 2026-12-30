@@ -246,10 +246,8 @@ export const messages = {
 
   // Names of the roles a new clinic starts with.
   'role.owner': { ar: 'صاحب العيادة', en: 'Owner' },
-  'role.manager': { ar: 'مدير', en: 'Manager' },
+  'role.manager': { ar: 'مدير الفرع', en: 'Branch manager' },
   'role.doctor': { ar: 'طبيب', en: 'Doctor' },
-  'role.receptionist': { ar: 'استقبال', en: 'Receptionist' },
-  'role.accountant': { ar: 'محاسب', en: 'Accountant' },
 
   'notification.emailVerification.title': {
     ar: 'تأكيد البريد الإلكتروني',

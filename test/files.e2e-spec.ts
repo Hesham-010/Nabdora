@@ -201,10 +201,10 @@ describe('Clinic logo (e2e)', () => {
     const [a, b] = [await newClinic(), await newClinic()];
     await upload(b.owner, b.id).expect(200);
     const before = disk.keys();
-    const manager = await addUser(a.owner, a.branchId, 'مدير');
+    const manager = await addUser(a.owner, a.branchId, 'مدير الفرع');
     await dataSource.query(
       `UPDATE roles SET permissions = '{clinic.update}'
-       WHERE clinic_id = $1 AND name = 'مدير'`,
+       WHERE clinic_id = $1 AND name = 'مدير الفرع'`,
       [a.id],
     );
     for (const [token, id] of [

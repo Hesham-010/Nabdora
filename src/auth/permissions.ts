@@ -79,7 +79,7 @@ export const lacksViewAll = (permissions: string[]): boolean =>
   !permissions.includes('branches.viewAll') &&
   permissions.some((key) => wholeClinicOnly.includes(key));
 
-/** The roles a new clinic starts with, besides the owner. The owner edits the copies in the database. */
+/** The only roles a new clinic starts with, besides the owner. The owner edits the copies in the database, and adds every other role. */
 export const defaultRoles = {
   'role.manager': grantablePermissions.filter(
     (permission) =>
@@ -112,30 +112,6 @@ export const defaultRoles = {
     'treatmentPlans.update',
     'dentalChart.view',
     'dentalChart.update',
-  ],
-  'role.receptionist': [
-    'specializations.view',
-    'services.view',
-    'patients.view',
-    'patients.create',
-    'patients.update',
-    'appointments.view',
-    'appointments.create',
-    'appointments.update',
-    'appointments.cancel',
-    'doctorSchedules.view',
-    'treatmentPlans.view',
-    'payments.view',
-    'payments.create',
-  ],
-  'role.accountant': [
-    'specializations.view',
-    'services.view',
-    'patients.view',
-    'treatmentPlans.view',
-    'payments.view',
-    'payments.create',
-    'payments.refund',
   ],
 } satisfies Partial<Record<MessageKey, ClinicPermission[]>>;
 

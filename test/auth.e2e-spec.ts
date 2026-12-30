@@ -133,7 +133,7 @@ describe('Authentication and permissions (e2e)', () => {
       ownerId: owner.id as string,
       owner: session,
       ownerRole: role('صاحب العيادة'),
-      managerRole: role('مدير'),
+      managerRole: role('مدير الفرع'),
       doctorRole: role('طبيب'),
     };
   }
