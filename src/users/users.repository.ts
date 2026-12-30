@@ -38,6 +38,15 @@ export class UsersRepository extends BaseRepository<User> {
     });
   }
 
+  /** The disabled ones too. */
+  findAll(
+    clinicIds: string[],
+    ids: string[],
+    manager: EntityManager = this.repository.manager,
+  ): Promise<User[]> {
+    return manager.findBy(User, { id: In(ids), clinicId: In(clinicIds) });
+  }
+
   findByRole(roleId: string): Promise<User[]> {
     return this.repository.find({
       where: { roleId, disabledAt: IsNull() },

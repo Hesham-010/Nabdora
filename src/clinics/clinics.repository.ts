@@ -158,6 +158,16 @@ export class ClinicsRepository {
     await manager.delete(Clinic, { id: In(ids) });
   }
 
+  /** The next file number of a main clinic. Whoever asks after waits for this transaction. */
+  async nextPatientNumber(manager: EntityManager, id: string): Promise<number> {
+    const [[row]] = await manager.query<[[{ number: number }]]>(
+      `UPDATE clinics SET last_patient_number = last_patient_number + 1
+       WHERE id = $1 RETURNING last_patient_number AS number`,
+      [id],
+    );
+    return row.number;
+  }
+
   /** Returns the logo before it, or undefined when there is no such main clinic. */
   async replaceLogo(
     manager: EntityManager,

@@ -2,7 +2,8 @@ import { S3Disk, type StorageDisk } from '@nestjs/storage';
 import type { AppConfig } from '../config/app-config.js';
 
 /**
- * Where images that anyone may see are kept. Never put a patient's file here.
+ * Where images that anyone may see are kept. A patient's file goes in it encrypted
+ * only, through `PrivateFilesService`.
  * Null when its settings are missing: uploading is then off.
  */
 export const PUBLIC_DISK = Symbol('PUBLIC_DISK');

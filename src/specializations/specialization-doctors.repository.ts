@@ -24,6 +24,10 @@ export class SpecializationDoctorsRepository extends BaseRepository<Specializati
     return rows.map(({ userId }) => userId);
   }
 
+  existsFor(clinicIds: string[], userId: string): Promise<boolean> {
+    return this.repository.existsBy({ userId, clinicId: In(clinicIds) });
+  }
+
   findDoctor(
     clinicIds: string[],
     clinicSpecializationId: string,

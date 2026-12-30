@@ -11,12 +11,24 @@ export const clinicSections = {
   services: ['view', 'create', 'update', 'delete'],
 
   // Reception
-  patients: ['view', 'create', 'update', 'delete'],
+  patients: [
+    'view',
+    'viewAll',
+    'viewContact',
+    'create',
+    'update',
+    'delete',
+    'assignDoctors',
+    'transfer',
+    'merge',
+    'viewActivity',
+  ],
   appointments: ['view', 'create', 'update', 'cancel'],
   doctorSchedules: ['view', 'update'],
 
   // Medical
   medicalHistory: ['view', 'update'],
+  patientFiles: ['view', 'create', 'delete'],
   visits: ['view', 'create', 'update'],
   treatmentPlans: ['view', 'create', 'update'],
 
@@ -39,6 +51,7 @@ export const platformSections = {
     'updateNotifications',
     'viewSpecializations',
     'updateSpecializations',
+    'updateConsentTexts',
   ],
 } as const;
 
@@ -67,8 +80,20 @@ export const grantablePermissions = clinicPermissions.filter(
   (permission) => !ownerOnly.includes(permission),
 );
 
+/** Never the super admin's: one stolen account would open the patients of every clinic. */
+const patientSections = [
+  'patients',
+  'medicalHistory',
+  'patientFiles',
+  'visits',
+  'treatmentPlans',
+  'dentalChart',
+];
+
 export const superAdminPermissions = [
-  ...grantablePermissions,
+  ...grantablePermissions.filter(
+    (permission) => !patientSections.includes(permission.split('.')[0]),
+  ),
   ...keysOf(platformSections),
 ] as Permission[];
 
@@ -89,6 +114,8 @@ export const defaultRoles = {
         'branches.create',
         'branches.disable',
         'specializations.update',
+        'patients.merge',
+        'patients.viewActivity',
       ].includes(permission),
   ),
   'role.doctor': [
@@ -104,6 +131,8 @@ export const defaultRoles = {
     'doctorSchedules.view',
     'medicalHistory.view',
     'medicalHistory.update',
+    'patientFiles.view',
+    'patientFiles.create',
     'visits.view',
     'visits.create',
     'visits.update',

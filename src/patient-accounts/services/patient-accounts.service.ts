@@ -55,6 +55,10 @@ export class PatientAccountsService {
     return account && valid ? account.id : null;
   }
 
+  findByIds(ids: string[]): Promise<PatientAccount[]> {
+    return this.accounts.findByIds(ids);
+  }
+
   findByEmail(email: string): Promise<PatientAccount | null> {
     return this.accounts.findByEmail(email);
   }

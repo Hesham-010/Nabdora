@@ -4,6 +4,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { AppConfigModule } from './config/app-config.module.js';
 import { DatabaseModule } from './database/database.module.js';
 import { ErrorsModule } from './errors/errors.module.js';
+import { PatientsModule } from './patients/patients.module.js';
 import { PlatformModule } from './platform/platform.module.js';
 import { RabbitMqModule } from './rabbitmq/rabbitmq.module.js';
 import { RedisModule } from './redis/redis.module.js';
@@ -26,6 +27,7 @@ import { AppService } from './app.service.js';
     RegistrationModule,
     SpecializationsModule,
     ServicesModule,
+    PatientsModule,
   ],
   controllers: [AppController],
   providers: [

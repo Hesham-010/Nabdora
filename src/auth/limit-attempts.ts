@@ -47,6 +47,20 @@ export const LimitUploads = () =>
     Throttle({ account: { ttl: minutes(1), limit: 20 } }),
   );
 
+/** For a search that shows patients of other branches: counts per user, whatever they search for. */
+export const LimitLookups = () =>
+  applyDecorators(
+    UseGuards(ThrottlerGuard),
+    SkipThrottle({ ip: true }),
+    Throttle({
+      account: {
+        ttl: minutes(15),
+        limit: 30,
+        getTracker: ({ user }: Req) => user?.id ?? '',
+      },
+    }),
+  );
+
 /** Counts per email whatever the phone or the IP: each registration sends an email. */
 export const LimitRegistrations = () =>
   applyDecorators(

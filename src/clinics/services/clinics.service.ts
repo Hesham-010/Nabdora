@@ -113,9 +113,20 @@ export class ClinicsService {
   }
 
   /** A main clinic and its branches, the disabled ones too. */
+  familyOf(mainClinicId: string): Promise<Clinic[]> {
+    return this.clinics.findFamily(mainClinicId);
+  }
+
   async familyIds(mainClinicId: string): Promise<string[]> {
-    const family = await this.clinics.findFamily(mainClinicId);
-    return family.map(({ id }) => id);
+    return (await this.familyOf(mainClinicId)).map(({ id }) => id);
+  }
+
+  /** The next file number of a main clinic. Until the transaction ends, nobody else in the clinic gets one. */
+  nextPatientNumber(
+    manager: EntityManager,
+    mainClinicId: string,
+  ): Promise<number> {
+    return this.clinics.nextPatientNumber(manager, mainClinicId);
   }
 
   /** A clinic that registered itself, before its owner confirms the email. */

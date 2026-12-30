@@ -213,6 +213,13 @@ export class AppConfig {
       'FILES_PUBLIC_URL must be an address like https://files.example.com, with no path or slash at the end',
   })
   FILES_PUBLIC_URL?: string;
+
+  @ValidateIf((c: AppConfig) => c.PATIENT_FILES_KEY !== undefined)
+  @Matches(/^[\w-]{43}$/, {
+    message:
+      'PATIENT_FILES_KEY must be 32 random bytes in base64url: generate it with the command in .env.example',
+  })
+  PATIENT_FILES_KEY?: string;
 }
 
 /** What `.env` holds until the owner puts the real value. */

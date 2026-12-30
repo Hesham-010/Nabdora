@@ -227,6 +227,86 @@ export const messages = {
     ar: 'تغيرت الصور. حدّث الصفحة ثم رتبها مرة أخرى.',
     en: 'The images have changed. Refresh the page, then order them again.',
   },
+  PATIENT_FILE_TYPE_NOT_ALLOWED: {
+    ar: 'نوع الملف غير مسموح به. استخدم صورة JPEG أو PNG أو WebP أو ملف PDF.',
+    en: 'This type of file is not allowed. Use a JPEG, PNG or WebP image, or a PDF file.',
+  },
+  FILE_DAMAGED: {
+    ar: 'تعذر فتح الملف لأنه تغير بعد رفعه، أو لأن مفتاح التشفير على السيرفر تغير.',
+    en: 'The file could not be opened: it was changed after it was uploaded, or the encryption key on the server has changed.',
+  },
+  STORAGE_FULL: {
+    ar: 'وصلت العيادة إلى الحد الأقصى لمساحة ملفات المرضى.',
+    en: 'The clinic has used all of its space for patient files.',
+  },
+  POSSIBLE_DUPLICATE: {
+    ar: 'يوجد مريض بنفس الاسم ورقم الهاتف، ورقم ملفه {number}. إذا كان شخصًا آخر فأكد ذلك.',
+    en: 'A patient with the same name and phone has file number {number}. If this is someone else, confirm it.',
+  },
+  PATIENT_IN_ANOTHER_BRANCH: {
+    ar: 'هذا المريض مسجل في فرع آخر. انقل ملفه بدلًا من إنشاء ملف جديد، أو أكد أنه شخص آخر.',
+    en: 'This patient is registered in another branch. Transfer the file instead of adding a new one, or confirm that this is someone else.',
+  },
+  PATIENT_ALREADY_REGISTERED: {
+    ar: 'هذا المريض مسجل في العيادة. اطلب من مدير الفرع إضافتك طبيبًا متابعًا له.',
+    en: 'This patient is already registered in the clinic. Ask the branch manager to add you as their doctor.',
+  },
+  PATIENT_READ_ONLY: {
+    ar: 'يمكنك قراءة هذا الملف فقط لأنك لم تعد تتابع المريض.',
+    en: 'You can only read this file because you no longer follow the patient.',
+  },
+  PATIENT_ARCHIVED: {
+    ar: 'ملف هذا المريض مؤرشف. أعده أولًا.',
+    en: 'This patient is archived. Restore the file first.',
+  },
+  PATIENT_MERGED: {
+    ar: 'تم دمج هذا الملف في ملف آخر، ولا يمكن التراجع عن ذلك.',
+    en: 'This file was merged into another one, and that cannot be undone.',
+  },
+  CANNOT_MERGE_SELF: {
+    ar: 'اختر ملفًا آخر لدمجه.',
+    en: 'Choose another file to merge.',
+  },
+  PATIENT_ALREADY_HERE: {
+    ar: 'المريض مسجل في هذا المكان بالفعل.',
+    en: 'The patient is already in this place.',
+  },
+  PATIENT_PHONE_REQUIRED: {
+    ar: 'اكتب رقم هاتف المريض أو رقم هاتف ولي الأمر.',
+    en: 'Enter the phone of the patient or of the guardian.',
+  },
+  GUARDIAN_REQUIRED: {
+    ar: 'اكتب اسم ولي الأمر وصلة القرابة ورقم هاتفه لأن المريض أقل من 18 سنة.',
+    en: 'Enter the name, relation and phone of the guardian because the patient is under 18.',
+  },
+  DATE_IN_FUTURE: {
+    ar: 'لا يمكن أن يكون التاريخ في المستقبل.',
+    en: 'The date cannot be in the future.',
+  },
+  NOT_A_DOCTOR: {
+    ar: 'هذا الحساب ليس طبيبًا نشطًا في تخصصات العيادة.',
+    en: 'This account is not an active doctor in the specializations of the clinic.',
+  },
+  DOCTOR_ALREADY_FOLLOWS: {
+    ar: 'هذا الطبيب يتابع المريض بالفعل.',
+    en: 'This doctor already follows the patient.',
+  },
+  SECTION_HAS_ITEMS: {
+    ar: 'يوجد بيانات في هذا القسم. أنهِها أو حدد أنها سُجلت بالخطأ أولًا.',
+    en: 'This section has items. End them, or mark them as mistakes, first.',
+  },
+  ITEM_ALREADY_CLOSED: {
+    ar: 'هذا البند منتهٍ أو مسجل بالخطأ من قبل.',
+    en: 'This item has already ended or been marked as a mistake.',
+  },
+  CONSENT_TEXT_MISSING: {
+    ar: 'لم يُضف نص الموافقة بعد. يضيفه مدير النظام أولًا.',
+    en: 'The consent text has not been added yet. The system administrator adds it first.',
+  },
+  CONSENT_NEEDS_GUARDIAN: {
+    ar: 'يجب أن يوقع ولي الأمر لأن المريض أقل من 15 سنة.',
+    en: 'The guardian must sign because the patient is under 15.',
+  },
   NOTIFICATION_CHANNEL_NOT_SUPPORTED: {
     ar: 'هذا الإشعار لا يُرسل عبر هذه القناة.',
     en: 'This notification is not sent through this channel.',

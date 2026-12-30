@@ -1,6 +1,7 @@
 import { applyDecorators } from '@nestjs/common';
 import { Transform } from 'class-transformer';
 import {
+  IsISO8601,
   IsNotEmpty,
   IsString,
   Matches,
@@ -33,6 +34,15 @@ export const Trim = () => onStrings((value) => value.trim());
 /** Text that is not empty, without spaces around it. */
 export const IsText = (maxLength: number) =>
   applyDecorators(Trim(), IsString(), IsNotEmpty(), MaxLength(maxLength));
+
+/** A day without a time, such as 2026-12-26. */
+export const IsDay = () =>
+  applyDecorators(
+    Matches(/^(19|20)\d{2}-\d{2}-\d{2}$/, {
+      message: 'validation.isIso8601' satisfies MessageKey,
+    }),
+    IsISO8601({ strict: true }),
+  );
 
 /** A name in the website's links. */
 export const IsSlug = () =>

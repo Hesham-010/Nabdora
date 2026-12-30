@@ -156,6 +156,15 @@ export class UsersService {
     });
   }
 
+  /** Of these users, the disabled ones too: for the names in old records. */
+  findAll(
+    clinicIds: string[],
+    ids: string[],
+    manager?: EntityManager,
+  ): Promise<User[]> {
+    return this.users.findAll(clinicIds, ids, manager);
+  }
+
   /** Of these users, the ones that are not disabled, by name. */
   findActive(clinicIds: string[], ids: string[]): Promise<User[]> {
     return this.users.findActive(clinicIds, ids);

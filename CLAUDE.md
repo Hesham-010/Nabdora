@@ -86,10 +86,10 @@ Design and reasons: `docs/auth-design.md`.
   - `@SignedInUser()`: dashboard, any signed-in user.
   - `@SignedInPatient()`: website, a patient with a confirmed email. `{ verifiedEmail: false }` also lets in one who has not confirmed it.
   - `@Public()`: anyone, such as a website visitor.
-- Permissions live in `src/auth/permissions.ts`, by section. A new feature adds its section there and nowhere else. The super admin has them all, except changing roles: each clinic's roles belong to its owner (owner's decision). A clinic starts with three roles only: owner, branch manager and doctor. The owner adds any other role and its permissions, so never add a default role (owner's decision). Owners get a new permission at once; other roles get it when the owner ticks it. Never check a role's name in code, only a permission.
+- Permissions live in `src/auth/permissions.ts`, by section. A new feature adds its section there and nowhere else. The super admin has them all, except changing roles, which belong to each clinic's owner, and the sections of patients' files: patients, medical history, files, visits, treatment plans and dental chart (owner's decision). A clinic starts with three roles only: owner, branch manager and doctor. The owner adds any other role and its permissions, so never add a default role (owner's decision). Owners get a new permission at once; other roles get it when the owner ticks it. Never check a role's name in code, only a permission.
 - A permission says what a user may do, `clinicIds` says to whose data. A route needs both.
 - The access token is a JWT of 10 minutes that holds only ids. Role, permissions, clinics and the device session are read from the database on every request, so never put them in the token.
-- `patient_accounts` has no `clinic_id` (owner's decision): one patient may go to several clinics with the same account. The medical file is separate per clinic (owner's decision): it has a `clinic_id`, and no clinic sees another clinic's file. A main clinic and its branches share one file per patient. Reception confirms the link between an account and a file; never link them automatically by phone number. Not built yet: the `clinicIds` of an account without `branches.viewAll` holds only its own place, so agree how it reaches the shared file before building patients.
+- `patient_accounts` has no `clinic_id` (owner's decision): one patient may go to several clinics with the same account. The medical file is separate per clinic (owner's decision): it has a `clinic_id`, and no clinic sees another clinic's file. A main clinic and its branches share one file per patient. A booking on the website links the account to its file by itself, once the appointments module is built (owner's decision); never link them by phone number.
 - `sessions`, `refresh_tokens` and `email_tokens` have no `clinic_id` either: they belong to an account. A super admin's row in `users` has a null `clinic_id`.
 - The super admin stays (owner's decision). Two-step verification for it must be built before production; until then, do not release to production.
 - Creating accounts, giving roles and resetting passwords go through `UsersService`, which stops anyone from managing an account with more permissions than theirs.
@@ -140,7 +140,7 @@ Design and reasons: `docs/auth-design.md`.
 - The service checks that the user may change the row before calling `setImage`. It reads the images of its rows with `imagesOf(fileIds)`, and deletes a row that has images through `deleteWithImages`, or the files stay in the storage.
 - `files.clinic_id` is null only for `specializationIcon` and `specializationImage` (owner's decision), and a check in the database enforces it.
 - Images are drawn again as WebP, which drops the photo's location and anything hidden in the file. Never store an upload as it came. SVG, GIF and HEIC are refused.
-- `PUBLIC_DISK` is a Cloudflare R2 bucket that anyone can read. **Never put a patient's file in it.** Patient files get a private bucket, and are downloaded only through the API, with the patients module.
+- `PUBLIC_DISK` is a Cloudflare R2 bucket that anyone can read. Patients' files are in the same bucket (owner's decision), so **never put one in it unencrypted**: `PrivateFilesService` is the only way to store or read one. Never return its storage key.
 - Without the storage settings the server runs and uploads answer `FILES_OFF`. The e2e tests use `InMemoryDisk` in place of `PUBLIC_DISK`.
 
 ## Clinics and branches
@@ -165,6 +165,20 @@ Design and reasons: `docs/auth-design.md`.
 - A service has one price for all branches (owner's decision), in piasters. An invoice must copy its name and price, never read the current ones.
 - Choosing a service is optional when booking (owner's decision).
 - The website finds the clinic with `ClinicsService.openPlacesOf(clinicId)`, which answers 404 for one that is disabled, hidden or not approved. Doctors' phones, the reason of a closure and a price the clinic hides never reach it.
+
+## Patients
+
+`src/patients`. One file per patient for a main clinic and its branches; another clinic has its own.
+
+- `patients.clinic_id` is the place the patient is in now, and `main_clinic_id` the main clinic. The tables under a patient hold the main clinic in `clinic_id`, with a foreign key on `(patient_id, clinic_id)`, so a transfer changes one row and the database refuses another clinic's patient.
+- Who sees a patient (owner's decision): a branch its own patients, the main clinic with `branches.viewAll` everyone, and an account without `patients.viewAll` only those it follows or followed. A doctor who followed them once reads and does not change.
+- `PatientAccessService` is the only way in. `open` to read and `change` to write: they answer 404 for a patient the user may not see, lock the row, refuse an archived one and write `patient_activity` in the same transaction. Never read a table of patients around it.
+- `patient_activity` records who opened or changed what, by the names of the fields, never their values. The database refuses to change or delete it, and `consent_texts`.
+- Without `patients.viewContact` the phones and the address are left out of a response, never null.
+- Moving a patient to another branch needs `patients.transfer` (owner's decision).
+- Nothing about a patient is deleted: a patient is archived, a file is hidden, an item of the medical history ends or is voided.
+- **A new table with a `patient_id` must join the merge**: its repository extends `PatientRecordsRepository` and is added to the list in `PatientMergeService`, or merging two files loses its rows.
+- What the clinic hides from the patient never reaches `website/my-files`.
 
 ## Responses
 

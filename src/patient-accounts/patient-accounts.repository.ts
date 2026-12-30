@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import type { Lang } from '../i18n/messages.js';
 import { PatientAccount } from './patient-account.entity.js';
 
@@ -14,6 +14,10 @@ export class PatientAccountsRepository {
 
   findById(id: string): Promise<PatientAccount | null> {
     return this.repository.findOneBy({ id });
+  }
+
+  findByIds(ids: string[]): Promise<PatientAccount[]> {
+    return this.repository.findBy({ id: In(ids) });
   }
 
   findByEmail(email: string): Promise<PatientAccount | null> {

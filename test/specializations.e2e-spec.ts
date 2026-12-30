@@ -552,7 +552,7 @@ describe('Specializations (e2e)', () => {
       [{ toDate: '2027-03-19' }, 'CLOSURE_DATES_REVERSED'],
       [{ toDate: '2027-02-30' }, 'VALIDATION_ERROR'],
       [{ toDate: '2027-03-22T10:00:00Z' }, 'VALIDATION_ERROR'],
-      [{ toDate: '2027-04' }, 'INVALID_DATA'],
+      [{ toDate: '2027-04' }, 'VALIDATION_ERROR'],
     ])('refuse %o', async (wrong, code) => {
       const { id: clinicId, owner } = await t.newClinic();
       expect(

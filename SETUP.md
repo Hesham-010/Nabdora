@@ -69,7 +69,7 @@ node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 من غير الخمس قيم دول السيرفر شغال عادي، بس رفع أي صورة بيرجع `FILES_OFF`.
 
 1. اعمل حساب على [Cloudflare](https://dash.cloudflare.com)، وفعّل R2 من **Storage & databases > R2 > Overview**. أول 10 جيجا مجاني، والزيادة بتتحاسب شهريًا.
-2. اعمل bucket باسم `nabdora-public`. ده للصور العامة بس، **ممنوع يتحط فيه أي ملف مريض**.
+2. اعمل bucket باسم `nabdora-public`. ده لصور العيادات، ولملفات المرضى **بعد ما السيرفر يشفرها**. ما ترفعش فيه أي ملف مريض بإيدك.
 3. من صفحة الـ bucket، **Settings**، وتحت **Custom Domains** اختار **Add** واكتب عنوان زي `files.example.com`. الدومين لازم يكون مضاف في نفس حساب Cloudflare. من غير دومين، عنوان `r2.dev` من نفس الصفحة ينفع للتجربة بس.
 4. من صفحة R2، جنب **API Tokens** اختار **Manage**، واعمل token بصلاحية **Object Read & Write** على الـ bucket ده لوحده. المفتاح السري بيظهر مرة واحدة.
 
@@ -79,6 +79,20 @@ node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 | `S3_ACCESS_KEY_ID` `S3_SECRET_ACCESS_KEY` | من خطوة 4 |
 | `FILES_PUBLIC_BUCKET` | اسم الـ bucket من خطوة 2 |
 | `FILES_PUBLIC_URL` | العنوان من خطوة 3، زي `https://files.example.com`، من غير `/` في الآخر |
+
+**عشان رفع أشعة وملفات المرضى يشتغل:**
+
+محتاج الخمس قيم اللي فوق، ومعاهم المفتاح ده. من غيره رفع أي ملف مريض بيرجع `FILES_OFF`.
+
+| المتغير | القيمة منين |
+|---|---|
+| `PATIENT_FILES_KEY` | ولّده بالأمر اللي تحت |
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+```
+
+⚠️ **لو المفتاح ده ضاع أو اتغير، كل ملفات المرضى المرفوعة مش هتتفتح تاني، ومفيش طريقة ترجعها.** احفظ نسخة منه في مكان آمن بعيد عن السيرفر، زي برنامج باسوردات، وما تحطوش مع النسخة الاحتياطية لقاعدة البيانات.
 
 ## 4. قاعدة البيانات 🔴
 
@@ -124,6 +138,14 @@ npm run start:dev
 - [ ] العيادات اللي عملتها قبل التحديث ده مالهاش صفحة على الموقع لحد ما تكتب لها رابط من **Platform clinics > Change clinic link**.
 - [ ] **Clinics > Upload clinic logo** لو ضبطت R2: اختار صورة، وافتح الـ `url` اللي في الرد في المتصفح. لازم الصورة تظهر. لو الرد `SERVICE_UNAVAILABLE` يبقى المفتاح أو اسم الـ bucket غلط، ولو الرفع نجح والرابط ما فتحش يبقى `FILES_PUBLIC_URL` غلط.
 
+**المرضى** (الـ super admin ما يشوفش ملفات المرضى، فادخل بحساب صاحب العيادة):
+
+- [ ] العيادات اللي عملتها قبل التحديث ده: صاحب العيادة ياخد الصلاحيات الجديدة لوحده. الأدوار التانية، زي مدير الفرع والطبيب، صاحب العيادة يعلّم عليها من **Roles > Update role**، زي `patients.viewAll` و`patients.viewContact` لمدير الفرع و`patientFiles.view` للطبيب.
+- [ ] **Patients > Create patient** يعمل ملف وياخد رقم 1.
+- [ ] **Patient files > Add patient file** يرفع أشعة، و**Open patient file** يرجعها زي ما هي.
+- [ ] **Platform consent texts > Add consent text** بحساب الـ super admin يضيف نص الموافقة. من غيره تسجيل الموافقات بيرجع `CONSENT_TEXT_MISSING`.
+- [ ] **Website > My files** بترجع قايمة فاضية لحد ما الحجز من الموقع يتبني، لأن الحجز هو اللي بيربط الحساب بالملف.
+
 ## 8. قنوات الإشعارات
 
 من فولدر **Platform notifications (super admin)** في Postman:
@@ -144,7 +166,10 @@ npm run start:dev
 - [ ] `TRUST_PROXY=1` لو السيرفر ورا proxy زي Nginx. من غيره كل الزوار يتحسبوا شخص واحد في حد المحاولات.
 - [ ] `DATABASE_SSL=true` لو قاعدة البيانات على سيرفر تاني.
 - [ ] الـ API والـ dashboard والموقع على نفس الدومين الأساسي، زي `api.example.com` و`app.example.com`، وكلهم HTTPS.
-- [ ] نسخة احتياطية يومية لقاعدة البيانات.
+- [ ] نسخة احتياطية يومية لقاعدة البيانات، **ومتشفرة**: فيها التاريخ المرضي وأرقام المرضى.
+- [ ] `PATIENT_FILES_KEY` جديد للسيرفر، ونسخة منه محفوظة بعيد عنه.
+- [ ] محامي يراجع نص الموافقة وطريقة حفظ بيانات المرضى حسب القانون المصري لحماية البيانات، **قبل أول مريض حقيقي**.
+- [ ] لو فيه Nginx: `client_max_body_size 21m;` عشان الأشعة تترفع، والـ access log يتكتب بـ `$uri` بدل `$request`، عشان اسم المريض اللي في البحث ما يتسجلش.
 - [ ] bucket ومفتاح تانيين للصور غير بتوع التجربة، وعلى دومين حقيقي مش `r2.dev`.
 - [ ] نسخة احتياطية من قاعدة البيانات قبل كل تحديث فيه ملف SQL جديد، لأن السيرفر هيشغله أول ما يقوم.
 - [ ] التشغيل بـ `npm run build` وبعده `npm run start:prod`.

@@ -168,6 +168,11 @@ export class ClinicSpecializationsService {
     }
   }
 
+  /** Whether the clinic put this account in any of its specializations. */
+  isDoctor(mainClinicId: string, userId: string): Promise<boolean> {
+    return this.doctors.existsFor([mainClinicId], userId);
+  }
+
   // For the website: `clinicId` is any clinic or branch, from a visitor.
 
   async listVisible(

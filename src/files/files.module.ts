@@ -5,6 +5,7 @@ import { StoredFile } from './file.entity.js';
 import { FilesRepository } from './files.repository.js';
 import { PUBLIC_DISK, publicDiskFrom } from './public-disk.js';
 import { FilesService } from './services/files.service.js';
+import { PrivateFilesService } from './services/private-files.service.js';
 
 /** Has no routes: each feature has the upload route of its own images. */
 @Module({
@@ -13,7 +14,8 @@ import { FilesService } from './services/files.service.js';
     { provide: PUBLIC_DISK, inject: [AppConfig], useFactory: publicDiskFrom },
     FilesRepository,
     FilesService,
+    PrivateFilesService,
   ],
-  exports: [FilesService],
+  exports: [FilesService, PrivateFilesService],
 })
 export class FilesModule {}

@@ -1,19 +1,9 @@
-import { applyDecorators } from '@nestjs/common';
-import {
-  IsIn,
-  IsISO8601,
-  IsOptional,
-  IsUUID,
-  MaxLength,
-} from 'class-validator';
-import { IsText } from '../../auth/contact.js';
+import { IsIn, IsOptional, IsUUID } from 'class-validator';
+import { IsDay, IsText } from '../../auth/contact.js';
 import { ListQueryDto } from '../../database/list-query.dto.js';
 import { sortOptions } from '../../database/list-query.js';
 import { closureList } from '../services/doctor-schedule.service.js';
 import type { ClinicClosure } from '../specialization.entities.js';
-
-/** A day without a time, such as 2026-12-26. */
-const IsDay = () => applyDecorators(IsISO8601({ strict: true }), MaxLength(10));
 
 export class ClosureListDto extends ListQueryDto {
   @IsOptional()
