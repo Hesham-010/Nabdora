@@ -86,10 +86,10 @@ Design and reasons: `docs/auth-design.md`.
   - `@SignedInUser()`: dashboard, any signed-in user.
   - `@SignedInPatient()`: website, a patient with a confirmed email. `{ verifiedEmail: false }` also lets in one who has not confirmed it.
   - `@Public()`: anyone, such as a website visitor.
-- Permissions live in `src/auth/permissions.ts`, by section. A new feature adds its section there and nowhere else. The super admin has them all, except changing roles, which belong to each clinic's owner, and the sections of patients' files: patients, medical history, files, visits, treatment plans and dental chart (owner's decision). A clinic starts with three roles only: owner, branch manager and doctor. The owner adds any other role and its permissions, so never add a default role (owner's decision). Owners get a new permission at once; other roles get it when the owner ticks it. Never check a role's name in code, only a permission.
+- Permissions live in `src/auth/permissions.ts`, by section. A new feature adds its section there and nowhere else. The super admin has them all, except changing roles, which belong to each clinic's owner, and the sections of patients' files: patients, appointments, medical history, files, visits, treatment plans and dental chart (owner's decision). A clinic starts with three roles only: owner, branch manager and doctor. The owner adds any other role and its permissions, so never add a default role (owner's decision). Owners get a new permission at once; other roles get it when the owner ticks it. Never check a role's name in code, only a permission.
 - A permission says what a user may do, `clinicIds` says to whose data. A route needs both.
 - The access token is a JWT of 10 minutes that holds only ids. Role, permissions, clinics and the device session are read from the database on every request, so never put them in the token.
-- `patient_accounts` has no `clinic_id` (owner's decision): one patient may go to several clinics with the same account. The medical file is separate per clinic (owner's decision): it has a `clinic_id`, and no clinic sees another clinic's file. A main clinic and its branches share one file per patient. A booking on the website links the account to its file by itself, once the appointments module is built (owner's decision); never link them by phone number.
+- `patient_accounts` has no `clinic_id` (owner's decision): one patient may go to several clinics with the same account. The medical file is separate per clinic (owner's decision): it has a `clinic_id`, and no clinic sees another clinic's file. A main clinic and its branches share one file per patient. A booking on the website links the account to its file by itself (owner's decision); never link them by phone number.
 - `sessions`, `refresh_tokens` and `email_tokens` have no `clinic_id` either: they belong to an account. A super admin's row in `users` has a null `clinic_id`.
 - The super admin stays (owner's decision). Two-step verification for it must be built before production; until then, do not release to production.
 - Creating accounts, giving roles and resetting passwords go through `UsersService`, which stops anyone from managing an account with more permissions than theirs.
@@ -177,8 +177,25 @@ Design and reasons: `docs/auth-design.md`.
 - Without `patients.viewContact` the phones and the address are left out of a response, never null.
 - Moving a patient to another branch needs `patients.transfer` (owner's decision).
 - Nothing about a patient is deleted: a patient is archived, a file is hidden, an item of the medical history ends or is voided.
-- **A new table with a `patient_id` must join the merge**: its repository extends `PatientRecordsRepository` and is added to the list in `PatientMergeService`, or merging two files loses its rows.
+- **A new table with a `patient_id` must join the merge**, or merging two files loses its rows. In the patients module it extends `PatientRecordsRepository` and joins the list in `PatientMergeService`. Another module gives its repository a `moveAll` and calls `PatientMergeService.addTable` in `onModuleInit`, as `appointments.module.ts` does.
+- A booking reaches a patient through `PatientBookingsService`. The booked doctor sees the file: `patient_doctors.open_bookings` counts the bookings that rest on it, and at 0 the file closes. Null is a doctor who follows whatever happens.
 - What the clinic hides from the patient never reaches `website/my-files`.
+
+## Appointments
+
+`src/appointments`. An appointment is a booked time, not a visit.
+
+- `clinic_id` is the place and `main_clinic_id` the main clinic. A transfer of the patient does not move it.
+- Who sees one: with `appointments.viewAll` every appointment of the places the account sees, and without it only the doctor's own, in any branch. Read them through `AppointmentsRepository` with an `AppointmentScope`.
+- Every day and hour is Egypt's: use `src/time/cairo-time.ts`, never `getHours` or adding 24 hours. `work_day` is the day of the doctor's shift, so 00:30 may belong to the day before.
+- Free times come from `src/appointments/slots.ts` for both the website and the staff. Two bookings of one time are refused by the database, not by a check before.
+- Inside a transaction lock in this order: the account, the patient, the appointment, the doctor (`AppointmentsRepository.lockFor`). Another order can make two bookings wait for each other for ever.
+- The staff may book outside the doctor's hours once they confirm it, never on a day off. The clinic's booking rules limit the website only.
+- On the website a booking is confirmed at once and is always an exam. The doctor sets the follow-ups, so a patient cancels one and never moves it (owner's decision).
+- Nothing is cancelled by itself. A day off, a doctor who left or a patient who moved puts the appointment in `dashboard/appointments/conflicts`.
+- A message holds the clinic and the time only, never the doctor, the specialization, the service or the reason: it shows on a locked screen. Send with `AppointmentNotifierService`, after the commit.
+- The reminder goes out one hour before (owner's decision), by a job every minute that marks the rows it takes, so two servers never send it twice.
+- `reason` is medical: it needs `visits.view`, and is left out without it.
 
 ## Responses
 

@@ -10,6 +10,10 @@ export class RolesRepository extends BaseRepository<Role> {
     super(repository);
   }
 
+  findAll(clinicId: string): Promise<Role[]> {
+    return this.repository.findBy({ clinicId });
+  }
+
   existsByName(clinicIds: string[], name: string): Promise<boolean> {
     return this.repository.existsBy({ clinicId: In(clinicIds), name });
   }

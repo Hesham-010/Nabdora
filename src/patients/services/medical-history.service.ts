@@ -2,7 +2,7 @@ import { HttpStatus, Injectable } from '@nestjs/common';
 import type { AuthUser } from '../../auth/principals.js';
 import { AppException } from '../../errors/app.exception.js';
 import type { User } from '../../users/user.entity.js';
-import { today } from '../days.js';
+import { today } from '../../time/cairo-time.js';
 import {
   isActive,
   type MedicalItem,

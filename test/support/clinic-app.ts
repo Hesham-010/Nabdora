@@ -1,3 +1,4 @@
+import { SchedulerRegistry } from '@nestjs/schedule';
 import { PasswordHasher } from '@nestjs/authentication';
 import { InMemoryMailTransport, MailTransport } from '@nestjs/mail';
 import type { NestExpressApplication } from '@nestjs/platform-express';
@@ -33,6 +34,10 @@ export async function startClinicApp() {
   const app = module.createNestApplication<NestExpressApplication>();
   setupApp(app);
   await app.init();
+  // Test files share one database: a test runs a job itself.
+  for (const job of app.get(SchedulerRegistry).getCronJobs().values()) {
+    void job.stop();
+  }
   const dataSource = app.get(DataSource);
 
   // Test files share one database.

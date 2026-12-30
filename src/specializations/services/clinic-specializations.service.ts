@@ -12,6 +12,7 @@ import { ClinicSpecializationsRepository } from '../clinic-specializations.repos
 import { SpecializationDoctorsRepository } from '../specialization-doctors.repository.js';
 import type {
   ClinicSpecialization,
+  Specialization,
   SpecializationTime,
 } from '../specialization.entities.js';
 import { SpecializationTimesRepository } from '../specialization-times.repository.js';
@@ -173,6 +174,26 @@ export class ClinicSpecializationsService {
     return this.doctors.existsFor([mainClinicId], userId);
   }
 
+  /** The active doctors of a specialization. */
+  async doctorsOf(
+    mainClinicId: string,
+    clinicSpecializationId: string,
+  ): Promise<User[]> {
+    return this.users.findActive(
+      await this.clinics.familyIds(mainClinicId),
+      await this.doctors.userIdsOf([mainClinicId], clinicSpecializationId),
+    );
+  }
+
+  /** For the names in old records, by id. */
+  async namesOf(
+    mainClinicId: string,
+    ids: string[],
+  ): Promise<Map<string, Specialization>> {
+    const rows = await this.own.findAll([mainClinicId], ids);
+    return new Map(rows.map(({ id, specialization }) => [id, specialization]));
+  }
+
   // For the website: `clinicId` is any clinic or branch, from a visitor.
 
   async listVisible(
@@ -197,10 +218,7 @@ export class ClinicSpecializationsService {
     const row = await this.own.findVisibleBySlug(mainClinicId, slug);
     if (!row) throw new AppException(HttpStatus.NOT_FOUND, 'NOT_FOUND');
     const [details] = await this.withImages([row]);
-    const doctors = await this.users.findActive(
-      await this.clinics.familyIds(mainClinicId),
-      await this.doctors.userIdsOf([mainClinicId], row.id),
-    );
+    const doctors = await this.doctorsOf(mainClinicId, row.id);
     const times = await this.times.findWeek(
       places.map(({ id }) => id),
       row.id,

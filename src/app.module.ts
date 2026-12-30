@@ -1,5 +1,7 @@
 import { Module } from '@nestjs/common';
 import { APP_INTERCEPTOR } from '@nestjs/core';
+import { ScheduleModule } from '@nestjs/schedule';
+import { AppointmentsModule } from './appointments/appointments.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { AppConfigModule } from './config/app-config.module.js';
 import { DatabaseModule } from './database/database.module.js';
@@ -17,6 +19,7 @@ import { AppService } from './app.service.js';
 
 @Module({
   imports: [
+    ScheduleModule.forRoot(),
     AppConfigModule,
     DatabaseModule,
     RedisModule,
@@ -28,6 +31,7 @@ import { AppService } from './app.service.js';
     SpecializationsModule,
     ServicesModule,
     PatientsModule,
+    AppointmentsModule,
   ],
   controllers: [AppController],
   providers: [

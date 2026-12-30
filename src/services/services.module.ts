@@ -18,5 +18,6 @@ import { WebsiteServicesController } from './website/services.controller.js';
   ],
   controllers: [ServicesController, WebsiteServicesController],
   providers: [ServicesRepository, ServicesService],
+  exports: [ServicesService],
 })
 export class ServicesModule {}

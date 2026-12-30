@@ -12,7 +12,7 @@ export interface LinkedAccount {
   account: PatientAccount;
 }
 
-/** The website accounts that see a file. Booking on the website makes them, with the appointments module. */
+/** The website accounts that see a file. Booking on the website makes them: `PatientBookingsService`. */
 @Injectable()
 export class PatientLinksService {
   constructor(

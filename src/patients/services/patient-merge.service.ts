@@ -18,19 +18,33 @@ import {
 import { PatientsRepository } from '../patients.repository.js';
 import { PatientAccessService } from './patient-access.service.js';
 
+/** A table with rows of patients. */
+interface PatientTable {
+  moveAll(manager: EntityManager, from: Patient, to: Patient): Promise<void>;
+}
+
 /** Moves everything in a duplicate file to the right one. It cannot be undone. */
 @Injectable()
 export class PatientMergeService {
+  private readonly tables: PatientTable[];
+
   constructor(
     private readonly patients: PatientsRepository,
     private readonly profiles: MedicalProfilesRepository,
     private readonly items: MedicalItemsRepository,
-    private readonly files: PatientFilesRepository,
-    private readonly consents: PatientConsentsRepository,
-    private readonly doctors: PatientDoctorsRepository,
-    private readonly links: PatientAccountLinksRepository,
+    files: PatientFilesRepository,
+    consents: PatientConsentsRepository,
+    doctors: PatientDoctorsRepository,
+    links: PatientAccountLinksRepository,
     private readonly access: PatientAccessService,
-  ) {}
+  ) {
+    this.tables = [items, files, consents, doctors, links];
+  }
+
+  /** For the modules that depend on this one: each adds its own tables when it starts. */
+  addTable(table: PatientTable): void {
+    this.tables.push(table);
+  }
 
   /** `id` stays, and `duplicateId` is archived and points to it. */
   async merge(user: AuthUser, id: string, duplicateId: string): Promise<void> {
@@ -50,14 +64,7 @@ export class PatientMergeService {
       }
       // Its own profile stays with it, so a value that lost to the other file's is still there.
       await this.mergeProfiles(manager, duplicate, patient);
-      // A module that links rows to patients adds its table here.
-      for (const table of [
-        this.items,
-        this.files,
-        this.consents,
-        this.doctors,
-        this.links,
-      ]) {
+      for (const table of this.tables) {
         await table.moveAll(manager, duplicate, patient);
       }
       await this.patients.updateWith(manager, duplicate, {

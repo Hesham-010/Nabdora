@@ -23,7 +23,7 @@ export const clinicSections = {
     'merge',
     'viewActivity',
   ],
-  appointments: ['view', 'create', 'update', 'cancel'],
+  appointments: ['view', 'viewAll', 'create', 'update', 'cancel'],
   doctorSchedules: ['view', 'update'],
 
   // Medical
@@ -83,6 +83,7 @@ export const grantablePermissions = clinicPermissions.filter(
 /** Never the super admin's: one stolen account would open the patients of every clinic. */
 const patientSections = [
   'patients',
+  'appointments',
   'medicalHistory',
   'patientFiles',
   'visits',

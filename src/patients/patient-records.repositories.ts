@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { type EntityManager, IsNull, Repository } from 'typeorm';
+import { type EntityManager, IsNull, Not, Repository } from 'typeorm';
 import {
   MedicalItem,
   MedicalProfile,
@@ -60,6 +60,69 @@ export class PatientDoctorsRepository extends PatientRecordsRepository<PatientDo
     return Boolean(affected);
   }
 
+  /** Until the booking ends, unless the doctor follows the patient already. */
+  async followForBooking(
+    manager: EntityManager,
+    patient: Patient,
+    userId: string,
+  ): Promise<void> {
+    if (!(await this.isCurrent(patient, userId, manager))) {
+      await this.insertFor(manager, patient, { userId, openBookings: 1 });
+      return;
+    }
+    // Adding 1 to null leaves null.
+    await manager.increment(
+      PatientDoctor,
+      { ...this.of(patient), userId, endedAt: IsNull() },
+      'openBookings',
+      1,
+    );
+  }
+
+  /** The end of a booking that never became a visit. The last one closes the file to the doctor. */
+  async releaseBooking(
+    manager: EntityManager,
+    patient: Patient,
+    userId: string,
+  ): Promise<void> {
+    // The period may have ended meanwhile, with a transfer.
+    const [period] = await manager.find(PatientDoctor, {
+      where: { ...this.of(patient), userId, openBookings: Not(IsNull()) },
+      order: { endedAt: { direction: 'DESC', nulls: 'FIRST' } },
+      take: 1,
+    });
+    if (!period) return;
+    if (period.openBookings === 1) {
+      await manager.delete(PatientDoctor, { id: period.id });
+    } else {
+      await manager.decrement(
+        PatientDoctor,
+        { id: period.id },
+        'openBookings',
+        1,
+      );
+    }
+  }
+
+  /** Whatever happens to the bookings from now on. Returns false when it was so before, or the doctor does not follow the patient. */
+  async keepFollowing(
+    manager: EntityManager,
+    patient: Patient,
+    userId: string,
+  ): Promise<boolean> {
+    const { affected } = await manager.update(
+      PatientDoctor,
+      {
+        ...this.of(patient),
+        userId,
+        endedAt: IsNull(),
+        openBookings: Not(IsNull()),
+      },
+      { openBookings: null },
+    );
+    return Boolean(affected);
+  }
+
   /** A doctor who follows both files now keeps the row of `to`, from the earlier start. */
   override async moveAll(
     manager: EntityManager,
@@ -71,9 +134,10 @@ export class PatientDoctorsRepository extends PatientRecordsRepository<PatientDo
          DELETE FROM patient_doctors gone USING patient_doctors kept
          WHERE gone.patient_id = $1 AND kept.patient_id = $2 AND gone.user_id = kept.user_id
            AND gone.ended_at IS NULL AND kept.ended_at IS NULL
-         RETURNING kept.id, gone.started_at
+         RETURNING kept.id, gone.started_at, gone.open_bookings
        )
-       UPDATE patient_doctors SET started_at = least(patient_doctors.started_at, same.started_at)
+       UPDATE patient_doctors SET started_at = least(patient_doctors.started_at, same.started_at),
+         open_bookings = patient_doctors.open_bookings + same.open_bookings
        FROM same WHERE patient_doctors.id = same.id`,
       [from.id, to.id],
     );

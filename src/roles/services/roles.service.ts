@@ -1,6 +1,7 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
 import type { EntityManager } from 'typeorm';
 import {
+  type ClinicPermission,
   defaultRoles,
   lacksViewAll,
   permissionsOf,
@@ -64,6 +65,19 @@ export class RolesService {
     const role = await this.roles.findById(clinicIds, id);
     if (!role) throw new AppException(HttpStatus.NOT_FOUND, 'NOT_FOUND');
     return role;
+  }
+
+  /** The roles of a main clinic that hold all of these permissions. */
+  async rolesWith(
+    mainClinicId: string,
+    permissions: ClinicPermission[],
+  ): Promise<string[]> {
+    return (await this.roles.findAll(mainClinicId))
+      .filter((role) => {
+        const own = permissionsOf(role);
+        return permissions.every((permission) => own.includes(permission));
+      })
+      .map(({ id }) => id);
   }
 
   async ownerRoleOf(mainClinicId: string): Promise<Role> {

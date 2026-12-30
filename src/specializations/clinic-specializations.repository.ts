@@ -58,6 +58,14 @@ export class ClinicSpecializationsRepository extends BaseRepository<ClinicSpecia
     });
   }
 
+  /** Of a main clinic, the hidden ones too. */
+  findAll(clinicIds: string[], ids: string[]): Promise<ClinicSpecialization[]> {
+    return this.repository.find({
+      where: { id: In(ids), clinicId: In(clinicIds) },
+      relations: { specialization: true },
+    });
+  }
+
   async findVisibleIds(clinicId: string): Promise<string[]> {
     const rows = await this.repository.find({
       select: { id: true },

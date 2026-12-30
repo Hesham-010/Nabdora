@@ -307,6 +307,62 @@ export const messages = {
     ar: 'يجب أن يوقع ولي الأمر لأن المريض أقل من 15 سنة.',
     en: 'The guardian must sign because the patient is under 15.',
   },
+  SERVICE_NOT_AVAILABLE: {
+    ar: 'هذه الخدمة غير متاحة في هذا التخصص.',
+    en: 'This service is not available in this specialization.',
+  },
+  SLOT_TAKEN: {
+    ar: 'هذا الموعد لم يعد متاحًا. اختر موعدًا آخر.',
+    en: 'This time is no longer available. Choose another one.',
+  },
+  PATIENT_BUSY: {
+    ar: 'لدى المريض موعد آخر في نفس الوقت.',
+    en: 'The patient has another appointment at the same time.',
+  },
+  OUTSIDE_DOCTOR_HOURS: {
+    ar: 'هذا الوقت خارج مواعيد الطبيب. أكد أنك تريد الحجز فيه.',
+    en: 'This time is outside the hours of the doctor. Confirm that you want to book it.',
+  },
+  DOCTOR_OFF: {
+    ar: 'الطبيب أو المكان في إجازة في هذا اليوم.',
+    en: 'The doctor or the place is off on this day.',
+  },
+  APPOINTMENT_IN_PAST: {
+    ar: 'اختر وقتًا لم يمر بعد.',
+    en: 'Choose a time that has not passed.',
+  },
+  APPOINTMENT_CLOSED: {
+    ar: 'لا يمكن تنفيذ ذلك لأن حالة الموعد تغيرت. حدّث الصفحة.',
+    en: 'This cannot be done because the status of the appointment has changed. Refresh the page.',
+  },
+  APPOINTMENT_NOT_TODAY: {
+    ar: 'يمكن ذلك في يوم الموعد فقط.',
+    en: 'This can be done on the day of the appointment only.',
+  },
+  APPOINTMENT_NOT_STARTED: {
+    ar: 'لم يحن وقت الموعد بعد.',
+    en: 'The time of the appointment has not come yet.',
+  },
+  ONLINE_BOOKING_OFF: {
+    ar: 'الحجز من الموقع متوقف في هذه العيادة. احجز بالهاتف.',
+    en: 'This clinic does not take bookings on the website. Book by phone.',
+  },
+  TOO_MANY_APPOINTMENTS: {
+    ar: 'وصلت إلى أكبر عدد من المواعيد القادمة في هذه العيادة، وهو {max}.',
+    en: 'You have the highest number of coming appointments in this clinic, which is {max}.',
+  },
+  ALREADY_BOOKED_WITH_DOCTOR: {
+    ar: 'يوجد موعد قادم لهذا المريض مع نفس الطبيب.',
+    en: 'This patient already has a coming appointment with this doctor.',
+  },
+  TOO_LATE_TO_CHANGE: {
+    ar: 'انتهى وقت التغيير والإلغاء من الموقع. اتصل بالعيادة.',
+    en: 'It is too late to change or cancel on the website. Call the clinic.',
+  },
+  FOLLOW_UP_FIXED: {
+    ar: 'الطبيب هو من حدد وقت هذه المتابعة. لتغييره اتصل بالعيادة.',
+    en: 'The doctor chose the time of this follow-up. Call the clinic to change it.',
+  },
   NOTIFICATION_CHANNEL_NOT_SUPPORTED: {
     ar: 'هذا الإشعار لا يُرسل عبر هذه القناة.',
     en: 'This notification is not sent through this channel.',
@@ -360,6 +416,62 @@ export const messages = {
   'notification.clinicApproved.body': {
     ar: 'تمت الموافقة على {clinic}، ويمكن للمرضى رؤية صفحتها على الموقع.',
     en: '{clinic} is approved, and patients can see its page on the website.',
+  },
+  'notification.appointmentBooked.title': {
+    ar: 'تم حجز موعدك',
+    en: 'Your appointment is booked',
+  },
+  'notification.appointmentBooked.body': {
+    ar: 'موعدك في {clinic}: {when}.',
+    en: 'Your appointment at {clinic}: {when}.',
+  },
+  'notification.appointmentReminder.title': {
+    ar: 'تذكير بموعدك',
+    en: 'Appointment reminder',
+  },
+  'notification.appointmentReminder.body': {
+    ar: 'اقترب موعدك في {clinic}: {when}.',
+    en: 'Your appointment at {clinic} is soon: {when}.',
+  },
+  'notification.appointmentChanged.title': {
+    ar: 'تم تغيير موعدك',
+    en: 'Your appointment has changed',
+  },
+  'notification.appointmentChanged.body': {
+    ar: 'موعدك الجديد في {clinic}: {when}.',
+    en: 'Your new appointment at {clinic}: {when}.',
+  },
+  'notification.appointmentCancelled.title': {
+    ar: 'تم إلغاء موعدك',
+    en: 'Your appointment is cancelled',
+  },
+  'notification.appointmentCancelled.body': {
+    ar: 'ألغت {clinic} موعدك: {when}. اتصل بها لحجز موعد آخر.',
+    en: '{clinic} cancelled your appointment: {when}. Call to book another one.',
+  },
+  'notification.onlineBooked.title': {
+    ar: 'حجز جديد من الموقع',
+    en: 'New booking on the website',
+  },
+  'notification.onlineBooked.body': {
+    ar: '{clinic}: {when}.',
+    en: '{clinic}: {when}.',
+  },
+  'notification.onlineChanged.title': {
+    ar: 'تغيير موعد من الموقع',
+    en: 'Appointment changed on the website',
+  },
+  'notification.onlineChanged.body': {
+    ar: '{clinic}، الموعد الجديد: {when}.',
+    en: '{clinic}, new time: {when}.',
+  },
+  'notification.onlineCancelled.title': {
+    ar: 'إلغاء موعد من الموقع',
+    en: 'Appointment cancelled on the website',
+  },
+  'notification.onlineCancelled.body': {
+    ar: '{clinic}: {when}.',
+    en: '{clinic}: {when}.',
   },
   'notification.test.title': {
     ar: 'رسالة تجريبية من نبضورا',

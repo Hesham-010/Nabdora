@@ -20,6 +20,15 @@ export const notificationTypes = {
   clinicRegistered: { channels: ['email', 'push'] },
   /** To its owners: the website shows it now. */
   clinicApproved: { channels: ['email', 'push'] },
+  // To the patient, and to every website account that sees the file.
+  appointmentBooked: { channels: ['email', 'sms', 'push'] },
+  appointmentReminder: { channels: ['email', 'sms', 'push'] },
+  appointmentChanged: { channels: ['email', 'sms', 'push'] },
+  appointmentCancelled: { channels: ['email', 'sms', 'push'] },
+  // What a patient did on the website. To the doctor and whoever sees every appointment of the place.
+  onlineBooked: { channels: ['push'] },
+  onlineChanged: { channels: ['push'] },
+  onlineCancelled: { channels: ['push'] },
   /** The super admin's test, which also works before a channel is switched on. */
   test: { channels: ['email', 'sms', 'push'], required: true },
 } satisfies Record<string, TypeRule>;

@@ -60,7 +60,10 @@ export class PatientDoctorsService {
     }
     await this.access
       .change(user, id, async (manager, patient) => {
-        await this.doctors.insertFor(manager, patient, { userId: doctorId });
+        // One who follows only for a booking stays after it.
+        if (!(await this.doctors.keepFollowing(manager, patient, doctorId))) {
+          await this.doctors.insertFor(manager, patient, { userId: doctorId });
+        }
         return [null, { action: 'doctorAdded', targetId: doctorId }];
       })
       .catch(

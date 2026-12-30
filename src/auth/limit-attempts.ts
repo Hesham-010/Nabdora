@@ -61,6 +61,20 @@ export const LimitLookups = () =>
     }),
   );
 
+/** Bookings of one patient account, whatever the IP. */
+export const LimitBookings = () =>
+  applyDecorators(
+    UseGuards(ThrottlerGuard),
+    SkipThrottle({ ip: true }),
+    Throttle({
+      account: {
+        ttl: minutes(15),
+        limit: 10,
+        getTracker: ({ user }: Req) => user?.id ?? '',
+      },
+    }),
+  );
+
 /** Counts per email whatever the phone or the IP: each registration sends an email. */
 export const LimitRegistrations = () =>
   applyDecorators(

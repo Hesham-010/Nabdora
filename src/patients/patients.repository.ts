@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import {
   type EntityManager,
+  In,
   type QueryDeepPartialEntity,
   Repository,
   type SelectQueryBuilder,
@@ -122,6 +123,39 @@ export class PatientsRepository extends BaseRepository<Patient> {
       .andWhere('patient.archivedAt IS NULL')
       .andWhere(LINKED, { accountId })
       .getOne();
+  }
+
+  /** A file of this clinic that the account is linked to: by its id, or the person's name and birth date. Locks it. */
+  findOwn(
+    manager: EntityManager,
+    accountId: string,
+    mainClinicId: string,
+    who: { id: string } | Pick<Patient, 'name' | 'birthDate'>,
+  ): Promise<Patient | null> {
+    const query = manager
+      .createQueryBuilder(Patient, 'patient')
+      .where('patient.mainClinicId = :mainClinicId', { mainClinicId })
+      .andWhere('patient.archivedAt IS NULL')
+      .andWhere(LINKED, { accountId })
+      .orderBy('patient.fileNumber')
+      .setLock('for_no_key_update');
+    return (
+      'id' in who
+        ? query.andWhere('patient.id = :id', who)
+        : query
+            .andWhere(
+              'search_normalize(patient.name) = search_normalize(:name)',
+              { name: who.name },
+            )
+            .andWhere('patient.birthDate = :birthDate', {
+              birthDate: who.birthDate,
+            })
+    ).getOne();
+  }
+
+  /** Whoever sees them or not, the archived ones too. */
+  findAll(mainClinicId: string, ids: string[]): Promise<Patient[]> {
+    return this.repository.findBy({ id: In(ids), mainClinicId });
   }
 
   async insertWith(

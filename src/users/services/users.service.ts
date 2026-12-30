@@ -7,6 +7,7 @@ import {
   type QueryDeepPartialEntity,
 } from 'typeorm';
 import {
+  type ClinicPermission,
   permissionsOf,
   superAdminPermissions,
 } from '../../auth/permissions.js';
@@ -253,6 +254,24 @@ export class UsersService {
   async ownersOf(mainClinicId: string): Promise<User[]> {
     const { id } = await this.roles.ownerRoleOf(mainClinicId);
     return this.users.findByRole(id);
+  }
+
+  /** The active staff who may do this with the data of a place: its own, and the main clinic's with `branches.viewAll`. */
+  async staffWith(
+    mainClinicId: string,
+    placeId: string,
+    permission: ClinicPermission,
+  ): Promise<User[]> {
+    const [here, everywhere] = await Promise.all([
+      this.roles.rolesWith(mainClinicId, [permission]),
+      this.roles.rolesWith(mainClinicId, [permission, 'branches.viewAll']),
+    ]);
+    const family = await this.clinics.familyIds(mainClinicId);
+    return (await this.users.findStaff(family)).filter(
+      ({ clinicId, roleId }) =>
+        everywhere.includes(roleId) ||
+        (clinicId === placeId && here.includes(roleId)),
+    );
   }
 
   superAdmins(): Promise<User[]> {

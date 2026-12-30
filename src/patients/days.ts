@@ -1,10 +1,6 @@
 import { HttpStatus } from '@nestjs/common';
 import { AppException } from '../errors/app.exception.js';
-
-/** Such as 2026-12-30. Days written this way compare as text. */
-// shortcut: every clinic is on Egypt's time, take the clinic's own when one opens outside it.
-export const today = (): string =>
-  new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+import { today } from '../time/cairo-time.js';
 
 /** Whether someone born on `birthDate` is younger than `years` on `day`. */
 export const isYounger = (

@@ -144,7 +144,14 @@ npm run start:dev
 - [ ] **Patients > Create patient** يعمل ملف وياخد رقم 1.
 - [ ] **Patient files > Add patient file** يرفع أشعة، و**Open patient file** يرجعها زي ما هي.
 - [ ] **Platform consent texts > Add consent text** بحساب الـ super admin يضيف نص الموافقة. من غيره تسجيل الموافقات بيرجع `CONSENT_TEXT_MISSING`.
-- [ ] **Website > My files** بترجع قايمة فاضية لحد ما الحجز من الموقع يتبني، لأن الحجز هو اللي بيربط الحساب بالملف.
+
+**المواعيد:**
+
+- [ ] العيادات اللي عملتها قبل التحديث ده: صاحب العيادة يعلّم من **Roles > Update role** على `appointments.viewAll` لمدير الفرع ولأي دور بيحجز للمرضى. من غيرها الحساب يشوف ويحجز مواعيده هو بس كدكتور.
+- [ ] **Doctor times** فيها مواعيد للدكتور. من غيرها مفيش أوقات فاضية.
+- [ ] **Appointments > List free times** ترجع أوقات، و**Book appointment** يحجز واحد منهم. الوقت ده يختفي من القايمة.
+- [ ] **Website > My appointments > Book** بحساب مريض، وبعدها **Website > My files** يظهر فيها ملفه لوحده.
+- [ ] **Clinics > Update booking settings** لو عايز تغير قواعد الحجز من الموقع. البداية: مفتوح، قبل الميعاد بساعتين على الأقل، لحد 30 يوم، والتغيير والإلغاء لحد 4 ساعات قبله.
 
 ## 8. قنوات الإشعارات
 

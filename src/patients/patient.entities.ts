@@ -67,6 +67,11 @@ export const activityActions = [
   'consentOpened',
   'consentWithdrawn',
   'accountDetached',
+  'appointmentBooked',
+  'appointmentChanged',
+  'appointmentCancelled',
+  'appointmentMissed',
+  'appointmentReopened',
 ] as const;
 export type ActivityAction = (typeof activityActions)[number];
 
@@ -162,6 +167,10 @@ export class PatientDoctor {
   /** From then on the doctor only reads the file. */
   @Column({ type: 'timestamptz', name: 'ended_at', nullable: true })
   endedAt: Date | null;
+
+  /** The bookings this period rests on: without one left it is deleted. Null when the doctor follows whatever happens to them. */
+  @Column({ type: 'integer', name: 'open_bookings', nullable: true })
+  openBookings: number | null;
 }
 
 @Entity('patient_account_links')

@@ -184,6 +184,30 @@ export class ServicesService {
     return [await this.withImages(rows), total];
   }
 
+  // For bookings and visits.
+
+  /** The services with these ids, the disabled ones too: for the names in old records. */
+  findAll(mainClinicId: string, ids: string[]): Promise<ClinicService[]> {
+    return this.services.findAll(mainClinicId, ids);
+  }
+
+  /** Checks that a patient can have this service of the specialization now. */
+  async assertAvailable(
+    mainClinicId: string,
+    clinicSpecializationId: string,
+    id: string,
+    { onWebsite = false } = {},
+  ): Promise<void> {
+    const [service] = await this.services.findAll(mainClinicId, [id]);
+    if (
+      service?.clinicSpecializationId !== clinicSpecializationId ||
+      service.disabledAt ||
+      (onWebsite && !service.isVisible)
+    ) {
+      throw new AppException(HttpStatus.CONFLICT, 'SERVICE_NOT_AVAILABLE');
+    }
+  }
+
   private async find(user: AuthUser, id: string): Promise<ClinicService> {
     const service = await this.services.findById(user.roleClinicIds, id);
     return orNotFound(service ?? undefined);

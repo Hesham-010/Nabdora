@@ -30,6 +30,11 @@ export class ServicesRepository extends BaseRepository<ClinicService> {
       .getManyAndCount();
   }
 
+  /** The disabled ones too. */
+  findAll(clinicId: string, ids: string[]): Promise<ClinicService[]> {
+    return this.repository.findBy({ id: In(ids), clinicId });
+  }
+
   /** Returns the image before it, or undefined when there is no such service. */
   async replaceImage(
     manager: EntityManager,

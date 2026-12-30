@@ -39,7 +39,7 @@ import {
 const MAX_FILE_NUMBER = 2_147_483_647;
 
 /** "Mona  Ali" and "Mona Ali" are one name. */
-const OneSpace = () =>
+export const OneSpace = () =>
   Transform(({ value }: { value: unknown }) =>
     typeof value === 'string' ? value.trim().replace(/\s+/g, ' ') : value,
   );

@@ -36,6 +36,7 @@ import { MedicalHistoryService } from './services/medical-history.service.js';
 import { MyFilesService } from './services/my-files.service.js';
 import { PatientAccessService } from './services/patient-access.service.js';
 import { PatientActivityService } from './services/patient-activity.service.js';
+import { PatientBookingsService } from './services/patient-bookings.service.js';
 import { PatientConsentsService } from './services/patient-consents.service.js';
 import { PatientDoctorsService } from './services/patient-doctors.service.js';
 import { PatientFilesService } from './services/patient-files.service.js';
@@ -90,10 +91,16 @@ import { MyFilesController } from './website/my-files.controller.js';
     ConsentTextsService,
     PatientConsentsService,
     PatientLinksService,
+    PatientBookingsService,
     PatientActivityService,
     PatientMergeService,
     MyFilesService,
   ],
-  exports: [ConsentTextsService],
+  exports: [
+    ConsentTextsService,
+    PatientAccessService,
+    PatientBookingsService,
+    PatientMergeService,
+  ],
 })
 export class PatientsModule {}

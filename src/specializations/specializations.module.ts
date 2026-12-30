@@ -50,6 +50,10 @@ import { WebsiteSpecializationsController } from './website/specializations.cont
     ClinicSpecializationsService,
     DoctorScheduleService,
   ],
-  exports: [SpecializationsService, ClinicSpecializationsService],
+  exports: [
+    SpecializationsService,
+    ClinicSpecializationsService,
+    DoctorScheduleService,
+  ],
 })
 export class SpecializationsModule {}

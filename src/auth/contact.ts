@@ -1,6 +1,7 @@
 import { applyDecorators } from '@nestjs/common';
 import { Transform } from 'class-transformer';
 import {
+  IsDate,
   IsISO8601,
   IsNotEmpty,
   IsString,
@@ -42,6 +43,21 @@ export const IsDay = () =>
       message: 'validation.isIso8601' satisfies MessageKey,
     }),
     IsISO8601({ strict: true }),
+  );
+
+const MOMENT =
+  /^20\d{2}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
+
+/** A moment with its time zone, such as 2026-12-26T17:30:00+02:00, as a `Date` without seconds. */
+export const IsMoment = () =>
+  applyDecorators(
+    Transform(({ value }: { value: unknown }) => {
+      if (typeof value !== 'string' || !MOMENT.test(value)) return value;
+      const date = new Date(value);
+      date.setSeconds(0, 0);
+      return date;
+    }),
+    IsDate(),
   );
 
 /** A name in the website's links. */

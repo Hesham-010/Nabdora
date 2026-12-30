@@ -135,6 +135,21 @@ export class DoctorScheduleService {
     }
   }
 
+  // For bookings: the caller checks who may see these places.
+
+  /** The weekly times of a specialization in these places. */
+  weekOf(
+    placeIds: string[],
+    clinicSpecializationId: string,
+  ): Promise<SpecializationTime[]> {
+    return this.times.findWeek(placeIds, clinicSpecializationId);
+  }
+
+  /** The closures that have not ended before this day. */
+  closuresFrom(placeIds: string[], day: string): Promise<ClinicClosure[]> {
+    return this.closures.findFrom(placeIds, day);
+  }
+
   private async findTime(
     user: AuthUser,
     id: string,

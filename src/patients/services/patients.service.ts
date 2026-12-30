@@ -270,7 +270,7 @@ export const rowOf = (scope: PatientScope, patient: Patient): PatientRow => ({
   place: scope.family.find(({ id }) => id === patient.clinicId)!,
 });
 
-function assertValid(data: PatientData): void {
+export function assertValid(data: PatientData): void {
   assertNotFuture(data.birthDate);
   if (
     isYounger(data.birthDate, 18) &&

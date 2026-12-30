@@ -47,6 +47,14 @@ export class UsersRepository extends BaseRepository<User> {
     return manager.findBy(User, { id: In(ids), clinicId: In(clinicIds) });
   }
 
+  /** Everyone who works in these places now. */
+  findStaff(clinicIds: string[]): Promise<User[]> {
+    return this.repository.findBy({
+      clinicId: In(clinicIds),
+      disabledAt: IsNull(),
+    });
+  }
+
   findByRole(roleId: string): Promise<User[]> {
     return this.repository.find({
       where: { roleId, disabledAt: IsNull() },

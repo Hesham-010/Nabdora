@@ -29,7 +29,7 @@ export class WebsiteSpecializationsController {
     );
   }
 
-  /** With its doctors and their weekly times. Free appointments come with the appointments module. */
+  /** With its doctors and their weekly times. The free ones are in `website/slots`. */
   @Get(':slug')
   @Public()
   async get(
