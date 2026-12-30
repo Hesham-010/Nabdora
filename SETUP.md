@@ -153,6 +153,13 @@ npm run start:dev
 - [ ] **Website > My appointments > Book** بحساب مريض، وبعدها **Website > My files** يظهر فيها ملفه لوحده.
 - [ ] **Clinics > Update booking settings** لو عايز تغير قواعد الحجز من الموقع. البداية: مفتوح، قبل الميعاد بساعتين على الأقل، لحد 30 يوم، والتغيير والإلغاء لحد 4 ساعات قبله.
 
+**الزيارات** (ادخل بحساب الدكتور عشان تكشف):
+
+- [ ] **Queue > Add walk-in patient** يدخل مريض من غير ميعاد، ويظهر في **Queue > Get queue**.
+- [ ] **Visits > Start visit** ثم **Update visit** ثم **Complete visit**. بعدها **Update visit** لازم يرد `VISIT_CLOSED`، لأن الزيارة المقفولة ما بتتعدلش.
+- [ ] **Appointments > Book appointment** بـ `type` متابعة و`followUpOfVisitId` يحجز الزيارة الجاية.
+- [ ] **Website > My files > List my visits** بحساب المريض يظهر فيها الزيارة المقفولة بالتشخيص والروشتة.
+
 ## 8. قنوات الإشعارات
 
 من فولدر **Platform notifications (super admin)** في Postman:

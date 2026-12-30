@@ -5,9 +5,7 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
-
-export const appointmentTypes = ['exam', 'followUp'] as const;
-export type AppointmentType = (typeof appointmentTypes)[number];
+import type { VisitType } from '../visits/visit.entities.js';
 
 export const appointmentStatuses = [
   'booked',
@@ -47,7 +45,11 @@ export class Appointment {
   serviceId: string | null;
 
   @Column({ type: 'text' })
-  type: AppointmentType;
+  type: VisitType;
+
+  /** The visit whose doctor chose this time. A follow-up of an exam on paper has none. */
+  @Column({ type: 'uuid', name: 'follow_up_of_visit_id', nullable: true })
+  followUpOfVisitId: string | null;
 
   @Column({ type: 'timestamptz', name: 'starts_at' })
   startsAt: Date;

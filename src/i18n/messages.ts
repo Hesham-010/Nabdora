@@ -363,6 +363,42 @@ export const messages = {
     ar: 'الطبيب هو من حدد وقت هذه المتابعة. لتغييره اتصل بالعيادة.',
     en: 'The doctor chose the time of this follow-up. Call the clinic to change it.',
   },
+  NOT_A_FOLLOW_UP: {
+    ar: 'اختر نوع متابعة لتربطها بزيارة سابقة.',
+    en: 'Choose a follow-up to link it to an earlier visit.',
+  },
+  PATIENT_ALREADY_WAITING: {
+    ar: 'المريض موجود بالفعل في قائمة انتظار هذا الطبيب.',
+    en: 'The patient is already in the queue of this doctor.',
+  },
+  PATIENT_NOT_ARRIVED: {
+    ar: 'سجّل وصول المريض أولًا.',
+    en: 'Record that the patient has arrived first.',
+  },
+  NOT_A_NEW_FILE: {
+    ar: 'هذا ليس ملفًا جديدًا من الموقع. ادمج الملفين من صفحة المريض.',
+    en: 'This is not a new file from the website. Merge the two files from the page of the patient.',
+  },
+  NOT_YOUR_VISIT: {
+    ar: 'طبيب الزيارة فقط هو من يكتب فيها.',
+    en: 'Only the doctor of the visit writes in it.',
+  },
+  VISIT_CLOSED: {
+    ar: 'لا يمكن تنفيذ ذلك لأن حالة الزيارة تغيرت. حدّث الصفحة.',
+    en: 'This cannot be done because the status of the visit has changed. Refresh the page.',
+  },
+  VISIT_INCOMPLETE: {
+    ar: 'اكتب الشكوى والتشخيص قبل إنهاء الكشف.',
+    en: 'Write the complaint and the diagnosis before you finish the exam.',
+  },
+  BLOOD_PRESSURE_PAIR: {
+    ar: 'اكتب رقمي ضغط الدم معًا.',
+    en: 'Write both numbers of the blood pressure.',
+  },
+  PRICE_IS_FIXED: {
+    ar: 'سعر هذه الخدمة ثابت. الخصم يكون في الفاتورة.',
+    en: 'The price of this service is fixed. A discount goes in the invoice.',
+  },
   NOTIFICATION_CHANNEL_NOT_SUPPORTED: {
     ar: 'هذا الإشعار لا يُرسل عبر هذه القناة.',
     en: 'This notification is not sent through this channel.',

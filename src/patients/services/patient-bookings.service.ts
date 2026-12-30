@@ -101,6 +101,20 @@ export class PatientBookingsService {
     return this.doctors.releaseBooking(manager, patient, doctorId);
   }
 
+  /** The doctor saw the patient, so the file stays open to them whatever happens to the bookings. */
+  async keepFollowing(
+    manager: EntityManager,
+    patient: Patient,
+    doctorId: string,
+  ): Promise<void> {
+    if (
+      !(await this.doctors.keepFollowing(manager, patient, doctorId)) &&
+      !(await this.doctors.isCurrent(patient, doctorId, manager))
+    ) {
+      await this.doctors.insertFor(manager, patient, { userId: doctorId });
+    }
+  }
+
   async log(
     manager: EntityManager,
     by: AuthUser | AuthPatient,

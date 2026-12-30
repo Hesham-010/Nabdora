@@ -98,8 +98,10 @@ import { MyFilesController } from './website/my-files.controller.js';
   ],
   exports: [
     ConsentTextsService,
+    MyFilesService,
     PatientAccessService,
     PatientBookingsService,
+    PatientFilesService,
     PatientMergeService,
   ],
 })

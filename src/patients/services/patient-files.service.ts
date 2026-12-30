@@ -22,7 +22,10 @@ const PREVIEW_TYPE = 'image/webp';
 
 export const fileList: ListConfig = {
   alias: 'file',
-  filters: { kind: { column: 'file.kind', op: 'eq' } },
+  filters: {
+    kind: { column: 'file.kind', op: 'eq' },
+    visitId: { column: 'file.visitId', op: 'eq' },
+  },
   search: ['file.title'],
   sort: { createdAt: 'file.createdAt', takenOn: 'file.takenOn' },
   defaultSort: '-createdAt',
@@ -36,7 +39,7 @@ export interface OpenedFile {
 }
 
 export type FileData = Pick<PatientFile, 'kind' | 'title'> &
-  Partial<Pick<PatientFile, 'takenOn' | 'isHidden'>>;
+  Partial<Pick<PatientFile, 'takenOn' | 'isHidden' | 'visitId'>>;
 
 @Injectable()
 export class PatientFilesService {

@@ -72,6 +72,14 @@ export const activityActions = [
   'appointmentCancelled',
   'appointmentMissed',
   'appointmentReopened',
+  'patientArrived',
+  'patientLeft',
+  'visitsListed',
+  'visitOpened',
+  'visitStarted',
+  'visitUpdated',
+  'visitCompleted',
+  'visitAddendumAdded',
 ] as const;
 export type ActivityAction = (typeof activityActions)[number];
 
@@ -315,6 +323,10 @@ export class PatientFile {
   /** Images only. */
   @Column({ type: 'text', name: 'preview_storage_key', nullable: true })
   previewStorageKey: string | null;
+
+  /** The visit it was uploaded in. */
+  @Column({ type: 'uuid', name: 'visit_id', nullable: true })
+  visitId: string | null;
 
   @Column({ type: 'uuid', name: 'uploaded_by' })
   uploadedBy: string;

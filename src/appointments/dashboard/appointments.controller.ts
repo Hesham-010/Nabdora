@@ -24,7 +24,9 @@ import {
   CreateAppointmentDto,
   DashboardSlotQueryDto,
   toAppointmentResponse,
+  SamePersonDto,
   toConflictResponse,
+  toSamePersonResponse,
   toSlotsResponse,
   UpdateAppointmentDto,
 } from './appointments.dto.js';
@@ -148,7 +150,42 @@ export class AppointmentsController {
     await this.appointments.markNoShow(user, id);
   }
 
-  /** For a mistake, on the same day. */
+  /** They join the queue, in `dashboard/visits/queue`. On the day of the appointment only. */
+  @Post(':id/arrive')
+  @HttpCode(200)
+  @RequirePermission('appointments.update')
+  async arrive(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return { visitId: await this.appointments.arrive(user, id) };
+  }
+
+  /** Old files with the same name and phone as a new one from the website, once the patient arrived. */
+  @Get(':id/same-person')
+  @RequirePermission('appointments.update')
+  async samePerson(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return (await this.appointments.samePerson(user, id)).map(
+      toSamePersonResponse,
+    );
+  }
+
+  /** Moves the new file into the old one. It cannot be undone. */
+  @Post(':id/same-person')
+  @HttpCode(204)
+  @RequirePermission('appointments.update')
+  async confirmSamePerson(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() { patientId }: SamePersonDto,
+  ) {
+    await this.appointments.confirmSamePerson(user, id, patientId);
+  }
+
+  /** For a mistake, on the same day: marked as arrived or as a no-show. */
   @Post(':id/reopen')
   @HttpCode(204)
   @RequirePermission('appointments.update')

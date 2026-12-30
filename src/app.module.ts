@@ -16,6 +16,7 @@ import { ServicesModule } from './services/services.module.js';
 import { SpecializationsModule } from './specializations/specializations.module.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { VisitsModule } from './visits/visits.module.js';
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import { AppService } from './app.service.js';
     ServicesModule,
     PatientsModule,
     AppointmentsModule,
+    VisitsModule,
   ],
   controllers: [AppController],
   providers: [

@@ -23,6 +23,12 @@ import type { Lang } from '../../i18n/messages.js';
 import { localize } from '../../i18n/translate.js';
 import { OneSpace } from '../../patients/dashboard/patients.dto.js';
 import { genders } from '../../patients/patient.entities.js';
+import { toMedication } from '../../visits/dashboard/visits.dto.js';
+import {
+  type MyVisit,
+  visitList,
+} from '../../visits/services/visits.service.js';
+import type { Appointment } from '../appointment.entities.js';
 import { SlotQueryDto } from '../dashboard/appointments.dto.js';
 import type { FreeDays } from '../services/availability.service.js';
 import {
@@ -117,6 +123,12 @@ export class ChangeMyAppointmentDto {
   doctorId?: string;
 }
 
+export class MyVisitListDto extends ListQueryDto {
+  @IsOptional()
+  @IsIn(sortOptions(visitList.sort))
+  declare sort?: string;
+}
+
 export class MyAppointmentListDto extends ListQueryDto {
   @IsOptional()
   @IsISO8601({ strict: true })
@@ -158,12 +170,32 @@ export const toWebsiteSlots = (
   })),
 });
 
+/** Without the complaint, the examination and the internal notes, and without a diagnosis that the doctor has not told them yet. */
+export const toMyVisit = (
+  { next, medications, ...details }: MyVisit & { next: Appointment | null },
+  lang: Lang,
+) => {
+  const { row: visit } = details;
+  return {
+    id: visit.id,
+    type: visit.type,
+    day: visit.day,
+    place: toNamed(lang, details.place),
+    specialization: toNamed(lang, details.specialization),
+    doctor: toNamed(lang, details.doctor),
+    diagnosis: visit.isDiagnosisHidden ? null : visit.diagnosis,
+    medications: medications.map(toMedication),
+    instructions: visit.instructions,
+    nextAppointment: next && { id: next.id, startsAt: next.startsAt },
+  };
+};
+
 /** Without the reason of a cancellation, who recorded it, or anything else of the staff. */
 export const toMyAppointment = (
   { details, canCancel, canChange }: MyAppointment,
   lang: Lang,
 ) => {
-  const { appointment, patient, service } = details;
+  const { row: appointment, patient, service } = details;
   return {
     id: appointment.id,
     status: appointment.status,

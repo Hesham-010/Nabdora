@@ -12,12 +12,18 @@ import { ServicesService } from '../../services/services/services.service.js';
 import { ClinicSpecializationsService } from '../../specializations/services/clinic-specializations.service.js';
 import { dayOf, today } from '../../time/cairo-time.js';
 import type { Appointment } from '../appointment.entities.js';
-import { type AppointmentScope, scopeOf } from '../appointment-scope.js';
-import { AppointmentsRepository } from '../appointments.repository.js';
 import {
-  type AppointmentDetails,
-  AppointmentDetailsService,
-} from './appointment-details.service.js';
+  assertMayBook,
+  type ScheduleScope,
+} from '../../visits/schedule-scope.js';
+import { QueueService } from '../../visits/services/queue.service.js';
+import {
+  type RecordDetails,
+  RecordDetailsService,
+} from '../../visits/services/record-details.service.js';
+import { VisitsService } from '../../visits/services/visits.service.js';
+import { PatientMergeService } from '../../patients/services/patient-merge.service.js';
+import { AppointmentsRepository } from '../appointments.repository.js';
 import { AppointmentNotifierService } from './appointment-notifier.service.js';
 import { remindedAtFor } from './appointment-reminders.service.js';
 import {
@@ -36,6 +42,10 @@ export const appointmentList: ListConfig = {
       op: 'eq',
     },
     patientId: { column: 'appointment.patientId', op: 'eq' },
+    followUpOfVisitId: {
+      column: 'appointment.followUpOfVisitId',
+      op: 'eq',
+    },
     type: { column: 'appointment.type', op: 'eq' },
     status: { column: 'appointment.status', op: 'in' },
     /** The day of the doctor's shift. */
@@ -47,6 +57,8 @@ export const appointmentList: ListConfig = {
   sort: { startsAt: 'appointment.startsAt' },
   defaultSort: 'startsAt',
 };
+
+export type AppointmentDetails = RecordDetails<Appointment>;
 
 /** How the staff choose a time. */
 interface Choice {
@@ -64,7 +76,7 @@ export type NewAppointment = Pick<
   | 'type'
   | 'startsAt'
 > &
-  Partial<Pick<Appointment, 'serviceId' | 'reason'>> &
+  Partial<Pick<Appointment, 'serviceId' | 'reason' | 'followUpOfVisitId'>> &
   Choice;
 
 export type AppointmentChanges = Partial<
@@ -78,32 +90,38 @@ export interface Cancellation {
   byPatient?: boolean;
 }
 
+/** An old file that may be of the person who booked. */
+export interface SamePerson {
+  patient: Patient;
+  place: ScheduleScope['family'][number];
+  isSameBirthDate: boolean;
+}
+
 /** What the staff do with appointments. One the user may not see answers 404. */
 @Injectable()
 export class AppointmentsService {
   constructor(
     private readonly appointments: AppointmentsRepository,
     private readonly availability: AvailabilityService,
-    private readonly details: AppointmentDetailsService,
+    private readonly details: RecordDetailsService,
     private readonly notifier: AppointmentNotifierService,
     private readonly access: PatientAccessService,
     private readonly patients: PatientBookingsService,
     private readonly specializations: ClinicSpecializationsService,
     private readonly services: ServicesService,
+    private readonly queue: QueueService,
+    private readonly visits: VisitsService,
+    private readonly merges: PatientMergeService,
     private readonly clinics: ClinicsService,
     private readonly dataSource: DataSource,
   ) {}
-
-  async scopeOf(user: AuthUser): Promise<AppointmentScope> {
-    return scopeOf(user, await this.clinics.familyOf(user.roleClinicIds[0]));
-  }
 
   async list(
     user: AuthUser,
     query: ListQueryDto,
   ): Promise<[AppointmentDetails[], number]> {
     const [rows, total] = await this.appointments.listVisible(
-      await this.scopeOf(user),
+      await this.details.scopeOf(user),
       query,
       appointmentList,
     );
@@ -111,7 +129,7 @@ export class AppointmentsService {
   }
 
   async get(user: AuthUser, id: string): Promise<AppointmentDetails> {
-    const row = await this.find(await this.scopeOf(user), id);
+    const row = await this.find(await this.details.scopeOf(user), id);
     return (await this.details.of([row]))[0];
   }
 
@@ -131,18 +149,18 @@ export class AppointmentsService {
       doctorId,
       ...search
     }: Omit<SlotSearch, 'mainClinicId' | 'placeIds'> & { clinicId?: string },
-  ): Promise<FreeDays & { places: AppointmentScope['family'] }> {
-    const scope = await this.scopeOf(user);
+  ): Promise<FreeDays & { places: ScheduleScope['family'] }> {
+    const scope = await this.details.scopeOf(user);
     await this.specializations.find(user, search.clinicSpecializationId);
     // Who does not see the others' appointments books with themselves only.
-    const doctor = seesAll(user) ? doctorId : (doctorId ?? user.id);
+    const doctor = scope.seesAll ? doctorId : (doctorId ?? user.id);
     const places = scope.family.filter(
       ({ id, disabledAt }) =>
         !disabledAt &&
         (!clinicId || id === clinicId) &&
         (doctor === user.id || scope.places.includes(id)),
     );
-    if (doctor) assertMayBook(user, scope, clinicId, doctor);
+    if (doctor) assertMayBook(scope, clinicId, doctor);
     const free = await this.availability.search({
       ...search,
       doctorId: doctor,
@@ -164,10 +182,11 @@ export class AppointmentsService {
       clinicSpecializationId,
       doctorId,
       serviceId = null,
+      followUpOfVisitId = null,
     } = data;
-    const scope = await this.scopeOf(user);
+    const scope = await this.details.scopeOf(user);
     const { mainClinicId } = scope;
-    assertMayBook(user, scope, clinicId, doctorId);
+    assertMayBook(scope, clinicId, doctorId);
     await this.specializations.find(user, clinicSpecializationId);
     await this.clinics.assertOpen(clinicId);
     if (serviceId) {
@@ -175,6 +194,16 @@ export class AppointmentsService {
         mainClinicId,
         clinicSpecializationId,
         serviceId,
+      );
+    }
+    if (followUpOfVisitId) {
+      if (data.type !== 'followUp') {
+        throw new AppException(HttpStatus.CONFLICT, 'NOT_A_FOLLOW_UP');
+      }
+      await this.visits.assertStarted(
+        mainClinicId,
+        patientId,
+        followUpOfVisitId,
       );
     }
     const timing = await this.availability.check(
@@ -195,6 +224,7 @@ export class AppointmentsService {
           doctorId,
           serviceId,
           type: data.type,
+          followUpOfVisitId,
           reason: data.reason ?? null,
           bookedBy: user.id,
           remindedAt: remindedAtFor(timing.startsAt),
@@ -213,7 +243,7 @@ export class AppointmentsService {
     id: string,
     { minutes, allowOutsideHours, ...changes }: AppointmentChanges,
   ): Promise<AppointmentDetails> {
-    const scope = await this.scopeOf(user);
+    const scope = await this.details.scopeOf(user);
     const old = await this.find(scope, id);
     const next = {
       clinicId: changes.clinicId ?? old.clinicId,
@@ -233,7 +263,7 @@ export class AppointmentsService {
     }
     let timing = {};
     if (moves || minutes !== undefined) {
-      assertMayBook(user, scope, next.clinicId, next.doctorId);
+      assertMayBook(scope, next.clinicId, next.doctorId);
       await this.clinics.assertOpen(next.clinicId);
       timing = await this.availability.check(
         { ...old, ...next },
@@ -252,6 +282,7 @@ export class AppointmentsService {
         await this.appointments.lockFor(manager, next.doctorId);
         await this.appointments.updateWith(manager, row, {
           type: changes.type,
+          ...(changes.type === 'exam' && { followUpOfVisitId: null }),
           serviceId: changes.serviceId,
           ...next,
           ...timing,
@@ -282,7 +313,7 @@ export class AppointmentsService {
     { reason, byPatient = false }: Cancellation,
   ): Promise<void> {
     const cancelled = await this.withLock(
-      await this.scopeOf(user),
+      await this.details.scopeOf(user),
       id,
       async (manager, row, patient) => {
         assertStatus(row, 'booked');
@@ -330,7 +361,7 @@ export class AppointmentsService {
   /** The staff say it, never the system: a patient who came and was not recorded would be blamed. */
   async markNoShow(user: AuthUser, id: string): Promise<void> {
     await this.withLock(
-      await this.scopeOf(user),
+      await this.details.scopeOf(user),
       id,
       async (manager, row, patient) => {
         assertStatus(row, 'booked');
@@ -350,17 +381,46 @@ export class AppointmentsService {
     );
   }
 
-  /** For a mistake, on the same day. */
-  async reopen(user: AuthUser, id: string): Promise<void> {
-    await this.withLock(
-      await this.scopeOf(user),
+  /** The patient came: they join the queue of the doctor. */
+  async arrive(user: AuthUser, id: string): Promise<string> {
+    return this.withLock(
+      await this.details.scopeOf(user),
       id,
       async (manager, row, patient) => {
-        assertStatus(row, 'noShow');
+        assertStatus(row, 'booked');
         assertToday(row);
-        await this.appointments.lockFor(manager, row.doctorId);
+        await this.appointments.updateWith(manager, row, { status: 'arrived' });
+        const visit = await this.queue.arrive(manager, user, patient, {
+          clinicId: row.clinicId,
+          clinicSpecializationId: row.clinicSpecializationId,
+          doctorId: row.doctorId,
+          appointmentId: row.id,
+          bookedAt: row.startsAt,
+          day: row.workDay,
+          type: row.type,
+          followUpOfId: row.followUpOfVisitId,
+          reason: row.reason,
+        });
+        return visit.id;
+      },
+    );
+  }
+
+  /** For a mistake, on the same day: they did come, or they did not arrive yet. */
+  async reopen(user: AuthUser, id: string): Promise<void> {
+    await this.withLock(
+      await this.details.scopeOf(user),
+      id,
+      async (manager, row, patient) => {
+        if (row.status !== 'arrived') assertStatus(row, 'noShow');
+        assertToday(row);
+        if (row.status === 'arrived') {
+          await this.queue.undoArrival(manager, row.mainClinicId, id);
+        } else {
+          await this.appointments.lockFor(manager, row.doctorId);
+          await this.patients.follow(manager, patient, row.doctorId);
+        }
         await this.appointments.updateWith(manager, row, { status: 'booked' });
-        await this.patients.follow(manager, patient, row.doctorId);
         return this.patients.log(manager, user, patient, {
           action: 'appointmentReopened',
           targetId: id,
@@ -369,9 +429,50 @@ export class AppointmentsService {
     );
   }
 
+  /** The old files with the name and phone that a patient typed on the website, to ask them while they stand there. */
+  async samePerson(user: AuthUser, id: string): Promise<SamePerson[]> {
+    const { scope, patient } = await this.arrivedPatient(user, id);
+    return (await this.merges.twinsOf(patient)).map((old) => ({
+      patient: old,
+      place: scope.family.find((place) => place.id === old.clinicId)!,
+      isSameBirthDate: old.birthDate === patient.birthDate,
+    }));
+  }
+
+  /** The staff saw their card. The appointment moves to the old file, and the website account sees it from now on. It cannot be undone. */
+  async confirmSamePerson(
+    user: AuthUser,
+    id: string,
+    oldPatientId: string,
+  ): Promise<void> {
+    const { patient } = await this.arrivedPatient(user, id);
+    await this.merges.mergeIntoOld(
+      user,
+      patient,
+      oldPatientId,
+      async (manager, added) => {
+        if (await this.visits.hasStarted(added, manager)) {
+          throw new AppException(HttpStatus.CONFLICT, 'NOT_A_NEW_FILE');
+        }
+      },
+    );
+  }
+
+  private async arrivedPatient(user: AuthUser, id: string) {
+    const scope = await this.details.scopeOf(user);
+    const row = await this.find(scope, id);
+    if (row.status !== 'arrived') {
+      throw new AppException(HttpStatus.CONFLICT, 'PATIENT_NOT_ARRIVED');
+    }
+    const patients = await this.patients.findAll(scope.mainClinicId, [
+      row.patientId,
+    ]);
+    return { scope, patient: patients.get(row.patientId)! };
+  }
+
   /** The patient first and then the appointment, as in a booking, so two changes never wait for each other for ever. */
   private async withLock<T>(
-    scope: AppointmentScope,
+    scope: ScheduleScope,
     id: string,
     write: (
       manager: EntityManager,
@@ -395,10 +496,7 @@ export class AppointmentsService {
     });
   }
 
-  private async find(
-    scope: AppointmentScope,
-    id: string,
-  ): Promise<Appointment> {
+  private async find(scope: ScheduleScope, id: string): Promise<Appointment> {
     const row = await this.appointments.findVisible(scope, id);
     if (!row) throw new AppException(HttpStatus.NOT_FOUND, 'NOT_FOUND');
     return row;
@@ -406,30 +504,6 @@ export class AppointmentsService {
 
   private async fresh(row: Appointment): Promise<AppointmentDetails> {
     return (await this.details.of([row]))[0];
-  }
-}
-
-const seesAll = (user: AuthUser) =>
-  user.permissions.includes('appointments.viewAll');
-
-/** With themselves in any branch, or with any doctor in the places whose appointments they see. */
-function assertMayBook(
-  user: AuthUser,
-  scope: AppointmentScope,
-  clinicId: string | undefined,
-  doctorId: string,
-): void {
-  const isOwn = doctorId === user.id;
-  if (
-    clinicId !== undefined &&
-    !scope.family.some(({ id }) => id === clinicId)
-  ) {
-    throw new AppException(HttpStatus.NOT_FOUND, 'NOT_FOUND');
-  }
-  if (isOwn) return;
-  if (!seesAll(user)) throw new AppException(HttpStatus.FORBIDDEN, 'FORBIDDEN');
-  if (clinicId !== undefined && !scope.places.includes(clinicId)) {
-    throw new AppException(HttpStatus.NOT_FOUND, 'NOT_FOUND');
   }
 }
 

@@ -58,8 +58,7 @@ export class MyFilesService {
   }
 
   async openHistory(account: AuthPatient, id: string): Promise<MedicalHistory> {
-    const patient = await this.find(account, id);
-    await this.log(account, patient, { action: 'historyOpened' });
+    const patient = await this.open(account, id, { action: 'historyOpened' });
     return this.history.historyOf(patient);
   }
 
@@ -68,8 +67,7 @@ export class MyFilesService {
     id: string,
     query: ListQueryDto,
   ): Promise<[PatientFile[], number]> {
-    const patient = await this.find(account, id);
-    await this.log(account, patient, { action: 'filesListed' });
+    const patient = await this.open(account, id, { action: 'filesListed' });
     return this.files.listOf(patient, query, { forPatient: true });
   }
 
@@ -90,6 +88,17 @@ export class MyFilesService {
       targetId: fileId,
     });
     return opened;
+  }
+
+  /** A file of the account, for whoever shows something of it: it is logged. */
+  async open(
+    account: AuthPatient,
+    id: string,
+    activity: NewActivity,
+  ): Promise<Patient> {
+    const patient = await this.find(account, id);
+    await this.log(account, patient, activity);
+    return patient;
   }
 
   private async find(account: AuthPatient, id: string): Promise<Patient> {

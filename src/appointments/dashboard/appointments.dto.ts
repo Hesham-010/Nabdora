@@ -22,13 +22,16 @@ import type { User } from '../../users/user.entity.js';
 import {
   type AppointmentStatus,
   appointmentStatuses,
-  type AppointmentType,
-  appointmentTypes,
   type BookingRules,
 } from '../appointment.entities.js';
 import type { Conflict } from '../services/appointment-conflicts.service.js';
-import type { AppointmentDetails } from '../services/appointment-details.service.js';
-import { appointmentList } from '../services/appointments.service.js';
+import {
+  type AppointmentDetails,
+  appointmentList,
+  type SamePerson,
+} from '../services/appointments.service.js';
+import { type VisitType, visitTypes } from '../../visits/visit.entities.js';
+import { toNames } from '../../visits/dashboard/visits.dto.js';
 import type { FreeDays } from '../services/availability.service.js';
 
 /** Both the website and the dashboard look for free times by these. */
@@ -87,9 +90,14 @@ export class AppointmentListDto extends ListQueryDto {
   @IsUUID()
   patientId?: string;
 
+  /** The next visits that were chosen in this one. */
   @IsOptional()
-  @IsIn(appointmentTypes)
-  type?: AppointmentType;
+  @IsUUID()
+  followUpOfVisitId?: string;
+
+  @IsOptional()
+  @IsIn(visitTypes)
+  type?: VisitType;
 
   @IsOptional()
   @ToArray()
@@ -143,8 +151,8 @@ export class CreateAppointmentDto {
   @IsUUID()
   patientId: string;
 
-  @IsIn(appointmentTypes)
-  type: AppointmentType;
+  @IsIn(visitTypes)
+  type: VisitType;
 
   @IsMoment()
   startsAt: Date;
@@ -167,6 +175,11 @@ export class CreateAppointmentDto {
   @IsOptional()
   @IsText(500)
   reason?: string | null;
+
+  /** The visit whose doctor chose this time. With `followUp` only. */
+  @IsOptional()
+  @IsUUID()
+  followUpOfVisitId?: string | null;
 }
 
 export class UpdateAppointmentDto {
@@ -179,8 +192,8 @@ export class UpdateAppointmentDto {
   doctorId?: string;
 
   @IfSent()
-  @IsIn(appointmentTypes)
-  type?: AppointmentType;
+  @IsIn(visitTypes)
+  type?: VisitType;
 
   @IfSent()
   @IsMoment()
@@ -198,6 +211,12 @@ export class UpdateAppointmentDto {
   @IsOptional()
   @IsUUID()
   serviceId?: string | null;
+}
+
+export class SamePersonDto {
+  /** One of the old files that GET returned. */
+  @IsUUID()
+  patientId: string;
 }
 
 export class CancelAppointmentDto {
@@ -244,16 +263,6 @@ export class BookingSettingsDto {
   changeUntilHours?: number;
 }
 
-const toNames = ({
-  id,
-  nameAr,
-  nameEn,
-}: {
-  id: string;
-  nameAr: string;
-  nameEn: string | null;
-}) => ({ id, nameAr, nameEn });
-
 export const toSlotsResponse = ({
   days,
   doctors,
@@ -270,7 +279,8 @@ export const toAppointmentResponse = (
   details: AppointmentDetails,
   user: AuthUser,
 ) => {
-  const { appointment, patient, service, bookedBy, specialization } = details;
+  const { patient, service, bookedBy, specialization } = details;
+  const { row: appointment } = details;
   return {
     id: appointment.id,
     status: appointment.status,
@@ -278,6 +288,7 @@ export const toAppointmentResponse = (
     startsAt: appointment.startsAt,
     endsAt: appointment.endsAt,
     day: appointment.workDay,
+    followUpOfVisitId: appointment.followUpOfVisitId,
     isOutsideHours: appointment.isOutsideHours,
     clinic: toNames(details.place),
     doctor: toNames(details.doctor),
@@ -304,6 +315,19 @@ export const toAppointmentResponse = (
     createdAt: appointment.createdAt,
   };
 };
+
+/** Enough to ask the patient, and no more: the file may be of another branch. */
+export const toSamePersonResponse = ({
+  patient,
+  place,
+  isSameBirthDate,
+}: SamePerson) => ({
+  id: patient.id,
+  fileNumber: patient.fileNumber,
+  name: patient.name,
+  isSameBirthDate,
+  clinic: toNames(place),
+});
 
 export const toConflictResponse = (
   { details, reasons }: Conflict,

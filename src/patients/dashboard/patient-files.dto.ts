@@ -1,4 +1,4 @@
-import { IsBoolean, IsIn, IsOptional } from 'class-validator';
+import { IsBoolean, IsIn, IsOptional, IsUUID } from 'class-validator';
 import { IfSent, IsDay, IsText } from '../../auth/contact.js';
 import { ListQueryDto, ToBoolean } from '../../database/list-query.dto.js';
 import { sortOptions } from '../../database/list-query.js';
@@ -15,6 +15,11 @@ export class FileListDto extends ListQueryDto {
   @IsOptional()
   @IsIn(fileKinds)
   kind?: FileKind;
+
+  /** What was uploaded in one visit. */
+  @IsOptional()
+  @IsUUID()
+  visitId?: string;
 
   @IsOptional()
   @IsIn(sortOptions(fileList.sort))
@@ -68,6 +73,7 @@ export const toFileItem = (file: PatientFile, uploader?: User) => ({
   sizeBytes: file.sizeBytes,
   hasPreview: Boolean(file.previewStorageKey),
   isHidden: file.isHidden,
+  visitId: file.visitId ?? null,
   uploadedBy: toStaffName(uploader),
   createdAt: file.createdAt,
 });

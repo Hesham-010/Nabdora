@@ -13,7 +13,7 @@ import { buildListQuery, type ListConfig } from '../database/list-query.js';
 import { onConstraint } from '../errors/on-constraint.js';
 import type { Patient } from '../patients/patient.entities.js';
 import { Appointment } from './appointment.entities.js';
-import type { AppointmentScope } from './appointment-scope.js';
+import type { ScheduleScope } from '../visits/schedule-scope.js';
 
 /** Every appointment of the places the user sees, and their own as a doctor in any place. */
 const VISIBLE =
@@ -36,7 +36,7 @@ export class AppointmentsRepository extends BaseRepository<Appointment> {
   }
 
   listVisible(
-    scope: AppointmentScope,
+    scope: ScheduleScope,
     query: ListQueryDto,
     config: ListConfig,
   ): Promise<[Appointment[], number]> {
@@ -47,7 +47,7 @@ export class AppointmentsRepository extends BaseRepository<Appointment> {
 
   /** With a manager, it also locks the row until the transaction ends. */
   findVisible(
-    scope: AppointmentScope,
+    scope: ScheduleScope,
     id: string,
     manager?: EntityManager,
   ): Promise<Appointment | null> {
@@ -59,7 +59,7 @@ export class AppointmentsRepository extends BaseRepository<Appointment> {
 
   /** The coming ones a user sees, in order. */
   findComing(
-    scope: AppointmentScope,
+    scope: ScheduleScope,
     { clinicId, doctorId }: { clinicId?: string; doctorId?: string },
   ): Promise<Appointment[]> {
     const query = this.repository
@@ -111,6 +111,20 @@ export class AppointmentsRepository extends BaseRepository<Appointment> {
       .andWhere('appointment.patientId = :patientId', { patientId })
       .getRawOne<{ n: number; c: number }>();
     return { noShows: row!.n, cancellations: row!.c };
+  }
+
+  /** The next visit that the doctor chose in each of these visits. */
+  findFollowUpsOf(
+    mainClinicId: string,
+    visitIds: string[],
+  ): Promise<Appointment[]> {
+    return this.repository
+      .createQueryBuilder('appointment')
+      .where('appointment.mainClinicId = :mainClinicId', { mainClinicId })
+      .andWhere('appointment.followUpOfVisitId = ANY(:visitIds)', { visitIds })
+      .andWhere(COMING)
+      .orderBy('appointment.startsAt')
+      .getMany();
   }
 
   // For the website: `patientIds` are the files linked to the account.
@@ -246,4 +260,4 @@ export class AppointmentsRepository extends BaseRepository<Appointment> {
   }
 }
 
-const idsOf = ({ family }: AppointmentScope) => family.map(({ id }) => id);
+const idsOf = ({ family }: ScheduleScope) => family.map(({ id }) => id);

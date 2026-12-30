@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import type { AuthUser } from '../../auth/principals.js';
 import type { Clinic } from '../../clinics/clinic.entity.js';
 import { ClinicsService } from '../../clinics/services/clinics.service.js';
 import type { Patient } from '../../patients/patient.entities.js';
@@ -9,11 +10,23 @@ import type { Specialization } from '../../specializations/specialization.entiti
 import { ClinicSpecializationsService } from '../../specializations/services/clinic-specializations.service.js';
 import type { User } from '../../users/user.entity.js';
 import { UsersService } from '../../users/services/users.service.js';
-import type { Appointment } from '../appointment.entities.js';
+import { type ScheduleScope, scopeOf } from '../schedule-scope.js';
 
-/** An appointment with the names a screen shows. */
-export interface AppointmentDetails {
-  appointment: Appointment;
+/** An appointment or a visit. */
+interface DayRecord {
+  id: string;
+  clinicId: string;
+  mainClinicId: string;
+  patientId: string;
+  doctorId: string;
+  clinicSpecializationId: string;
+  serviceId?: string | null;
+  bookedBy?: string | null;
+}
+
+/** A record with the names a screen shows. */
+export interface RecordDetails<T> {
+  row: T;
   mainClinic: Clinic;
   place: Clinic;
   patient: Patient;
@@ -24,12 +37,13 @@ export interface AppointmentDetails {
   bookedBy: User | null;
 }
 
-const unique = (ids: (string | null)[]) => [
-  ...new Set(ids.filter((id) => id !== null)),
+const unique = (ids: (string | null | undefined)[]) => [
+  ...new Set(ids.filter((id) => typeof id === 'string')),
 ];
 
+/** What appointments and visits share: who sees them, and the names on them. */
 @Injectable()
-export class AppointmentDetailsService {
+export class RecordDetailsService {
   constructor(
     private readonly clinics: ClinicsService,
     private readonly users: UsersService,
@@ -38,26 +52,26 @@ export class AppointmentDetailsService {
     private readonly services: ServicesService,
   ) {}
 
-  /** In the order they came. The caller checks that whoever asks may see them. */
-  async of(appointments: Appointment[]): Promise<AppointmentDetails[]> {
-    const details = new Map<string, AppointmentDetails>();
-    for (const mainClinicId of unique(
-      appointments.map((row) => row.mainClinicId),
-    )) {
-      const rows = appointments.filter(
-        (row) => row.mainClinicId === mainClinicId,
-      );
-      for (const one of await this.ofClinic(mainClinicId, rows)) {
-        details.set(one.appointment.id, one);
-      }
-    }
-    return appointments.map(({ id }) => details.get(id)!);
+  async scopeOf(user: AuthUser): Promise<ScheduleScope> {
+    return scopeOf(user, await this.clinics.familyOf(user.roleClinicIds[0]));
   }
 
-  private async ofClinic(
+  /** In the order they came. The caller checks that whoever asks may see them. */
+  async of<T extends DayRecord>(rows: T[]): Promise<RecordDetails<T>[]> {
+    const details = new Map<string, RecordDetails<T>>();
+    for (const mainClinicId of unique(rows.map((row) => row.mainClinicId))) {
+      const own = rows.filter((row) => row.mainClinicId === mainClinicId);
+      for (const one of await this.ofClinic(mainClinicId, own)) {
+        details.set(one.row.id, one);
+      }
+    }
+    return rows.map(({ id }) => details.get(id)!);
+  }
+
+  private async ofClinic<T extends DayRecord>(
     mainClinicId: string,
-    rows: Appointment[],
-  ): Promise<AppointmentDetails[]> {
+    rows: T[],
+  ): Promise<RecordDetails<T>[]> {
     const family = await this.clinics.familyOf(mainClinicId);
     const [staff, patients, specializations, services] = await Promise.all([
       this.users.findAll(
@@ -77,17 +91,19 @@ export class AppointmentDetailsService {
         unique(rows.map((row) => row.serviceId)),
       ),
     ]);
-    const byId = <T extends { id: string }>(list: T[], id: string | null) =>
-      list.find((one) => one.id === id);
-    return rows.map((appointment) => ({
-      appointment,
+    const byId = <R extends { id: string }>(
+      list: R[],
+      id: string | null | undefined,
+    ) => list.find((one) => one.id === id);
+    return rows.map((row) => ({
+      row,
       mainClinic: byId(family, mainClinicId)!,
-      place: byId(family, appointment.clinicId)!,
-      patient: patients.get(appointment.patientId)!,
-      doctor: byId(staff, appointment.doctorId)!,
-      specialization: specializations.get(appointment.clinicSpecializationId)!,
-      service: byId(services, appointment.serviceId) ?? null,
-      bookedBy: byId(staff, appointment.bookedBy) ?? null,
+      place: byId(family, row.clinicId)!,
+      patient: patients.get(row.patientId)!,
+      doctor: byId(staff, row.doctorId)!,
+      specialization: specializations.get(row.clinicSpecializationId)!,
+      service: byId(services, row.serviceId) ?? null,
+      bookedBy: byId(staff, row.bookedBy) ?? null,
     }));
   }
 }

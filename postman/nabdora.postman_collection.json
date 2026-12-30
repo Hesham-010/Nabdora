@@ -171,6 +171,11 @@
       "key": "slotStart",
       "value": "",
       "description": "بيتملي لوحده من List free times: أول وقت فاضي"
+    },
+    {
+      "key": "visitId",
+      "value": "",
+      "description": "بيتملي لوحده من Mark patient as arrived أو Add walk-in patient"
     }
   ],
   "item": [
@@ -4179,6 +4184,303 @@
                         "my-files",
                         ":id",
                         "medical-history"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{patientId}}",
+                          "description": "id الملف من List my files"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 404,\n  \"code\": \"NOT_FOUND\",\n  \"message\": \"العنصر المطلوب غير موجود.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "List my visits",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/website/my-files/:id/visits?page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "website",
+                    "my-files",
+                    ":id",
+                    "visits"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "رقم الصفحة، من 1 إلى 10000. الافتراضي 1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "عدد العناصر، من 1 إلى 100. الافتراضي 20"
+                    },
+                    {
+                      "key": "sort",
+                      "value": "-arrivedAt",
+                      "description": "arrivedAt أو -arrivedAt. الافتراضي -arrivedAt",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{patientId}}",
+                      "description": "id الملف من List my files"
+                    }
+                  ]
+                },
+                "description": "الزيارات اللي الدكتور قفلها، الأحدث الأول. من غير الشكوى والفحص والقياسات والملاحظات الداخلية.\n\n- `diagnosis`: `null` لو الدكتور لسه ما أظهروش.\n- `nextAppointment`: الزيارة الجاية اللي الدكتور حددها، أو `null`.\n\nأخطاء: 403 `EMAIL_UNVERIFIED`، 404 `NOT_FOUND` لو الملف مش بتاعه."
+              },
+              "response": [
+                {
+                  "name": "200 Success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/website/my-files/:id/visits?page=1&limit=20",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "website",
+                        "my-files",
+                        ":id",
+                        "visits"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "1",
+                          "description": "رقم الصفحة، من 1 إلى 10000. الافتراضي 1"
+                        },
+                        {
+                          "key": "limit",
+                          "value": "20",
+                          "description": "عدد العناصر، من 1 إلى 100. الافتراضي 20"
+                        },
+                        {
+                          "key": "sort",
+                          "value": "-arrivedAt",
+                          "description": "arrivedAt أو -arrivedAt. الافتراضي -arrivedAt",
+                          "disabled": true
+                        }
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{patientId}}",
+                          "description": "id الملف من List my files"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": [\n    {\n      \"id\": \"20ad489b-d0ed-433d-8af2-bc2f40d83171\",\n      \"type\": \"exam\",\n      \"day\": \"2026-12-30\",\n      \"place\": {\n        \"id\": \"2ec0166e-cc41-462d-bbd3-49eaa2050310\",\n        \"name\": \"عيادة\"\n      },\n      \"specialization\": {\n        \"id\": \"1960cf0e-9ce4-4fe1-996c-21c65fefdec0\",\n        \"name\": \"a7ecf582-e17c-436c-9826-b11235c1af4e\"\n      },\n      \"doctor\": {\n        \"id\": \"e829e5de-ba15-400e-9acf-4212a247fd9e\",\n        \"name\": \"أحمد سامي\"\n      },\n      \"diagnosis\": \"تسوس عميق\",\n      \"medications\": [\n        {\n          \"name\": \"Paracetamol 500mg\",\n          \"dosage\": \"قرص كل 8 ساعات\",\n          \"duration\": \"3 أيام\",\n          \"note\": \"بعد الأكل\"\n        }\n      ],\n      \"instructions\": \"تجنب الأكل ساعتين\",\n      \"nextAppointment\": {\n        \"id\": \"66a7a32b-51ca-4345-bd21-896f1e58c908\",\n        \"startsAt\": \"2027-01-02T08:00:00.000Z\"\n      }\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 20,\n    \"total\": 1\n  }\n}"
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/website/my-files/:id/visits?page=1&limit=20",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "website",
+                        "my-files",
+                        ":id",
+                        "visits"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "1",
+                          "description": "رقم الصفحة، من 1 إلى 10000. الافتراضي 1"
+                        },
+                        {
+                          "key": "limit",
+                          "value": "20",
+                          "description": "عدد العناصر، من 1 إلى 100. الافتراضي 20"
+                        },
+                        {
+                          "key": "sort",
+                          "value": "-arrivedAt",
+                          "description": "arrivedAt أو -arrivedAt. الافتراضي -arrivedAt",
+                          "disabled": true
+                        }
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{patientId}}",
+                          "description": "id الملف من List my files"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 EMAIL_UNVERIFIED",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/website/my-files/:id/visits?page=1&limit=20",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "website",
+                        "my-files",
+                        ":id",
+                        "visits"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "1",
+                          "description": "رقم الصفحة، من 1 إلى 10000. الافتراضي 1"
+                        },
+                        {
+                          "key": "limit",
+                          "value": "20",
+                          "description": "عدد العناصر، من 1 إلى 100. الافتراضي 20"
+                        },
+                        {
+                          "key": "sort",
+                          "value": "-arrivedAt",
+                          "description": "arrivedAt أو -arrivedAt. الافتراضي -arrivedAt",
+                          "disabled": true
+                        }
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{patientId}}",
+                          "description": "id الملف من List my files"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"EMAIL_UNVERIFIED\",\n  \"message\": \"يجب تأكيد البريد الإلكتروني أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "404 NOT_FOUND",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/website/my-files/:id/visits?page=1&limit=20",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "website",
+                        "my-files",
+                        ":id",
+                        "visits"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "1",
+                          "description": "رقم الصفحة، من 1 إلى 10000. الافتراضي 1"
+                        },
+                        {
+                          "key": "limit",
+                          "value": "20",
+                          "description": "عدد العناصر، من 1 إلى 100. الافتراضي 20"
+                        },
+                        {
+                          "key": "sort",
+                          "value": "-arrivedAt",
+                          "description": "arrivedAt أو -arrivedAt. الافتراضي -arrivedAt",
+                          "disabled": true
+                        }
                       ],
                       "variable": [
                         {
@@ -22370,7 +22672,7 @@
                     "appointments"
                   ]
                 },
-                "description": "يحجز لمريض ليه ملف. المريض يوصله إشعار، والدكتور يشوف ملفه من ساعتها. الصلاحية: `appointments.create`. من غير `appointments.viewAll` الدكتور يحجز لنفسه بس.\n\n- `clinicId`: مطلوب، المكان: العيادة الرئيسية أو فرع.\n- `clinicSpecializationId`، `doctorId`، `patientId`: مطلوبين.\n- `type`: مطلوب، `exam` كشف أو `followUp` متابعة.\n- `startsAt`: مطلوب، بالـ time zone زي `2027-01-10T17:30:00+02:00`.\n- `minutes`: من 5 إلى 480. من غيرها المدة اللي في مواعيد الدكتور.\n- `serviceId`: اختياري، خدمة شغالة من نفس التخصص.\n- `reason`: سبب الزيارة، لحد 500 حرف.\n- `allowOutsideHours`: ابعتها `true` بعد `OUTSIDE_DOCTOR_HOURS` لو فعلًا عايز الوقت ده.\n\n`patient.phone` مش بيرجع من غير `patients.viewContact`، و`reason` مش بيرجع من غير `visits.view`.\n\nأخطاء: 403 `FORBIDDEN`، 404 `NOT_FOUND`، 409 `SLOT_TAKEN`، 409 `PATIENT_BUSY` عنده ميعاد تاني في نفس الوقت، 409 `OUTSIDE_DOCTOR_HOURS`، 409 `DOCTOR_OFF`، 409 `APPOINTMENT_IN_PAST`، 409 `NOT_A_DOCTOR`، 409 `SERVICE_NOT_AVAILABLE`، 403 `PATIENT_READ_ONLY`، 409 `PATIENT_ARCHIVED`."
+                "description": "يحجز لمريض ليه ملف. المريض يوصله إشعار، والدكتور يشوف ملفه من ساعتها. الصلاحية: `appointments.create`. من غير `appointments.viewAll` الدكتور يحجز لنفسه بس.\n\n- `clinicId`: مطلوب، المكان: العيادة الرئيسية أو فرع.\n- `clinicSpecializationId`، `doctorId`، `patientId`: مطلوبين.\n- `type`: مطلوب، `exam` كشف أو `followUp` متابعة.\n- `startsAt`: مطلوب، بالـ time zone زي `2027-01-10T17:30:00+02:00`.\n- `minutes`: من 5 إلى 480. من غيرها المدة اللي في مواعيد الدكتور.\n- `serviceId`: اختياري، خدمة شغالة من نفس التخصص.\n- `reason`: سبب الزيارة، لحد 500 حرف.\n- `followUpOfVisitId`: الدكتور بيحدد الزيارة الجاية: id الزيارة اللي هتتابعها، مع `followUp` بس.\n- `allowOutsideHours`: ابعتها `true` بعد `OUTSIDE_DOCTOR_HOURS` لو فعلًا عايز الوقت ده.\n\n`patient.phone` مش بيرجع من غير `patients.viewContact`، و`reason` مش بيرجع من غير `visits.view`.\n\nأخطاء: 403 `FORBIDDEN`، 404 `NOT_FOUND`، 409 `SLOT_TAKEN`، 409 `PATIENT_BUSY` عنده ميعاد تاني في نفس الوقت، 409 `OUTSIDE_DOCTOR_HOURS`، 409 `DOCTOR_OFF`، 409 `APPOINTMENT_IN_PAST`، 409 `NOT_A_DOCTOR`، 409 `SERVICE_NOT_AVAILABLE`، 409 `NOT_A_FOLLOW_UP`، 403 `PATIENT_READ_ONLY`، 409 `PATIENT_ARCHIVED`."
               },
               "response": [
                 {
@@ -22418,7 +22720,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"eb7146ab-fe3b-40ba-abb2-ce9af11f2a4b\",\n    \"status\": \"booked\",\n    \"type\": \"exam\",\n    \"startsAt\": \"2027-01-02T07:00:00.000Z\",\n    \"endsAt\": \"2027-01-02T07:30:00.000Z\",\n    \"day\": \"2027-01-02\",\n    \"isOutsideHours\": false,\n    \"clinic\": {\n      \"id\": \"d46285e9-e8f0-4fc6-a5be-3d6434d1d970\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"58afc68b-6512-45db-a2a2-6c33bfd3c611\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"43abe84d-e1f7-4d61-a4fc-68a545a7c817\",\n    \"specialization\": {\n      \"id\": \"ac90934c-66d6-4e7a-a9ac-1ebffcbda5fd\",\n      \"nameAr\": \"80e5d128-631a-4d0e-9d44-37753171f76d\",\n      \"nameEn\": null\n    },\n    \"service\": null,\n    \"patient\": {\n      \"id\": \"949833c7-f1f3-4f7d-b650-00fc2ee08b14\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\",\n      \"phone\": \"+201001234567\"\n    },\n    \"reason\": \"ألم في الضرس\",\n    \"isOnline\": true,\n    \"bookedBy\": {\n      \"id\": \"a2f8148a-7aff-48d2-b23f-72cea4333472\",\n      \"nameAr\": \"مالك\",\n      \"nameEn\": null\n    },\n    \"createdAt\": \"2026-12-30T20:11:14.378Z\"\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"eb7146ab-fe3b-40ba-abb2-ce9af11f2a4b\",\n    \"status\": \"booked\",\n    \"type\": \"exam\",\n    \"startsAt\": \"2027-01-02T07:00:00.000Z\",\n    \"endsAt\": \"2027-01-02T07:30:00.000Z\",\n    \"day\": \"2027-01-02\",\n    \"followUpOfVisitId\": null,\n    \"isOutsideHours\": false,\n    \"clinic\": {\n      \"id\": \"d46285e9-e8f0-4fc6-a5be-3d6434d1d970\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"58afc68b-6512-45db-a2a2-6c33bfd3c611\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"43abe84d-e1f7-4d61-a4fc-68a545a7c817\",\n    \"specialization\": {\n      \"id\": \"ac90934c-66d6-4e7a-a9ac-1ebffcbda5fd\",\n      \"nameAr\": \"80e5d128-631a-4d0e-9d44-37753171f76d\",\n      \"nameEn\": null\n    },\n    \"service\": null,\n    \"patient\": {\n      \"id\": \"949833c7-f1f3-4f7d-b650-00fc2ee08b14\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\",\n      \"phone\": \"+201001234567\"\n    },\n    \"reason\": \"ألم في الضرس\",\n    \"isOnline\": true,\n    \"bookedBy\": {\n      \"id\": \"a2f8148a-7aff-48d2-b23f-72cea4333472\",\n      \"nameAr\": \"مالك\",\n      \"nameEn\": null\n    },\n    \"createdAt\": \"2026-12-30T20:11:14.378Z\"\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -22809,7 +23111,13 @@
                     {
                       "key": "status",
                       "value": "booked",
-                      "description": "booked أو arrived أو cancelled أو noShow. ينفع أكتر من واحد بفاصلة",
+                      "description": "booked أو arrived أو cancelled أو noShow. ينفع أكتر من واحد بتكرارها",
+                      "disabled": true
+                    },
+                    {
+                      "key": "followUpOfVisitId",
+                      "value": "{{visitId}}",
+                      "description": "اللي اتحددوا في زيارة معينة",
                       "disabled": true
                     },
                     {
@@ -22820,7 +23128,7 @@
                     }
                   ]
                 },
-                "description": "مين يشوف إيه: مع `appointments.viewAll` كل مواعيد الأماكن اللي الحساب شايفها. ومن غيرها الدكتور يشوف مواعيده هو بس، في أي فرع. الأقرب الأول. الصلاحية: `appointments.view`.\n\n`isOnline`: المريض حجزه من الموقع. `isOutsideHours`: الموظف أكده بره مواعيد الدكتور.\n\n`patient.phone` مش بيرجع من غير `patients.viewContact`، و`reason` مش بيرجع من غير `visits.view`."
+                "description": "مين يشوف إيه: مع `appointments.viewAll` كل مواعيد الأماكن اللي الحساب شايفها. ومن غيرها الدكتور يشوف مواعيده هو بس، في أي فرع. الأقرب الأول. الصلاحية: `appointments.view`.\n\n`followUpOfVisitId`: الزيارة اللي الدكتور حدد فيها الميعاد ده. `isOnline`: المريض حجزه من الموقع. `isOutsideHours`: الموظف أكده بره مواعيد الدكتور.\n\n`patient.phone` مش بيرجع من غير `patients.viewContact`، و`reason` مش بيرجع من غير `visits.view`."
               },
               "response": [
                 {
@@ -22905,7 +23213,13 @@
                         {
                           "key": "status",
                           "value": "booked",
-                          "description": "booked أو arrived أو cancelled أو noShow. ينفع أكتر من واحد بفاصلة",
+                          "description": "booked أو arrived أو cancelled أو noShow. ينفع أكتر من واحد بتكرارها",
+                          "disabled": true
+                        },
+                        {
+                          "key": "followUpOfVisitId",
+                          "value": "{{visitId}}",
+                          "description": "اللي اتحددوا في زيارة معينة",
                           "disabled": true
                         },
                         {
@@ -22927,7 +23241,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": [\n    {\n      \"id\": \"eb7146ab-fe3b-40ba-abb2-ce9af11f2a4b\",\n      \"status\": \"booked\",\n      \"type\": \"exam\",\n      \"startsAt\": \"2027-01-02T07:00:00.000Z\",\n      \"endsAt\": \"2027-01-02T07:30:00.000Z\",\n      \"day\": \"2027-01-02\",\n      \"isOutsideHours\": false,\n      \"clinic\": {\n        \"id\": \"d46285e9-e8f0-4fc6-a5be-3d6434d1d970\",\n        \"nameAr\": \"عيادة\",\n        \"nameEn\": null\n      },\n      \"doctor\": {\n        \"id\": \"58afc68b-6512-45db-a2a2-6c33bfd3c611\",\n        \"nameAr\": \"أحمد سامي\",\n        \"nameEn\": null\n      },\n      \"clinicSpecializationId\": \"43abe84d-e1f7-4d61-a4fc-68a545a7c817\",\n      \"specialization\": {\n        \"id\": \"ac90934c-66d6-4e7a-a9ac-1ebffcbda5fd\",\n        \"nameAr\": \"80e5d128-631a-4d0e-9d44-37753171f76d\",\n        \"nameEn\": null\n      },\n      \"service\": null,\n      \"patient\": {\n        \"id\": \"949833c7-f1f3-4f7d-b650-00fc2ee08b14\",\n        \"fileNumber\": 1,\n        \"name\": \"مريض تجريبي\",\n        \"phone\": \"+201001234567\"\n      },\n      \"reason\": \"ألم في الضرس\",\n      \"isOnline\": false,\n      \"bookedBy\": {\n        \"id\": \"a2f8148a-7aff-48d2-b23f-72cea4333472\",\n        \"nameAr\": \"مالك\",\n        \"nameEn\": null\n      },\n      \"cancelledAt\": null,\n      \"isPatientCancel\": null,\n      \"cancelReason\": null,\n      \"createdAt\": \"2026-12-30T20:11:14.378Z\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 20,\n    \"total\": 1\n  }\n}"
+                  "body": "{\n  \"data\": [\n    {\n      \"id\": \"eb7146ab-fe3b-40ba-abb2-ce9af11f2a4b\",\n      \"status\": \"booked\",\n      \"type\": \"exam\",\n      \"startsAt\": \"2027-01-02T07:00:00.000Z\",\n      \"endsAt\": \"2027-01-02T07:30:00.000Z\",\n      \"day\": \"2027-01-02\",\n      \"followUpOfVisitId\": null,\n      \"isOutsideHours\": false,\n      \"clinic\": {\n        \"id\": \"d46285e9-e8f0-4fc6-a5be-3d6434d1d970\",\n        \"nameAr\": \"عيادة\",\n        \"nameEn\": null\n      },\n      \"doctor\": {\n        \"id\": \"58afc68b-6512-45db-a2a2-6c33bfd3c611\",\n        \"nameAr\": \"أحمد سامي\",\n        \"nameEn\": null\n      },\n      \"clinicSpecializationId\": \"43abe84d-e1f7-4d61-a4fc-68a545a7c817\",\n      \"specialization\": {\n        \"id\": \"ac90934c-66d6-4e7a-a9ac-1ebffcbda5fd\",\n        \"nameAr\": \"80e5d128-631a-4d0e-9d44-37753171f76d\",\n        \"nameEn\": null\n      },\n      \"service\": null,\n      \"patient\": {\n        \"id\": \"949833c7-f1f3-4f7d-b650-00fc2ee08b14\",\n        \"fileNumber\": 1,\n        \"name\": \"مريض تجريبي\",\n        \"phone\": \"+201001234567\"\n      },\n      \"reason\": \"ألم في الضرس\",\n      \"isOnline\": false,\n      \"bookedBy\": {\n        \"id\": \"a2f8148a-7aff-48d2-b23f-72cea4333472\",\n        \"nameAr\": \"مالك\",\n        \"nameEn\": null\n      },\n      \"cancelledAt\": null,\n      \"isPatientCancel\": null,\n      \"cancelReason\": null,\n      \"createdAt\": \"2026-12-30T20:11:14.378Z\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 20,\n    \"total\": 1\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -23011,7 +23325,13 @@
                         {
                           "key": "status",
                           "value": "booked",
-                          "description": "booked أو arrived أو cancelled أو noShow. ينفع أكتر من واحد بفاصلة",
+                          "description": "booked أو arrived أو cancelled أو noShow. ينفع أكتر من واحد بتكرارها",
+                          "disabled": true
+                        },
+                        {
+                          "key": "followUpOfVisitId",
+                          "value": "{{visitId}}",
+                          "description": "اللي اتحددوا في زيارة معينة",
                           "disabled": true
                         },
                         {
@@ -23117,7 +23437,13 @@
                         {
                           "key": "status",
                           "value": "booked",
-                          "description": "booked أو arrived أو cancelled أو noShow. ينفع أكتر من واحد بفاصلة",
+                          "description": "booked أو arrived أو cancelled أو noShow. ينفع أكتر من واحد بتكرارها",
+                          "disabled": true
+                        },
+                        {
+                          "key": "followUpOfVisitId",
+                          "value": "{{visitId}}",
+                          "description": "اللي اتحددوا في زيارة معينة",
                           "disabled": true
                         },
                         {
@@ -23249,7 +23575,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": [\n    {\n      \"id\": \"eb7146ab-fe3b-40ba-abb2-ce9af11f2a4b\",\n      \"status\": \"booked\",\n      \"type\": \"exam\",\n      \"startsAt\": \"2027-01-02T08:00:00.000Z\",\n      \"endsAt\": \"2027-01-02T08:30:00.000Z\",\n      \"day\": \"2027-01-02\",\n      \"isOutsideHours\": false,\n      \"clinic\": {\n        \"id\": \"d46285e9-e8f0-4fc6-a5be-3d6434d1d970\",\n        \"nameAr\": \"عيادة\",\n        \"nameEn\": null\n      },\n      \"doctor\": {\n        \"id\": \"58afc68b-6512-45db-a2a2-6c33bfd3c611\",\n        \"nameAr\": \"أحمد سامي\",\n        \"nameEn\": null\n      },\n      \"clinicSpecializationId\": \"43abe84d-e1f7-4d61-a4fc-68a545a7c817\",\n      \"specialization\": {\n        \"id\": \"ac90934c-66d6-4e7a-a9ac-1ebffcbda5fd\",\n        \"nameAr\": \"80e5d128-631a-4d0e-9d44-37753171f76d\",\n        \"nameEn\": null\n      },\n      \"service\": null,\n      \"patient\": {\n        \"id\": \"949833c7-f1f3-4f7d-b650-00fc2ee08b14\",\n        \"fileNumber\": 1,\n        \"name\": \"مريض تجريبي\",\n        \"phone\": \"+201001234567\"\n      },\n      \"reason\": \"ألم في الضرس\",\n      \"isOnline\": false,\n      \"bookedBy\": {\n        \"id\": \"a2f8148a-7aff-48d2-b23f-72cea4333472\",\n        \"nameAr\": \"مالك\",\n        \"nameEn\": null\n      },\n      \"cancelledAt\": null,\n      \"isPatientCancel\": null,\n      \"cancelReason\": null,\n      \"createdAt\": \"2026-12-30T20:11:14.378Z\",\n      \"conflicts\": [\n        \"closed\"\n      ]\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 20,\n    \"total\": 1\n  }\n}"
+                  "body": "{\n  \"data\": [\n    {\n      \"id\": \"eb7146ab-fe3b-40ba-abb2-ce9af11f2a4b\",\n      \"status\": \"booked\",\n      \"type\": \"exam\",\n      \"startsAt\": \"2027-01-02T08:00:00.000Z\",\n      \"endsAt\": \"2027-01-02T08:30:00.000Z\",\n      \"day\": \"2027-01-02\",\n      \"followUpOfVisitId\": null,\n      \"isOutsideHours\": false,\n      \"clinic\": {\n        \"id\": \"d46285e9-e8f0-4fc6-a5be-3d6434d1d970\",\n        \"nameAr\": \"عيادة\",\n        \"nameEn\": null\n      },\n      \"doctor\": {\n        \"id\": \"58afc68b-6512-45db-a2a2-6c33bfd3c611\",\n        \"nameAr\": \"أحمد سامي\",\n        \"nameEn\": null\n      },\n      \"clinicSpecializationId\": \"43abe84d-e1f7-4d61-a4fc-68a545a7c817\",\n      \"specialization\": {\n        \"id\": \"ac90934c-66d6-4e7a-a9ac-1ebffcbda5fd\",\n        \"nameAr\": \"80e5d128-631a-4d0e-9d44-37753171f76d\",\n        \"nameEn\": null\n      },\n      \"service\": null,\n      \"patient\": {\n        \"id\": \"949833c7-f1f3-4f7d-b650-00fc2ee08b14\",\n        \"fileNumber\": 1,\n        \"name\": \"مريض تجريبي\",\n        \"phone\": \"+201001234567\"\n      },\n      \"reason\": \"ألم في الضرس\",\n      \"isOnline\": false,\n      \"bookedBy\": {\n        \"id\": \"a2f8148a-7aff-48d2-b23f-72cea4333472\",\n        \"nameAr\": \"مالك\",\n        \"nameEn\": null\n      },\n      \"cancelledAt\": null,\n      \"isPatientCancel\": null,\n      \"cancelReason\": null,\n      \"createdAt\": \"2026-12-30T20:11:14.378Z\",\n      \"conflicts\": [\n        \"closed\"\n      ]\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 20,\n    \"total\": 1\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -23443,7 +23769,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"eb7146ab-fe3b-40ba-abb2-ce9af11f2a4b\",\n    \"status\": \"booked\",\n    \"type\": \"exam\",\n    \"startsAt\": \"2027-01-02T07:00:00.000Z\",\n    \"endsAt\": \"2027-01-02T07:30:00.000Z\",\n    \"day\": \"2027-01-02\",\n    \"isOutsideHours\": false,\n    \"clinic\": {\n      \"id\": \"d46285e9-e8f0-4fc6-a5be-3d6434d1d970\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"58afc68b-6512-45db-a2a2-6c33bfd3c611\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"43abe84d-e1f7-4d61-a4fc-68a545a7c817\",\n    \"specialization\": {\n      \"id\": \"ac90934c-66d6-4e7a-a9ac-1ebffcbda5fd\",\n      \"nameAr\": \"80e5d128-631a-4d0e-9d44-37753171f76d\",\n      \"nameEn\": null\n    },\n    \"service\": null,\n    \"patient\": {\n      \"id\": \"949833c7-f1f3-4f7d-b650-00fc2ee08b14\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\",\n      \"phone\": \"+201001234567\"\n    },\n    \"reason\": \"ألم في الضرس\",\n    \"isOnline\": false,\n    \"bookedBy\": {\n      \"id\": \"a2f8148a-7aff-48d2-b23f-72cea4333472\",\n      \"nameAr\": \"مالك\",\n      \"nameEn\": null\n    },\n    \"cancelledAt\": null,\n    \"isPatientCancel\": null,\n    \"cancelReason\": null,\n    \"createdAt\": \"2026-12-30T20:11:14.378Z\"\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"eb7146ab-fe3b-40ba-abb2-ce9af11f2a4b\",\n    \"status\": \"booked\",\n    \"type\": \"exam\",\n    \"startsAt\": \"2027-01-02T07:00:00.000Z\",\n    \"endsAt\": \"2027-01-02T07:30:00.000Z\",\n    \"day\": \"2027-01-02\",\n    \"followUpOfVisitId\": null,\n    \"isOutsideHours\": false,\n    \"clinic\": {\n      \"id\": \"d46285e9-e8f0-4fc6-a5be-3d6434d1d970\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"58afc68b-6512-45db-a2a2-6c33bfd3c611\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"43abe84d-e1f7-4d61-a4fc-68a545a7c817\",\n    \"specialization\": {\n      \"id\": \"ac90934c-66d6-4e7a-a9ac-1ebffcbda5fd\",\n      \"nameAr\": \"80e5d128-631a-4d0e-9d44-37753171f76d\",\n      \"nameEn\": null\n    },\n    \"service\": null,\n    \"patient\": {\n      \"id\": \"949833c7-f1f3-4f7d-b650-00fc2ee08b14\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\",\n      \"phone\": \"+201001234567\"\n    },\n    \"reason\": \"ألم في الضرس\",\n    \"isOnline\": false,\n    \"bookedBy\": {\n      \"id\": \"a2f8148a-7aff-48d2-b23f-72cea4333472\",\n      \"nameAr\": \"مالك\",\n      \"nameEn\": null\n    },\n    \"cancelledAt\": null,\n    \"isPatientCancel\": null,\n    \"cancelReason\": null,\n    \"createdAt\": \"2026-12-30T20:11:14.378Z\"\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -23671,7 +23997,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"eb7146ab-fe3b-40ba-abb2-ce9af11f2a4b\",\n    \"status\": \"booked\",\n    \"type\": \"exam\",\n    \"startsAt\": \"2027-01-02T08:00:00.000Z\",\n    \"endsAt\": \"2027-01-02T08:30:00.000Z\",\n    \"day\": \"2027-01-02\",\n    \"isOutsideHours\": false,\n    \"clinic\": {\n      \"id\": \"d46285e9-e8f0-4fc6-a5be-3d6434d1d970\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"58afc68b-6512-45db-a2a2-6c33bfd3c611\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"43abe84d-e1f7-4d61-a4fc-68a545a7c817\",\n    \"specialization\": {\n      \"id\": \"ac90934c-66d6-4e7a-a9ac-1ebffcbda5fd\",\n      \"nameAr\": \"80e5d128-631a-4d0e-9d44-37753171f76d\",\n      \"nameEn\": null\n    },\n    \"service\": null,\n    \"patient\": {\n      \"id\": \"949833c7-f1f3-4f7d-b650-00fc2ee08b14\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\",\n      \"phone\": \"+201001234567\"\n    },\n    \"reason\": \"ألم في الضرس\",\n    \"isOnline\": false,\n    \"bookedBy\": {\n      \"id\": \"a2f8148a-7aff-48d2-b23f-72cea4333472\",\n      \"nameAr\": \"مالك\",\n      \"nameEn\": null\n    },\n    \"cancelledAt\": null,\n    \"isPatientCancel\": null,\n    \"cancelReason\": null,\n    \"createdAt\": \"2026-12-30T20:11:14.378Z\"\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"eb7146ab-fe3b-40ba-abb2-ce9af11f2a4b\",\n    \"status\": \"booked\",\n    \"type\": \"exam\",\n    \"startsAt\": \"2027-01-02T08:00:00.000Z\",\n    \"endsAt\": \"2027-01-02T08:30:00.000Z\",\n    \"day\": \"2027-01-02\",\n    \"followUpOfVisitId\": null,\n    \"isOutsideHours\": false,\n    \"clinic\": {\n      \"id\": \"d46285e9-e8f0-4fc6-a5be-3d6434d1d970\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"58afc68b-6512-45db-a2a2-6c33bfd3c611\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"43abe84d-e1f7-4d61-a4fc-68a545a7c817\",\n    \"specialization\": {\n      \"id\": \"ac90934c-66d6-4e7a-a9ac-1ebffcbda5fd\",\n      \"nameAr\": \"80e5d128-631a-4d0e-9d44-37753171f76d\",\n      \"nameEn\": null\n    },\n    \"service\": null,\n    \"patient\": {\n      \"id\": \"949833c7-f1f3-4f7d-b650-00fc2ee08b14\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\",\n      \"phone\": \"+201001234567\"\n    },\n    \"reason\": \"ألم في الضرس\",\n    \"isOnline\": false,\n    \"bookedBy\": {\n      \"id\": \"a2f8148a-7aff-48d2-b23f-72cea4333472\",\n      \"nameAr\": \"مالك\",\n      \"nameEn\": null\n    },\n    \"cancelledAt\": null,\n    \"isPatientCancel\": null,\n    \"cancelReason\": null,\n    \"createdAt\": \"2026-12-30T20:11:14.378Z\"\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -23837,6 +24163,644 @@
                   ],
                   "cookie": [],
                   "body": "{\n  \"statusCode\": 409,\n  \"code\": \"OUTSIDE_DOCTOR_HOURS\",\n  \"message\": \"هذا الوقت خارج مواعيد الطبيب. أكد أنك تريد الحجز فيه.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Mark patient as arrived",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/appointments/:id/arrive",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "appointments",
+                    ":id",
+                    "arrive"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{appointmentId}}",
+                      "description": "id الميعاد من List appointments"
+                    }
+                  ]
+                },
+                "description": "المريض وصل: يدخل قايمة الانتظار وتتفتح له زيارة، و`visitId` بيرجع في الرد. في يوم الميعاد بس. للتراجع استخدم Reopen appointment. الصلاحية: `appointments.update`.\n\nأخطاء: 409 `APPOINTMENT_NOT_TODAY`، 409 `APPOINTMENT_CLOSED` لو حالة الميعاد اتغيرت، 409 `PATIENT_ALREADY_WAITING`، 409 `PATIENT_ARCHIVED`، 404 `NOT_FOUND` لو الميعاد مش موجود، أو الحساب ده ما يشوفوش."
+              },
+              "response": [
+                {
+                  "name": "200 Success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/appointments/:id/arrive",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "appointments",
+                        ":id",
+                        "arrive"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{appointmentId}}",
+                          "description": "id الميعاد من List appointments"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": {\n    \"visitId\": \"20ad489b-d0ed-433d-8af2-bc2f40d83171\"\n  }\n}"
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/appointments/:id/arrive",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "appointments",
+                        ":id",
+                        "arrive"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{appointmentId}}",
+                          "description": "id الميعاد من List appointments"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/appointments/:id/arrive",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "appointments",
+                        ":id",
+                        "arrive"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{appointmentId}}",
+                          "description": "id الميعاد من List appointments"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "409 APPOINTMENT_NOT_TODAY",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/appointments/:id/arrive",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "appointments",
+                        ":id",
+                        "arrive"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{appointmentId}}",
+                          "description": "id الميعاد من List appointments"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Conflict",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 409,\n  \"code\": \"APPOINTMENT_NOT_TODAY\",\n  \"message\": \"يمكن ذلك في يوم الموعد فقط.\",\n  \"errors\": []\n}"
+                }
+              ],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code < 300) {",
+                      "  pm.collectionVariables.set('visitId', pm.response.json().data.visitId);",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Find same person",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/appointments/:id/same-person",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "appointments",
+                    ":id",
+                    "same-person"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{appointmentId}}",
+                      "description": "id الميعاد من List appointments"
+                    }
+                  ]
+                },
+                "description": "بعد ما المريض يوصل: ملفات قديمة بنفس الاسم والتليفون اللي كتبهم في الموقع، في أي فرع. اسأل المريض وشوف بطاقته قبل ما تأكد. القايمة فاضية لو مفيش، أو لو الملف العيادة هي اللي عملته. الصلاحية: `appointments.update`.\n\n- `isSameBirthDate`: تاريخ الميلاد اللي كتبه هو نفس اللي في الملف القديم.\n\nأخطاء: 409 `PATIENT_NOT_ARRIVED`، 404 `NOT_FOUND` لو الميعاد مش موجود، أو الحساب ده ما يشوفوش."
+              },
+              "response": [
+                {
+                  "name": "200 Success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/appointments/:id/same-person",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "appointments",
+                        ":id",
+                        "same-person"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{appointmentId}}",
+                          "description": "id الميعاد من List appointments"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": [\n    {\n      \"id\": \"196b0225-56c7-4933-9dc9-44d9177c36d3\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\",\n      \"isSameBirthDate\": true,\n      \"clinic\": {\n        \"id\": \"2ec0166e-cc41-462d-bbd3-49eaa2050310\",\n        \"nameAr\": \"عيادة\",\n        \"nameEn\": null\n      }\n    }\n  ]\n}"
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/appointments/:id/same-person",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "appointments",
+                        ":id",
+                        "same-person"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{appointmentId}}",
+                          "description": "id الميعاد من List appointments"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/appointments/:id/same-person",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "appointments",
+                        ":id",
+                        "same-person"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{appointmentId}}",
+                          "description": "id الميعاد من List appointments"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "409 PATIENT_NOT_ARRIVED",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/appointments/:id/same-person",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "appointments",
+                        ":id",
+                        "same-person"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{appointmentId}}",
+                          "description": "id الميعاد من List appointments"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Conflict",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 409,\n  \"code\": \"PATIENT_NOT_ARRIVED\",\n  \"message\": \"سجّل وصول المريض أولًا.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Confirm same person",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patientId\": \"{{patientId}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/appointments/:id/same-person",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "appointments",
+                    ":id",
+                    "same-person"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{appointmentId}}",
+                      "description": "id الميعاد من List appointments"
+                    }
+                  ]
+                },
+                "description": "نفس الشخص: الملف الجديد وميعاده يدخلوا على الملف القديم، وحساب المريض على الموقع يشوف الملف القديم. **ما ينفعش يترجع فيه.** الصلاحية: `appointments.update`.\n\n- `patientId`: مطلوب، واحد من ملفات Find same person.\n\nأخطاء: 409 `PATIENT_NOT_ARRIVED`، 409 `NOT_A_NEW_FILE` لو الدكتور بدأ يكتب في الملف الجديد، 409 `PATIENT_BUSY`، 404 `NOT_FOUND` لو الميعاد مش موجود، أو الحساب ده ما يشوفوش."
+              },
+              "response": [
+                {
+                  "name": "204 Success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"patientId\": \"{{patientId}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/appointments/:id/same-person",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "appointments",
+                        ":id",
+                        "same-person"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{appointmentId}}",
+                          "description": "id الميعاد من List appointments"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "No Content",
+                  "code": 204,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": ""
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"patientId\": \"{{patientId}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/appointments/:id/same-person",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "appointments",
+                        ":id",
+                        "same-person"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{appointmentId}}",
+                          "description": "id الميعاد من List appointments"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"patientId\": \"{{patientId}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/appointments/:id/same-person",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "appointments",
+                        ":id",
+                        "same-person"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{appointmentId}}",
+                          "description": "id الميعاد من List appointments"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
                 }
               ]
             },
@@ -24523,7 +25487,7 @@
                     }
                   ]
                 },
-                "description": "يرجّع ميعاد اتعلم عليه ما جاش بالغلط، في نفس اليوم بس. الصلاحية: `appointments.update`.\n\nأخطاء: 409 `APPOINTMENT_NOT_TODAY`، 409 `SLOT_TAKEN` لو الوقت اتحجز لحد تاني، 409 `APPOINTMENT_CLOSED` لو حالة الميعاد اتغيرت، 404 `NOT_FOUND` لو الميعاد مش موجود، أو الحساب ده ما يشوفوش."
+                "description": "يرجّع ميعاد اتعلم عليه ما جاش أو وصل بالغلط، في نفس اليوم بس. ولو وصل، لازم الدكتور لسه ما بدأش. الصلاحية: `appointments.update`.\n\nأخطاء: 409 `APPOINTMENT_NOT_TODAY`، 409 `VISIT_CLOSED` لو الدكتور بدأ، 409 `SLOT_TAKEN` لو الوقت اتحجز لحد تاني، 409 `APPOINTMENT_CLOSED` لو حالة الميعاد اتغيرت، 404 `NOT_FOUND` لو الميعاد مش موجود، أو الحساب ده ما يشوفوش."
               },
               "response": [
                 {
@@ -24692,6 +25656,2649 @@
                   ],
                   "cookie": [],
                   "body": "{\n  \"statusCode\": 409,\n  \"code\": \"APPOINTMENT_CLOSED\",\n  \"message\": \"لا يمكن تنفيذ ذلك لأن حالة الموعد تغيرت. حدّث الصفحة.\",\n  \"errors\": []\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Queue",
+          "item": [
+            {
+              "name": "Get queue",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/visits/queue?page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "visits",
+                    "queue"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "رقم الصفحة، من 1 إلى 10000. الافتراضي 1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "عدد العناصر، من 1 إلى 100. الافتراضي 20"
+                    },
+                    {
+                      "key": "clinicId",
+                      "value": "{{branchId}}",
+                      "description": "العيادة الرئيسية أو فرع",
+                      "disabled": true
+                    },
+                    {
+                      "key": "doctorId",
+                      "value": "{{userId}}",
+                      "description": "دكتور واحد",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "waiting",
+                      "description": "waiting أو inProgress أو done أو left. ينفع أكتر من واحد بتكرارها",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "مين موجود النهارده: أصحاب المواعيد بوقت ميعادهم، وبعدهم اللي من غير ميعاد بوقت وصولهم. الترتيب اقتراح، والدكتور يبدأ بأي حد. مع `appointments.viewAll` كل الدكاترة، ومن غيرها الدكتور نفسه بس. الصلاحية: `appointments.view`.\n\nاللي مستني من امبارح بعد نص الليل بيفضل ظاهر. `reason` مش بيرجع من غير `visits.view`.\n\nالشاشة تنده عليها كل شوية عشان الجديد."
+              },
+              "response": [
+                {
+                  "name": "200 Success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/queue?page=1&limit=20",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        "queue"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "1",
+                          "description": "رقم الصفحة، من 1 إلى 10000. الافتراضي 1"
+                        },
+                        {
+                          "key": "limit",
+                          "value": "20",
+                          "description": "عدد العناصر، من 1 إلى 100. الافتراضي 20"
+                        },
+                        {
+                          "key": "clinicId",
+                          "value": "{{branchId}}",
+                          "description": "العيادة الرئيسية أو فرع",
+                          "disabled": true
+                        },
+                        {
+                          "key": "doctorId",
+                          "value": "{{userId}}",
+                          "description": "دكتور واحد",
+                          "disabled": true
+                        },
+                        {
+                          "key": "status",
+                          "value": "waiting",
+                          "description": "waiting أو inProgress أو done أو left. ينفع أكتر من واحد بتكرارها",
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": [\n    {\n      \"id\": \"20ad489b-d0ed-433d-8af2-bc2f40d83171\",\n      \"status\": \"waiting\",\n      \"type\": \"exam\",\n      \"day\": \"2026-12-30\",\n      \"clinic\": {\n        \"id\": \"2ec0166e-cc41-462d-bbd3-49eaa2050310\",\n        \"nameAr\": \"عيادة\",\n        \"nameEn\": null\n      },\n      \"doctor\": {\n        \"id\": \"e829e5de-ba15-400e-9acf-4212a247fd9e\",\n        \"nameAr\": \"أحمد سامي\",\n        \"nameEn\": null\n      },\n      \"clinicSpecializationId\": \"5b537616-03b1-4e15-bf4e-d17c36aa27fa\",\n      \"specialization\": {\n        \"id\": \"1960cf0e-9ce4-4fe1-996c-21c65fefdec0\",\n        \"nameAr\": \"a7ecf582-e17c-436c-9826-b11235c1af4e\",\n        \"nameEn\": null\n      },\n      \"patient\": {\n        \"id\": \"196b0225-56c7-4933-9dc9-44d9177c36d3\",\n        \"fileNumber\": 1,\n        \"name\": \"مريض تجريبي\"\n      },\n      \"appointmentId\": \"26a074e8-dead-4c77-b570-00df197d11fd\",\n      \"bookedAt\": \"2026-12-30T20:23:53.987Z\",\n      \"arrivedAt\": \"2026-12-30T20:23:54.016Z\",\n      \"startedAt\": null,\n      \"endedAt\": null,\n      \"reason\": \"ألم في الضرس\"\n    },\n    {\n      \"id\": \"6c2984bc-a9b2-4326-9511-26d00fae6ed7\",\n      \"status\": \"waiting\",\n      \"type\": \"exam\",\n      \"day\": \"2026-12-30\",\n      \"clinic\": {\n        \"id\": \"2ec0166e-cc41-462d-bbd3-49eaa2050310\",\n        \"nameAr\": \"عيادة\",\n        \"nameEn\": null\n      },\n      \"doctor\": {\n        \"id\": \"e829e5de-ba15-400e-9acf-4212a247fd9e\",\n        \"nameAr\": \"أحمد سامي\",\n        \"nameEn\": null\n      },\n      \"clinicSpecializationId\": \"5b537616-03b1-4e15-bf4e-d17c36aa27fa\",\n      \"specialization\": {\n        \"id\": \"1960cf0e-9ce4-4fe1-996c-21c65fefdec0\",\n        \"nameAr\": \"a7ecf582-e17c-436c-9826-b11235c1af4e\",\n        \"nameEn\": null\n      },\n      \"patient\": {\n        \"id\": \"cdb527d8-ecf1-4a06-95d8-be4a5876043e\",\n        \"fileNumber\": 3,\n        \"name\": \"مريض آخر\"\n      },\n      \"appointmentId\": null,\n      \"bookedAt\": null,\n      \"arrivedAt\": \"2026-12-30T20:23:54.348Z\",\n      \"startedAt\": null,\n      \"endedAt\": null,\n      \"reason\": null\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 20,\n    \"total\": 2\n  }\n}"
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/queue?page=1&limit=20",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        "queue"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "1",
+                          "description": "رقم الصفحة، من 1 إلى 10000. الافتراضي 1"
+                        },
+                        {
+                          "key": "limit",
+                          "value": "20",
+                          "description": "عدد العناصر، من 1 إلى 100. الافتراضي 20"
+                        },
+                        {
+                          "key": "clinicId",
+                          "value": "{{branchId}}",
+                          "description": "العيادة الرئيسية أو فرع",
+                          "disabled": true
+                        },
+                        {
+                          "key": "doctorId",
+                          "value": "{{userId}}",
+                          "description": "دكتور واحد",
+                          "disabled": true
+                        },
+                        {
+                          "key": "status",
+                          "value": "waiting",
+                          "description": "waiting أو inProgress أو done أو left. ينفع أكتر من واحد بتكرارها",
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/queue?page=1&limit=20",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        "queue"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "1",
+                          "description": "رقم الصفحة، من 1 إلى 10000. الافتراضي 1"
+                        },
+                        {
+                          "key": "limit",
+                          "value": "20",
+                          "description": "عدد العناصر، من 1 إلى 100. الافتراضي 20"
+                        },
+                        {
+                          "key": "clinicId",
+                          "value": "{{branchId}}",
+                          "description": "العيادة الرئيسية أو فرع",
+                          "disabled": true
+                        },
+                        {
+                          "key": "doctorId",
+                          "value": "{{userId}}",
+                          "description": "دكتور واحد",
+                          "disabled": true
+                        },
+                        {
+                          "key": "status",
+                          "value": "waiting",
+                          "description": "waiting أو inProgress أو done أو left. ينفع أكتر من واحد بتكرارها",
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Add walk-in patient",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code < 300) {",
+                      "  const { data } = pm.response.json();",
+                      "  if (data.id) pm.collectionVariables.set('visitId', data.id);",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"clinicId\": \"{{clinicId}}\",\n  \"clinicSpecializationId\": \"{{clinicSpecializationId}}\",\n  \"doctorId\": \"{{userId}}\",\n  \"patientId\": \"{{patientId}}\",\n  \"type\": \"exam\",\n  \"reason\": \"ألم في الضرس\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/visits/walk-in",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "visits",
+                    "walk-in"
+                  ]
+                },
+                "description": "مريض ليه ملف وجه من غير ميعاد. يستنى بعد أصحاب المواعيد، وما ياخدش وقت حد. الصلاحية: `appointments.create`.\n\n- `clinicId`: مطلوب، المكان: العيادة الرئيسية أو فرع.\n- `clinicSpecializationId`، `doctorId`، `patientId`: مطلوبين.\n- `type`: مطلوب، `exam` أو `followUp`.\n- `reason`: سبب الزيارة، لحد 500 حرف.\n\nأخطاء: 403 `FORBIDDEN` لدكتور تاني من غير `appointments.viewAll`، 404 `NOT_FOUND`، 409 `NOT_A_DOCTOR`، 409 `PATIENT_ALREADY_WAITING`، 403 `PATIENT_READ_ONLY`، 409 `PATIENT_ARCHIVED`."
+              },
+              "response": [
+                {
+                  "name": "201 Success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"clinicId\": \"{{clinicId}}\",\n  \"clinicSpecializationId\": \"{{clinicSpecializationId}}\",\n  \"doctorId\": \"{{userId}}\",\n  \"patientId\": \"{{patientId}}\",\n  \"type\": \"exam\",\n  \"reason\": \"ألم في الضرس\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/walk-in",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        "walk-in"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": {\n    \"id\": \"6c2984bc-a9b2-4326-9511-26d00fae6ed7\",\n    \"status\": \"waiting\",\n    \"type\": \"exam\",\n    \"day\": \"2026-12-30\",\n    \"clinic\": {\n      \"id\": \"2ec0166e-cc41-462d-bbd3-49eaa2050310\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"e829e5de-ba15-400e-9acf-4212a247fd9e\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"5b537616-03b1-4e15-bf4e-d17c36aa27fa\",\n    \"specialization\": {\n      \"id\": \"1960cf0e-9ce4-4fe1-996c-21c65fefdec0\",\n      \"nameAr\": \"a7ecf582-e17c-436c-9826-b11235c1af4e\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"cdb527d8-ecf1-4a06-95d8-be4a5876043e\",\n      \"fileNumber\": 3,\n      \"name\": \"مريض آخر\"\n    },\n    \"arrivedAt\": \"2026-12-30T20:23:54.348Z\"\n  }\n}"
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"clinicId\": \"{{clinicId}}\",\n  \"clinicSpecializationId\": \"{{clinicSpecializationId}}\",\n  \"doctorId\": \"{{userId}}\",\n  \"patientId\": \"{{patientId}}\",\n  \"type\": \"exam\",\n  \"reason\": \"ألم في الضرس\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/walk-in",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        "walk-in"
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"clinicId\": \"{{clinicId}}\",\n  \"clinicSpecializationId\": \"{{clinicSpecializationId}}\",\n  \"doctorId\": \"{{userId}}\",\n  \"patientId\": \"{{patientId}}\",\n  \"type\": \"exam\",\n  \"reason\": \"ألم في الضرس\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/walk-in",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        "walk-in"
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "409 PATIENT_ALREADY_WAITING",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"clinicId\": \"{{clinicId}}\",\n  \"clinicSpecializationId\": \"{{clinicSpecializationId}}\",\n  \"doctorId\": \"{{userId}}\",\n  \"patientId\": \"{{patientId}}\",\n  \"type\": \"exam\",\n  \"reason\": \"ألم في الضرس\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/walk-in",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        "walk-in"
+                      ]
+                    }
+                  },
+                  "status": "Conflict",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 409,\n  \"code\": \"PATIENT_ALREADY_WAITING\",\n  \"message\": \"المريض موجود بالفعل في قائمة انتظار هذا الطبيب.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Mark patient as left",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/visits/:id/leave",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "visits",
+                    ":id",
+                    "leave"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{visitId}}",
+                      "description": "id الزيارة من Get queue أو List visits"
+                    }
+                  ]
+                },
+                "description": "المريض مشي قبل ما الدكتور يشوفه. الزيارة بتتقفل فاضية، وما بترجعش. الصلاحية: `appointments.update`.\n\nأخطاء: 409 `VISIT_CLOSED` لو حالة الزيارة اتغيرت، 404 `NOT_FOUND`."
+              },
+              "response": [
+                {
+                  "name": "204 Success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/leave",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "leave"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "No Content",
+                  "code": 204,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": ""
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/leave",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "leave"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/leave",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "leave"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "409 VISIT_CLOSED",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/leave",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "leave"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Conflict",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 409,\n  \"code\": \"VISIT_CLOSED\",\n  \"message\": \"لا يمكن تنفيذ ذلك لأن حالة الزيارة تغيرت. حدّث الصفحة.\",\n  \"errors\": []\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Visits",
+          "item": [
+            {
+              "name": "List visits",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/visits?patientId={{patientId}}&page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "visits"
+                  ],
+                  "query": [
+                    {
+                      "key": "patientId",
+                      "value": "{{patientId}}",
+                      "description": "مطلوب، id المريض"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "رقم الصفحة، من 1 إلى 10000. الافتراضي 1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "description": "عدد العناصر، من 1 إلى 100. الافتراضي 20"
+                    },
+                    {
+                      "key": "clinicId",
+                      "value": "{{branchId}}",
+                      "description": "المكان اللي حصلت فيه",
+                      "disabled": true
+                    },
+                    {
+                      "key": "doctorId",
+                      "value": "{{userId}}",
+                      "description": "دكتور واحد",
+                      "disabled": true
+                    },
+                    {
+                      "key": "clinicSpecializationId",
+                      "value": "{{clinicSpecializationId}}",
+                      "description": "تخصص واحد",
+                      "disabled": true
+                    },
+                    {
+                      "key": "type",
+                      "value": "exam",
+                      "description": "exam أو followUp",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "done",
+                      "description": "waiting أو inProgress أو done أو left. ينفع أكتر من واحد بتكرارها",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sort",
+                      "value": "-arrivedAt",
+                      "description": "arrivedAt أو -arrivedAt. الافتراضي -arrivedAt",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "زيارات مريض واحد، الأحدث الأول. يشوفها اللي يقدر يفتح ملف المريض. الفتح بيتسجل. الصلاحية: `visits.view`.\n\nأخطاء: 404 `NOT_FOUND` لو المريض مش ظاهر للحساب ده."
+              },
+              "response": [
+                {
+                  "name": "200 Success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits?patientId={{patientId}}&page=1&limit=20",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits"
+                      ],
+                      "query": [
+                        {
+                          "key": "patientId",
+                          "value": "{{patientId}}",
+                          "description": "مطلوب، id المريض"
+                        },
+                        {
+                          "key": "page",
+                          "value": "1",
+                          "description": "رقم الصفحة، من 1 إلى 10000. الافتراضي 1"
+                        },
+                        {
+                          "key": "limit",
+                          "value": "20",
+                          "description": "عدد العناصر، من 1 إلى 100. الافتراضي 20"
+                        },
+                        {
+                          "key": "clinicId",
+                          "value": "{{branchId}}",
+                          "description": "المكان اللي حصلت فيه",
+                          "disabled": true
+                        },
+                        {
+                          "key": "doctorId",
+                          "value": "{{userId}}",
+                          "description": "دكتور واحد",
+                          "disabled": true
+                        },
+                        {
+                          "key": "clinicSpecializationId",
+                          "value": "{{clinicSpecializationId}}",
+                          "description": "تخصص واحد",
+                          "disabled": true
+                        },
+                        {
+                          "key": "type",
+                          "value": "exam",
+                          "description": "exam أو followUp",
+                          "disabled": true
+                        },
+                        {
+                          "key": "status",
+                          "value": "done",
+                          "description": "waiting أو inProgress أو done أو left. ينفع أكتر من واحد بتكرارها",
+                          "disabled": true
+                        },
+                        {
+                          "key": "sort",
+                          "value": "-arrivedAt",
+                          "description": "arrivedAt أو -arrivedAt. الافتراضي -arrivedAt",
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": [\n    {\n      \"id\": \"20ad489b-d0ed-433d-8af2-bc2f40d83171\",\n      \"status\": \"done\",\n      \"type\": \"exam\",\n      \"day\": \"2026-12-30\",\n      \"clinic\": {\n        \"id\": \"2ec0166e-cc41-462d-bbd3-49eaa2050310\",\n        \"nameAr\": \"عيادة\",\n        \"nameEn\": null\n      },\n      \"doctor\": {\n        \"id\": \"e829e5de-ba15-400e-9acf-4212a247fd9e\",\n        \"nameAr\": \"أحمد سامي\",\n        \"nameEn\": null\n      },\n      \"clinicSpecializationId\": \"5b537616-03b1-4e15-bf4e-d17c36aa27fa\",\n      \"specialization\": {\n        \"id\": \"1960cf0e-9ce4-4fe1-996c-21c65fefdec0\",\n        \"nameAr\": \"a7ecf582-e17c-436c-9826-b11235c1af4e\",\n        \"nameEn\": null\n      },\n      \"patient\": {\n        \"id\": \"196b0225-56c7-4933-9dc9-44d9177c36d3\",\n        \"fileNumber\": 1,\n        \"name\": \"مريض تجريبي\"\n      },\n      \"appointmentId\": \"26a074e8-dead-4c77-b570-00df197d11fd\",\n      \"bookedAt\": \"2026-12-30T20:23:53.987Z\",\n      \"arrivedAt\": \"2026-12-30T20:23:54.016Z\",\n      \"startedAt\": \"2026-12-30T20:23:55.105Z\",\n      \"endedAt\": \"2026-12-30T20:23:55.428Z\",\n      \"followUpOfId\": null,\n      \"diagnosis\": \"تسوس عميق\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 20,\n    \"total\": 1\n  }\n}"
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits?patientId={{patientId}}&page=1&limit=20",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits"
+                      ],
+                      "query": [
+                        {
+                          "key": "patientId",
+                          "value": "{{patientId}}",
+                          "description": "مطلوب، id المريض"
+                        },
+                        {
+                          "key": "page",
+                          "value": "1",
+                          "description": "رقم الصفحة، من 1 إلى 10000. الافتراضي 1"
+                        },
+                        {
+                          "key": "limit",
+                          "value": "20",
+                          "description": "عدد العناصر، من 1 إلى 100. الافتراضي 20"
+                        },
+                        {
+                          "key": "clinicId",
+                          "value": "{{branchId}}",
+                          "description": "المكان اللي حصلت فيه",
+                          "disabled": true
+                        },
+                        {
+                          "key": "doctorId",
+                          "value": "{{userId}}",
+                          "description": "دكتور واحد",
+                          "disabled": true
+                        },
+                        {
+                          "key": "clinicSpecializationId",
+                          "value": "{{clinicSpecializationId}}",
+                          "description": "تخصص واحد",
+                          "disabled": true
+                        },
+                        {
+                          "key": "type",
+                          "value": "exam",
+                          "description": "exam أو followUp",
+                          "disabled": true
+                        },
+                        {
+                          "key": "status",
+                          "value": "done",
+                          "description": "waiting أو inProgress أو done أو left. ينفع أكتر من واحد بتكرارها",
+                          "disabled": true
+                        },
+                        {
+                          "key": "sort",
+                          "value": "-arrivedAt",
+                          "description": "arrivedAt أو -arrivedAt. الافتراضي -arrivedAt",
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits?patientId={{patientId}}&page=1&limit=20",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits"
+                      ],
+                      "query": [
+                        {
+                          "key": "patientId",
+                          "value": "{{patientId}}",
+                          "description": "مطلوب، id المريض"
+                        },
+                        {
+                          "key": "page",
+                          "value": "1",
+                          "description": "رقم الصفحة، من 1 إلى 10000. الافتراضي 1"
+                        },
+                        {
+                          "key": "limit",
+                          "value": "20",
+                          "description": "عدد العناصر، من 1 إلى 100. الافتراضي 20"
+                        },
+                        {
+                          "key": "clinicId",
+                          "value": "{{branchId}}",
+                          "description": "المكان اللي حصلت فيه",
+                          "disabled": true
+                        },
+                        {
+                          "key": "doctorId",
+                          "value": "{{userId}}",
+                          "description": "دكتور واحد",
+                          "disabled": true
+                        },
+                        {
+                          "key": "clinicSpecializationId",
+                          "value": "{{clinicSpecializationId}}",
+                          "description": "تخصص واحد",
+                          "disabled": true
+                        },
+                        {
+                          "key": "type",
+                          "value": "exam",
+                          "description": "exam أو followUp",
+                          "disabled": true
+                        },
+                        {
+                          "key": "status",
+                          "value": "done",
+                          "description": "waiting أو inProgress أو done أو left. ينفع أكتر من واحد بتكرارها",
+                          "disabled": true
+                        },
+                        {
+                          "key": "sort",
+                          "value": "-arrivedAt",
+                          "description": "arrivedAt أو -arrivedAt. الافتراضي -arrivedAt",
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Get visit",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/visits/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "visits",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{visitId}}",
+                      "description": "id الزيارة من Get queue أو List visits"
+                    }
+                  ]
+                },
+                "description": "الزيارة كلها: الكشف والروشتة والخدمات والملحقات. جاهزة للطباعة باسم العيادة والدكتور. الفتح بيتسجل. الصلاحية: `visits.view`.\n\nالتنبيهات المهمة زي الحساسية في Get patient، والزيارة الجاية في List appointments بـ `followUpOfVisitId`. الأسعار بالقرش.\n\nأخطاء: 404 `NOT_FOUND` لو الزيارة مش موجودة، أو الحساب ده ما يشوفش ملف المريض."
+              },
+              "response": [
+                {
+                  "name": "200 Success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": {\n    \"id\": \"20ad489b-d0ed-433d-8af2-bc2f40d83171\",\n    \"status\": \"done\",\n    \"type\": \"exam\",\n    \"day\": \"2026-12-30\",\n    \"clinic\": {\n      \"id\": \"2ec0166e-cc41-462d-bbd3-49eaa2050310\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"e829e5de-ba15-400e-9acf-4212a247fd9e\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"5b537616-03b1-4e15-bf4e-d17c36aa27fa\",\n    \"specialization\": {\n      \"id\": \"1960cf0e-9ce4-4fe1-996c-21c65fefdec0\",\n      \"nameAr\": \"a7ecf582-e17c-436c-9826-b11235c1af4e\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"196b0225-56c7-4933-9dc9-44d9177c36d3\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"appointmentId\": \"26a074e8-dead-4c77-b570-00df197d11fd\",\n    \"bookedAt\": \"2026-12-30T20:23:53.987Z\",\n    \"arrivedAt\": \"2026-12-30T20:23:54.016Z\",\n    \"startedAt\": \"2026-12-30T20:23:55.105Z\",\n    \"endedAt\": \"2026-12-30T20:23:55.428Z\",\n    \"followUpOfId\": null,\n    \"diagnosis\": \"تسوس عميق\",\n    \"reason\": \"ألم في الضرس\",\n    \"complaint\": \"ألم في الضرس الأيمن\",\n    \"systolic\": 120,\n    \"diastolic\": 80,\n    \"pulse\": null,\n    \"temperature\": null,\n    \"weightKg\": null,\n    \"heightCm\": null,\n    \"examination\": \"تسوس في الضرس السادس\",\n    \"isDiagnosisHidden\": false,\n    \"instructions\": \"تجنب الأكل ساعتين\",\n    \"internalNotes\": null,\n    \"medications\": [\n      {\n        \"name\": \"Paracetamol 500mg\",\n        \"dosage\": \"قرص كل 8 ساعات\",\n        \"duration\": \"3 أيام\",\n        \"note\": \"بعد الأكل\"\n      }\n    ],\n    \"services\": [\n      {\n        \"serviceId\": \"fbe603be-3a9c-4124-a831-4aaac7d62e89\",\n        \"nameAr\": \"حشو\",\n        \"nameEn\": \"Filling\",\n        \"quantity\": 1,\n        \"price\": 50000\n      }\n    ],\n    \"addenda\": [\n      {\n        \"id\": \"83d1397a-b079-440d-8c94-b49d877e6b99\",\n        \"body\": \"المريض عنده حساسية من البنسلين.\",\n        \"createdBy\": {\n          \"id\": \"e829e5de-ba15-400e-9acf-4212a247fd9e\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2026-12-30T20:23:55.638Z\"\n      }\n    ],\n    \"updatedAt\": \"2026-12-30T20:23:56.133Z\"\n  }\n}"
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "404 NOT_FOUND",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 404,\n  \"code\": \"NOT_FOUND\",\n  \"message\": \"العنصر المطلوب غير موجود.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Start visit",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/visits/:id/start",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "visits",
+                    ":id",
+                    "start"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{visitId}}",
+                      "description": "id الزيارة من Get queue أو List visits"
+                    }
+                  ]
+                },
+                "description": "الدكتور بدأ الكشف. من ساعتها بيتابع المريض وملفه يفضل مفتوح له. لدكتور الزيارة بس. الصلاحية: `visits.create`.\n\nأخطاء: 403 `NOT_YOUR_VISIT` لأي حد غير دكتور الزيارة، 409 `VISIT_CLOSED` لو حالة الزيارة اتغيرت، 404 `NOT_FOUND` لو الزيارة مش موجودة، أو الحساب ده ما يشوفش ملف المريض."
+              },
+              "response": [
+                {
+                  "name": "200 Success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/start",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "start"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": {\n    \"id\": \"20ad489b-d0ed-433d-8af2-bc2f40d83171\",\n    \"status\": \"inProgress\",\n    \"type\": \"exam\",\n    \"day\": \"2026-12-30\",\n    \"clinic\": {\n      \"id\": \"2ec0166e-cc41-462d-bbd3-49eaa2050310\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"e829e5de-ba15-400e-9acf-4212a247fd9e\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"5b537616-03b1-4e15-bf4e-d17c36aa27fa\",\n    \"specialization\": {\n      \"id\": \"1960cf0e-9ce4-4fe1-996c-21c65fefdec0\",\n      \"nameAr\": \"a7ecf582-e17c-436c-9826-b11235c1af4e\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"196b0225-56c7-4933-9dc9-44d9177c36d3\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"appointmentId\": \"26a074e8-dead-4c77-b570-00df197d11fd\",\n    \"bookedAt\": \"2026-12-30T20:23:53.987Z\",\n    \"arrivedAt\": \"2026-12-30T20:23:54.016Z\",\n    \"startedAt\": \"2026-12-30T20:23:55.105Z\",\n    \"endedAt\": null,\n    \"followUpOfId\": null,\n    \"diagnosis\": null,\n    \"reason\": \"ألم في الضرس\",\n    \"complaint\": null,\n    \"systolic\": null,\n    \"diastolic\": null,\n    \"pulse\": null,\n    \"temperature\": null,\n    \"weightKg\": null,\n    \"heightCm\": null,\n    \"examination\": null,\n    \"isDiagnosisHidden\": false,\n    \"instructions\": null,\n    \"internalNotes\": null,\n    \"medications\": [],\n    \"services\": [],\n    \"addenda\": [],\n    \"updatedAt\": \"2026-12-30T20:23:55.101Z\"\n  }\n}"
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/start",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "start"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 NOT_YOUR_VISIT",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/start",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "start"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"NOT_YOUR_VISIT\",\n  \"message\": \"طبيب الزيارة فقط هو من يكتب فيها.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Update visit",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"complaint\": \"ألم في الضرس الأيمن\",\n  \"systolic\": 120,\n  \"diastolic\": 80,\n  \"examination\": \"تسوس في الضرس السادس\",\n  \"diagnosis\": \"تسوس عميق\",\n  \"instructions\": \"تجنب الأكل ساعتين\",\n  \"medications\": [\n    {\n      \"name\": \"Paracetamol 500mg\",\n      \"dosage\": \"قرص كل 8 ساعات\",\n      \"duration\": \"3 أيام\",\n      \"note\": \"بعد الأكل\"\n    }\n  ],\n  \"services\": [\n    {\n      \"serviceId\": \"{{serviceId}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/visits/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "visits",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{visitId}}",
+                      "description": "id الزيارة من Get queue أو List visits"
+                    }
+                  ]
+                },
+                "description": "ابعت اللي هيتغير بس، والشاشة تقدر تحفظ أول بأول. `null` يمسح الحقل. لدكتور الزيارة بس، ولحد ما يقفلها. الصلاحية: `visits.update`.\n\n- `type`: `exam` أو `followUp`. `followUpOfId`: زيارة قديمة لنفس المريض، مع المتابعة بس.\n- `complaint`، `diagnosis`، `instructions` (بتظهر للمريض)، `internalNotes` (ما بتظهرلوش أبدًا): لحد 5000 حرف. `examination`: لحد 10000.\n- `systolic` و`diastolic`: ضغط الدم، الاتنين مع بعض.\n- `pulse`، `temperature`، `weightKg`، `heightCm`.\n- `isDiagnosisHidden`: `true` يخفي التشخيص عن المريض على الموقع.\n- `medications`: الروشتة كلها بالترتيب، لحد 50. `name` مطلوب، و`dosage` و`duration` و`note` اختياريين.\n- `services`: كل الخدمات اللي اتعملت، لحد 50. `serviceId` مطلوب، و`quantity` من 1 إلى 100. `price` بالقرش للوحدة، للخدمة اللي سعرها مش ثابت.\n\nالاسم والسعر بيتنسخوا وقتها، فتغيير سعر الخدمة بعدين ما يغيرش الزيارة.\n\nأخطاء: 400 `BLOOD_PRESSURE_PAIR`، 403 `NOT_YOUR_VISIT` لأي حد غير دكتور الزيارة، 409 `VISIT_CLOSED` لو حالة الزيارة اتغيرت، 409 `NOT_A_FOLLOW_UP`، 409 `SERVICE_NOT_AVAILABLE`، 409 `PRICE_IS_FIXED`، 404 `NOT_FOUND` لو الزيارة مش موجودة، أو الحساب ده ما يشوفش ملف المريض."
+              },
+              "response": [
+                {
+                  "name": "200 Success",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"complaint\": \"ألم في الضرس الأيمن\",\n  \"systolic\": 120,\n  \"diastolic\": 80,\n  \"examination\": \"تسوس في الضرس السادس\",\n  \"diagnosis\": \"تسوس عميق\",\n  \"instructions\": \"تجنب الأكل ساعتين\",\n  \"medications\": [\n    {\n      \"name\": \"Paracetamol 500mg\",\n      \"dosage\": \"قرص كل 8 ساعات\",\n      \"duration\": \"3 أيام\",\n      \"note\": \"بعد الأكل\"\n    }\n  ],\n  \"services\": [\n    {\n      \"serviceId\": \"{{serviceId}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": {\n    \"id\": \"20ad489b-d0ed-433d-8af2-bc2f40d83171\",\n    \"status\": \"inProgress\",\n    \"type\": \"exam\",\n    \"day\": \"2026-12-30\",\n    \"clinic\": {\n      \"id\": \"2ec0166e-cc41-462d-bbd3-49eaa2050310\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"e829e5de-ba15-400e-9acf-4212a247fd9e\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"5b537616-03b1-4e15-bf4e-d17c36aa27fa\",\n    \"specialization\": {\n      \"id\": \"1960cf0e-9ce4-4fe1-996c-21c65fefdec0\",\n      \"nameAr\": \"a7ecf582-e17c-436c-9826-b11235c1af4e\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"196b0225-56c7-4933-9dc9-44d9177c36d3\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"appointmentId\": \"26a074e8-dead-4c77-b570-00df197d11fd\",\n    \"bookedAt\": \"2026-12-30T20:23:53.987Z\",\n    \"arrivedAt\": \"2026-12-30T20:23:54.016Z\",\n    \"startedAt\": \"2026-12-30T20:23:55.105Z\",\n    \"endedAt\": null,\n    \"followUpOfId\": null,\n    \"diagnosis\": \"تسوس عميق\",\n    \"reason\": \"ألم في الضرس\",\n    \"complaint\": \"ألم في الضرس الأيمن\",\n    \"systolic\": 120,\n    \"diastolic\": 80,\n    \"pulse\": null,\n    \"temperature\": null,\n    \"weightKg\": null,\n    \"heightCm\": null,\n    \"examination\": \"تسوس في الضرس السادس\",\n    \"isDiagnosisHidden\": false,\n    \"instructions\": \"تجنب الأكل ساعتين\",\n    \"internalNotes\": null,\n    \"medications\": [\n      {\n        \"name\": \"Paracetamol 500mg\",\n        \"dosage\": \"قرص كل 8 ساعات\",\n        \"duration\": \"3 أيام\",\n        \"note\": \"بعد الأكل\"\n      }\n    ],\n    \"services\": [\n      {\n        \"serviceId\": \"fbe603be-3a9c-4124-a831-4aaac7d62e89\",\n        \"nameAr\": \"حشو\",\n        \"nameEn\": \"Filling\",\n        \"quantity\": 1,\n        \"price\": 50000\n      }\n    ],\n    \"addenda\": [],\n    \"updatedAt\": \"2026-12-30T20:23:55.336Z\"\n  }\n}"
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"complaint\": \"ألم في الضرس الأيمن\",\n  \"systolic\": 120,\n  \"diastolic\": 80,\n  \"examination\": \"تسوس في الضرس السادس\",\n  \"diagnosis\": \"تسوس عميق\",\n  \"instructions\": \"تجنب الأكل ساعتين\",\n  \"medications\": [\n    {\n      \"name\": \"Paracetamol 500mg\",\n      \"dosage\": \"قرص كل 8 ساعات\",\n      \"duration\": \"3 أيام\",\n      \"note\": \"بعد الأكل\"\n    }\n  ],\n  \"services\": [\n    {\n      \"serviceId\": \"{{serviceId}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"complaint\": \"ألم في الضرس الأيمن\",\n  \"systolic\": 120,\n  \"diastolic\": 80,\n  \"examination\": \"تسوس في الضرس السادس\",\n  \"diagnosis\": \"تسوس عميق\",\n  \"instructions\": \"تجنب الأكل ساعتين\",\n  \"medications\": [\n    {\n      \"name\": \"Paracetamol 500mg\",\n      \"dosage\": \"قرص كل 8 ساعات\",\n      \"duration\": \"3 أيام\",\n      \"note\": \"بعد الأكل\"\n    }\n  ],\n  \"services\": [\n    {\n      \"serviceId\": \"{{serviceId}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "409 VISIT_CLOSED",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"complaint\": \"ألم في الضرس الأيمن\",\n  \"systolic\": 120,\n  \"diastolic\": 80,\n  \"examination\": \"تسوس في الضرس السادس\",\n  \"diagnosis\": \"تسوس عميق\",\n  \"instructions\": \"تجنب الأكل ساعتين\",\n  \"medications\": [\n    {\n      \"name\": \"Paracetamol 500mg\",\n      \"dosage\": \"قرص كل 8 ساعات\",\n      \"duration\": \"3 أيام\",\n      \"note\": \"بعد الأكل\"\n    }\n  ],\n  \"services\": [\n    {\n      \"serviceId\": \"{{serviceId}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Conflict",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 409,\n  \"code\": \"VISIT_CLOSED\",\n  \"message\": \"لا يمكن تنفيذ ذلك لأن حالة الزيارة تغيرت. حدّث الصفحة.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Add visit file",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "if (pm.response.code < 300) {",
+                      "  const { data } = pm.response.json();",
+                      "  if (data.id) pm.collectionVariables.set('patientFileId', data.id);",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/visits/:id/files",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "visits",
+                    ":id",
+                    "files"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{visitId}}",
+                      "description": "id الزيارة من Get queue أو List visits"
+                    }
+                  ]
+                },
+                "description": "أشعة أو تحليل من الزيارة دي. بيتحفظ مع ملفات المريض ومتشفر زيها. بعد بداية الكشف. الصلاحية: `patientFiles.create`.\n\n- `file`: مطلوب.\n- `kind`: مطلوب، `xray` أو `lab` أو `prescription` أو `photo` أو `other`.\n- `title`: مطلوب، لحد 200 حرف.\n- `takenOn`، `isHidden`: زي Add patient file.\n\nأخطاء: 409 `VISIT_CLOSED` لو حالة الزيارة اتغيرت، ونفس أخطاء Add patient file.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": [],
+                      "description": "اختاره من جهازك. JPEG أو PNG أو WebP أو PDF، لحد 20 ميجا"
+                    },
+                    {
+                      "key": "kind",
+                      "value": "xray",
+                      "type": "text",
+                      "description": "xray أو lab أو prescription أو photo أو other"
+                    },
+                    {
+                      "key": "title",
+                      "value": "أشعة بانوراما",
+                      "type": "text",
+                      "description": "اسم الملف"
+                    },
+                    {
+                      "key": "takenOn",
+                      "value": "2026-12-01",
+                      "type": "text",
+                      "description": "يوم الأشعة أو التحليل",
+                      "disabled": true
+                    },
+                    {
+                      "key": "isHidden",
+                      "value": "false",
+                      "type": "text",
+                      "description": "true يخفيه عن المريض",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "201 Success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/files",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "files"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    },
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "file",
+                          "type": "file",
+                          "src": [],
+                          "description": "اختاره من جهازك. JPEG أو PNG أو WebP أو PDF، لحد 20 ميجا"
+                        },
+                        {
+                          "key": "kind",
+                          "value": "xray",
+                          "type": "text",
+                          "description": "xray أو lab أو prescription أو photo أو other"
+                        },
+                        {
+                          "key": "title",
+                          "value": "أشعة بانوراما",
+                          "type": "text",
+                          "description": "اسم الملف"
+                        },
+                        {
+                          "key": "takenOn",
+                          "value": "2026-12-01",
+                          "type": "text",
+                          "description": "يوم الأشعة أو التحليل",
+                          "disabled": true
+                        },
+                        {
+                          "key": "isHidden",
+                          "value": "false",
+                          "type": "text",
+                          "description": "true يخفيه عن المريض",
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": {\n    \"id\": \"9d77b740-d891-4ef6-8b65-9e2ed03b262e\",\n    \"kind\": \"xray\",\n    \"title\": \"أشعة بانوراما\",\n    \"takenOn\": null,\n    \"mimeType\": \"application/pdf\",\n    \"sizeBytes\": 11,\n    \"hasPreview\": false,\n    \"isHidden\": false,\n    \"visitId\": \"20ad489b-d0ed-433d-8af2-bc2f40d83171\",\n    \"uploadedBy\": null,\n    \"createdAt\": \"2026-12-30T20:23:55.287Z\"\n  }\n}"
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/files",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "files"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    },
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "file",
+                          "type": "file",
+                          "src": [],
+                          "description": "اختاره من جهازك. JPEG أو PNG أو WebP أو PDF، لحد 20 ميجا"
+                        },
+                        {
+                          "key": "kind",
+                          "value": "xray",
+                          "type": "text",
+                          "description": "xray أو lab أو prescription أو photo أو other"
+                        },
+                        {
+                          "key": "title",
+                          "value": "أشعة بانوراما",
+                          "type": "text",
+                          "description": "اسم الملف"
+                        },
+                        {
+                          "key": "takenOn",
+                          "value": "2026-12-01",
+                          "type": "text",
+                          "description": "يوم الأشعة أو التحليل",
+                          "disabled": true
+                        },
+                        {
+                          "key": "isHidden",
+                          "value": "false",
+                          "type": "text",
+                          "description": "true يخفيه عن المريض",
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/files",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "files"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    },
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "file",
+                          "type": "file",
+                          "src": [],
+                          "description": "اختاره من جهازك. JPEG أو PNG أو WebP أو PDF، لحد 20 ميجا"
+                        },
+                        {
+                          "key": "kind",
+                          "value": "xray",
+                          "type": "text",
+                          "description": "xray أو lab أو prescription أو photo أو other"
+                        },
+                        {
+                          "key": "title",
+                          "value": "أشعة بانوراما",
+                          "type": "text",
+                          "description": "اسم الملف"
+                        },
+                        {
+                          "key": "takenOn",
+                          "value": "2026-12-01",
+                          "type": "text",
+                          "description": "يوم الأشعة أو التحليل",
+                          "disabled": true
+                        },
+                        {
+                          "key": "isHidden",
+                          "value": "false",
+                          "type": "text",
+                          "description": "true يخفيه عن المريض",
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Complete visit",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/visits/:id/complete",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "visits",
+                    ":id",
+                    "complete"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{visitId}}",
+                      "description": "id الزيارة من Get queue أو List visits"
+                    }
+                  ]
+                },
+                "description": "الدكتور خلص: الزيارة تتقفل وما بتتعدلش بعدها أبدًا، وتظهر للمريض على الموقع. لدكتور الزيارة بس. الصلاحية: `visits.update`.\n\nأخطاء: 409 `VISIT_INCOMPLETE` لو الكشف من غير شكوى أو تشخيص، والمتابعة مش محتاجاهم، 403 `NOT_YOUR_VISIT` لأي حد غير دكتور الزيارة، 409 `VISIT_CLOSED` لو حالة الزيارة اتغيرت، 404 `NOT_FOUND` لو الزيارة مش موجودة، أو الحساب ده ما يشوفش ملف المريض."
+              },
+              "response": [
+                {
+                  "name": "200 Success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/complete",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "complete"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": {\n    \"id\": \"20ad489b-d0ed-433d-8af2-bc2f40d83171\",\n    \"status\": \"done\",\n    \"type\": \"exam\",\n    \"day\": \"2026-12-30\",\n    \"clinic\": {\n      \"id\": \"2ec0166e-cc41-462d-bbd3-49eaa2050310\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"e829e5de-ba15-400e-9acf-4212a247fd9e\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"5b537616-03b1-4e15-bf4e-d17c36aa27fa\",\n    \"specialization\": {\n      \"id\": \"1960cf0e-9ce4-4fe1-996c-21c65fefdec0\",\n      \"nameAr\": \"a7ecf582-e17c-436c-9826-b11235c1af4e\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"196b0225-56c7-4933-9dc9-44d9177c36d3\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"appointmentId\": \"26a074e8-dead-4c77-b570-00df197d11fd\",\n    \"bookedAt\": \"2026-12-30T20:23:53.987Z\",\n    \"arrivedAt\": \"2026-12-30T20:23:54.016Z\",\n    \"startedAt\": \"2026-12-30T20:23:55.105Z\",\n    \"endedAt\": \"2026-12-30T20:23:55.428Z\",\n    \"followUpOfId\": null,\n    \"diagnosis\": \"تسوس عميق\",\n    \"reason\": \"ألم في الضرس\",\n    \"complaint\": \"ألم في الضرس الأيمن\",\n    \"systolic\": 120,\n    \"diastolic\": 80,\n    \"pulse\": null,\n    \"temperature\": null,\n    \"weightKg\": null,\n    \"heightCm\": null,\n    \"examination\": \"تسوس في الضرس السادس\",\n    \"isDiagnosisHidden\": false,\n    \"instructions\": \"تجنب الأكل ساعتين\",\n    \"internalNotes\": null,\n    \"medications\": [\n      {\n        \"name\": \"Paracetamol 500mg\",\n        \"dosage\": \"قرص كل 8 ساعات\",\n        \"duration\": \"3 أيام\",\n        \"note\": \"بعد الأكل\"\n      }\n    ],\n    \"services\": [\n      {\n        \"serviceId\": \"fbe603be-3a9c-4124-a831-4aaac7d62e89\",\n        \"nameAr\": \"حشو\",\n        \"nameEn\": \"Filling\",\n        \"quantity\": 1,\n        \"price\": 50000\n      }\n    ],\n    \"addenda\": [],\n    \"updatedAt\": \"2026-12-30T20:23:55.425Z\"\n  }\n}"
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/complete",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "complete"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/complete",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "complete"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "409 VISIT_INCOMPLETE",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/complete",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "complete"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Conflict",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 409,\n  \"code\": \"VISIT_INCOMPLETE\",\n  \"message\": \"اكتب الشكوى والتشخيص قبل إنهاء الكشف.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Add addendum",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"body\": \"المريض عنده حساسية من البنسلين.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/visits/:id/addenda",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "visits",
+                    ":id",
+                    "addenda"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{visitId}}",
+                      "description": "id الزيارة من Get queue أو List visits"
+                    }
+                  ]
+                },
+                "description": "حاجة اتنست أو غلط في زيارة مقفولة. بيتسجل باسم الدكتور ووقته، والأصل يفضل زي ما هو. لدكتور الزيارة بس. الصلاحية: `visits.update`.\n\n- `body`: مطلوب، لحد 5000 حرف.\n\nأخطاء: 403 `NOT_YOUR_VISIT` لأي حد غير دكتور الزيارة، 409 `VISIT_CLOSED` لو الزيارة لسه ما اتقفلتش، 404 `NOT_FOUND` لو الزيارة مش موجودة، أو الحساب ده ما يشوفش ملف المريض."
+              },
+              "response": [
+                {
+                  "name": "201 Success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"body\": \"المريض عنده حساسية من البنسلين.\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/addenda",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "addenda"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": {\n    \"id\": \"20ad489b-d0ed-433d-8af2-bc2f40d83171\",\n    \"status\": \"done\",\n    \"type\": \"exam\",\n    \"day\": \"2026-12-30\",\n    \"clinic\": {\n      \"id\": \"2ec0166e-cc41-462d-bbd3-49eaa2050310\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"e829e5de-ba15-400e-9acf-4212a247fd9e\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"5b537616-03b1-4e15-bf4e-d17c36aa27fa\",\n    \"specialization\": {\n      \"id\": \"1960cf0e-9ce4-4fe1-996c-21c65fefdec0\",\n      \"nameAr\": \"a7ecf582-e17c-436c-9826-b11235c1af4e\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"196b0225-56c7-4933-9dc9-44d9177c36d3\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"appointmentId\": \"26a074e8-dead-4c77-b570-00df197d11fd\",\n    \"bookedAt\": \"2026-12-30T20:23:53.987Z\",\n    \"arrivedAt\": \"2026-12-30T20:23:54.016Z\",\n    \"startedAt\": \"2026-12-30T20:23:55.105Z\",\n    \"endedAt\": \"2026-12-30T20:23:55.428Z\",\n    \"followUpOfId\": null,\n    \"diagnosis\": \"تسوس عميق\",\n    \"reason\": \"ألم في الضرس\",\n    \"complaint\": \"ألم في الضرس الأيمن\",\n    \"systolic\": 120,\n    \"diastolic\": 80,\n    \"pulse\": null,\n    \"temperature\": null,\n    \"weightKg\": null,\n    \"heightCm\": null,\n    \"examination\": \"تسوس في الضرس السادس\",\n    \"isDiagnosisHidden\": false,\n    \"instructions\": \"تجنب الأكل ساعتين\",\n    \"internalNotes\": null,\n    \"medications\": [\n      {\n        \"name\": \"Paracetamol 500mg\",\n        \"dosage\": \"قرص كل 8 ساعات\",\n        \"duration\": \"3 أيام\",\n        \"note\": \"بعد الأكل\"\n      }\n    ],\n    \"services\": [\n      {\n        \"serviceId\": \"fbe603be-3a9c-4124-a831-4aaac7d62e89\",\n        \"nameAr\": \"حشو\",\n        \"nameEn\": \"Filling\",\n        \"quantity\": 1,\n        \"price\": 50000\n      }\n    ],\n    \"addenda\": [\n      {\n        \"id\": \"83d1397a-b079-440d-8c94-b49d877e6b99\",\n        \"body\": \"المريض عنده حساسية من البنسلين.\",\n        \"createdBy\": {\n          \"id\": \"e829e5de-ba15-400e-9acf-4212a247fd9e\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2026-12-30T20:23:55.638Z\"\n      }\n    ],\n    \"updatedAt\": \"2026-12-30T20:23:55.425Z\"\n  }\n}"
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"body\": \"المريض عنده حساسية من البنسلين.\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/addenda",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "addenda"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"body\": \"المريض عنده حساسية من البنسلين.\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/addenda",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "addenda"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Show or hide diagnosis",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"isHidden\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/visits/:id/diagnosis-visibility",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "visits",
+                    ":id",
+                    "diagnosis-visibility"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{visitId}}",
+                      "description": "id الزيارة من Get queue أو List visits"
+                    }
+                  ]
+                },
+                "description": "يظهر التشخيص للمريض على الموقع أو يخفيه، في زيارة مقفولة. لدكتور الزيارة بس. الصلاحية: `visits.update`.\n\n- `isHidden`: مطلوب.\n\nأخطاء: 403 `NOT_YOUR_VISIT` لأي حد غير دكتور الزيارة، 409 `VISIT_CLOSED` لو حالة الزيارة اتغيرت، 404 `NOT_FOUND` لو الزيارة مش موجودة، أو الحساب ده ما يشوفش ملف المريض."
+              },
+              "response": [
+                {
+                  "name": "204 Success",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"isHidden\": false\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/diagnosis-visibility",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "diagnosis-visibility"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "No Content",
+                  "code": 204,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": ""
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"isHidden\": false\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/diagnosis-visibility",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "diagnosis-visibility"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"isHidden\": false\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/diagnosis-visibility",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "diagnosis-visibility"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue أو List visits"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
                 }
               ]
             }
@@ -30952,7 +34559,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"ccdca9d7-5f02-49c7-85b0-1d55a656a0d1\",\n    \"kind\": \"xray\",\n    \"title\": \"أشعة بانوراما\",\n    \"takenOn\": \"2026-12-01\",\n    \"mimeType\": \"image/png\",\n    \"sizeBytes\": 9092,\n    \"hasPreview\": true,\n    \"isHidden\": false,\n    \"uploadedBy\": null,\n    \"createdAt\": \"2026-12-30T16:44:19.076Z\"\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"ccdca9d7-5f02-49c7-85b0-1d55a656a0d1\",\n    \"kind\": \"xray\",\n    \"title\": \"أشعة بانوراما\",\n    \"takenOn\": \"2026-12-01\",\n    \"mimeType\": \"image/png\",\n    \"sizeBytes\": 9092,\n    \"hasPreview\": true,\n    \"isHidden\": false,\n    \"visitId\": null,\n    \"uploadedBy\": null,\n    \"createdAt\": \"2026-12-30T16:44:19.076Z\"\n  }\n}"
                 },
                 {
                   "name": "400 FILE_REQUIRED",
@@ -31312,6 +34919,12 @@
                       "disabled": true
                     },
                     {
+                      "key": "visitId",
+                      "value": "{{visitId}}",
+                      "description": "اللي اترفع في زيارة معينة",
+                      "disabled": true
+                    },
+                    {
                       "key": "sort",
                       "value": "-createdAt",
                       "description": "createdAt أو takenOn، وبـ - قدامها للعكس. الافتراضي -createdAt",
@@ -31369,6 +34982,12 @@
                           "disabled": true
                         },
                         {
+                          "key": "visitId",
+                          "value": "{{visitId}}",
+                          "description": "اللي اترفع في زيارة معينة",
+                          "disabled": true
+                        },
+                        {
                           "key": "sort",
                           "value": "-createdAt",
                           "description": "createdAt أو takenOn، وبـ - قدامها للعكس. الافتراضي -createdAt",
@@ -31394,7 +35013,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": [\n    {\n      \"id\": \"ccdca9d7-5f02-49c7-85b0-1d55a656a0d1\",\n      \"kind\": \"xray\",\n      \"title\": \"أشعة بانوراما\",\n      \"takenOn\": \"2026-12-01\",\n      \"mimeType\": \"image/png\",\n      \"sizeBytes\": 9092,\n      \"hasPreview\": true,\n      \"isHidden\": false,\n      \"uploadedBy\": {\n        \"id\": \"0fef78bf-2ca9-4e17-b1df-3f3cfb728603\",\n        \"nameAr\": \"محمد علي\",\n        \"nameEn\": \"Mohamed Ali\"\n      },\n      \"createdAt\": \"2026-12-30T16:44:19.076Z\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 20,\n    \"total\": 1\n  }\n}"
+                  "body": "{\n  \"data\": [\n    {\n      \"id\": \"ccdca9d7-5f02-49c7-85b0-1d55a656a0d1\",\n      \"kind\": \"xray\",\n      \"title\": \"أشعة بانوراما\",\n      \"takenOn\": \"2026-12-01\",\n      \"mimeType\": \"image/png\",\n      \"sizeBytes\": 9092,\n      \"hasPreview\": true,\n      \"isHidden\": false,\n      \"visitId\": null,\n      \"uploadedBy\": {\n        \"id\": \"0fef78bf-2ca9-4e17-b1df-3f3cfb728603\",\n        \"nameAr\": \"محمد علي\",\n        \"nameEn\": \"Mohamed Ali\"\n      },\n      \"createdAt\": \"2026-12-30T16:44:19.076Z\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 20,\n    \"total\": 1\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -31433,6 +35052,12 @@
                           "key": "kind",
                           "value": "xray",
                           "description": "xray أو lab أو prescription أو photo أو other",
+                          "disabled": true
+                        },
+                        {
+                          "key": "visitId",
+                          "value": "{{visitId}}",
+                          "description": "اللي اترفع في زيارة معينة",
                           "disabled": true
                         },
                         {
@@ -31503,6 +35128,12 @@
                           "disabled": true
                         },
                         {
+                          "key": "visitId",
+                          "value": "{{visitId}}",
+                          "description": "اللي اترفع في زيارة معينة",
+                          "disabled": true
+                        },
+                        {
                           "key": "sort",
                           "value": "-createdAt",
                           "description": "createdAt أو takenOn، وبـ - قدامها للعكس. الافتراضي -createdAt",
@@ -31567,6 +35198,12 @@
                           "key": "kind",
                           "value": "xray",
                           "description": "xray أو lab أو prescription أو photo أو other",
+                          "disabled": true
+                        },
+                        {
+                          "key": "visitId",
+                          "value": "{{visitId}}",
+                          "description": "اللي اترفع في زيارة معينة",
                           "disabled": true
                         },
                         {
@@ -31992,7 +35629,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"ccdca9d7-5f02-49c7-85b0-1d55a656a0d1\",\n    \"kind\": \"xray\",\n    \"title\": \"أشعة بانوراما قبل العلاج\",\n    \"takenOn\": \"2026-12-01\",\n    \"mimeType\": \"image/png\",\n    \"sizeBytes\": 9092,\n    \"hasPreview\": true,\n    \"isHidden\": false,\n    \"uploadedBy\": null,\n    \"createdAt\": \"2026-12-30T16:44:19.076Z\"\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"ccdca9d7-5f02-49c7-85b0-1d55a656a0d1\",\n    \"kind\": \"xray\",\n    \"title\": \"أشعة بانوراما قبل العلاج\",\n    \"takenOn\": \"2026-12-01\",\n    \"mimeType\": \"image/png\",\n    \"sizeBytes\": 9092,\n    \"hasPreview\": true,\n    \"isHidden\": false,\n    \"visitId\": null,\n    \"uploadedBy\": null,\n    \"createdAt\": \"2026-12-30T16:44:19.076Z\"\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",

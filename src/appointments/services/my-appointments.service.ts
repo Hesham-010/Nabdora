@@ -16,13 +16,17 @@ import { ClinicSpecializationsService } from '../../specializations/services/cli
 import { addDays, type Day, today } from '../../time/cairo-time.js';
 import type { Appointment, BookingRules } from '../appointment.entities.js';
 import { AppointmentsRepository } from '../appointments.repository.js';
+import { RecordDetailsService } from '../../visits/services/record-details.service.js';
 import {
-  type AppointmentDetails,
-  AppointmentDetailsService,
-} from './appointment-details.service.js';
+  type MyVisit,
+  VisitsService,
+} from '../../visits/services/visits.service.js';
 import { AppointmentNotifierService } from './appointment-notifier.service.js';
 import { remindedAtFor } from './appointment-reminders.service.js';
-import { assertStatus } from './appointments.service.js';
+import {
+  type AppointmentDetails,
+  assertStatus,
+} from './appointments.service.js';
 import {
   AvailabilityService,
   type FreeDays,
@@ -68,12 +72,13 @@ export class MyAppointmentsService {
     private readonly appointments: AppointmentsRepository,
     private readonly availability: AvailabilityService,
     private readonly settings: BookingSettingsService,
-    private readonly details: AppointmentDetailsService,
+    private readonly details: RecordDetailsService,
     private readonly notifier: AppointmentNotifierService,
     private readonly patients: PatientBookingsService,
     private readonly clinics: ClinicsService,
     private readonly specializations: ClinicSpecializationsService,
     private readonly services: ServicesService,
+    private readonly visits: VisitsService,
     private readonly dataSource: DataSource,
   ) {}
 
@@ -258,6 +263,33 @@ export class MyAppointmentsService {
     await this.notifier.tellStaff('onlineCancelled', cancelled);
   }
 
+  /** The closed visits of a file, each with the coming follow-up that its doctor chose. */
+  async listVisits(
+    account: AuthPatient,
+    patientId: string,
+    query: ListQueryDto,
+  ): Promise<[(MyVisit & { next: Appointment | null })[], number]> {
+    const [visits, total] = await this.visits.listMine(
+      account,
+      patientId,
+      query,
+    );
+    if (visits.length === 0) return [[], total];
+    const followUps = await this.appointments.findFollowUpsOf(
+      visits[0].row.mainClinicId,
+      visits.map(({ row }) => row.id),
+    );
+    return [
+      visits.map((visit) => ({
+        ...visit,
+        next:
+          followUps.find((one) => one.followUpOfVisitId === visit.row.id) ??
+          null,
+      })),
+      total,
+    ];
+  }
+
   private async takeSlot(
     request: Pick<
       OnlineBooking,
@@ -347,7 +379,7 @@ export class MyAppointmentsService {
       }
     }
     return (await this.details.of(rows)).map((details) => {
-      const { appointment } = details;
+      const { row: appointment } = details;
       const rule = rules.get(appointment.mainClinicId)!;
       const canCancel =
         appointment.status === 'booked' && isInTime(appointment, rule);

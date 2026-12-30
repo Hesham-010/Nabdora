@@ -7,13 +7,13 @@ import { PatientMergeService } from '../patients/services/patient-merge.service.
 import { ServicesModule } from '../services/services.module.js';
 import { SpecializationsModule } from '../specializations/specializations.module.js';
 import { UsersModule } from '../users/users.module.js';
+import { VisitsModule } from '../visits/visits.module.js';
 import { Appointment, BookingSettings } from './appointment.entities.js';
 import { AppointmentsRepository } from './appointments.repository.js';
 import { BookingSettingsRepository } from './booking-settings.repository.js';
 import { AppointmentsController } from './dashboard/appointments.controller.js';
 import { BookingSettingsController } from './dashboard/booking-settings.controller.js';
 import { AppointmentConflictsService } from './services/appointment-conflicts.service.js';
-import { AppointmentDetailsService } from './services/appointment-details.service.js';
 import { AppointmentNotifierService } from './services/appointment-notifier.service.js';
 import { AppointmentRemindersService } from './services/appointment-reminders.service.js';
 import { AppointmentsService } from './services/appointments.service.js';
@@ -21,6 +21,7 @@ import { AvailabilityService } from './services/availability.service.js';
 import { BookingSettingsService } from './services/booking-settings.service.js';
 import { MyAppointmentsService } from './services/my-appointments.service.js';
 import { MyAppointmentsController } from './website/my-appointments.controller.js';
+import { MyVisitsController } from './website/my-visits.controller.js';
 import { SlotsController } from './website/slots.controller.js';
 
 @Module({
@@ -32,19 +33,20 @@ import { SlotsController } from './website/slots.controller.js';
     ServicesModule,
     SpecializationsModule,
     UsersModule,
+    VisitsModule,
   ],
   controllers: [
     AppointmentsController,
     BookingSettingsController,
     SlotsController,
     MyAppointmentsController,
+    MyVisitsController,
   ],
   providers: [
     AppointmentsRepository,
     BookingSettingsRepository,
     AvailabilityService,
     BookingSettingsService,
-    AppointmentDetailsService,
     AppointmentNotifierService,
     AppointmentRemindersService,
     AppointmentsService,

@@ -186,16 +186,30 @@ Design and reasons: `docs/auth-design.md`.
 `src/appointments`. An appointment is a booked time, not a visit.
 
 - `clinic_id` is the place and `main_clinic_id` the main clinic. A transfer of the patient does not move it.
-- Who sees one: with `appointments.viewAll` every appointment of the places the account sees, and without it only the doctor's own, in any branch. Read them through `AppointmentsRepository` with an `AppointmentScope`.
+- Who sees one: with `appointments.viewAll` every appointment of the places the account sees, and without it only the doctor's own, in any branch. Read them through `AppointmentsRepository` with a `ScheduleScope`.
 - Every day and hour is Egypt's: use `src/time/cairo-time.ts`, never `getHours` or adding 24 hours. `work_day` is the day of the doctor's shift, so 00:30 may belong to the day before.
 - Free times come from `src/appointments/slots.ts` for both the website and the staff. Two bookings of one time are refused by the database, not by a check before.
-- Inside a transaction lock in this order: the account, the patient, the appointment, the doctor (`AppointmentsRepository.lockFor`). Another order can make two bookings wait for each other for ever.
+- Inside a transaction lock in this order: the account, the patient, the appointment, the doctor (`AppointmentsRepository.lockFor`), the visit. Another order can make two bookings wait for each other for ever.
 - The staff may book outside the doctor's hours once they confirm it, never on a day off. The clinic's booking rules limit the website only.
 - On the website a booking is confirmed at once and is always an exam. The doctor sets the follow-ups, so a patient cancels one and never moves it (owner's decision).
 - Nothing is cancelled by itself. A day off, a doctor who left or a patient who moved puts the appointment in `dashboard/appointments/conflicts`.
 - A message holds the clinic and the time only, never the doctor, the specialization, the service or the reason: it shows on a locked screen. Send with `AppointmentNotifierService`, after the commit.
 - The reminder goes out one hour before (owner's decision), by a job every minute that marks the rows it takes, so two servers never send it twice.
 - `reason` is medical: it needs `visits.view`, and is left out without it.
+
+## Visits
+
+`src/visits`. A visit is what happened once the patient came. `appointments` depends on `visits`, and `visits` on `patients`, never the reverse.
+
+- `ScheduleScope` and `RecordDetailsService` are shared by appointments and visits: who sees whose day, and the names on a row.
+- The queue (`QueueService`) is for whoever runs the day, with the permissions of appointments. Nothing medical passes there. The medical part (`VisitsService`) needs `visits.view` and a patient whose file the user may open.
+- Only the doctor of the visit writes in it, whatever anyone else's permissions are (owner's decision). Do not add a way around it.
+- A closed visit never changes, and the database refuses it by triggers in `011_visits.sql`. What was forgotten is an addendum. A new table under a visit needs the same trigger.
+- Services keep a copy of their names and price, so an invoice must read the visit and never the service.
+- A visit keeps the place it was in after a transfer.
+- A new file from the website joins an old one only when the staff confirm it, after the patient arrived (`same-person`). Never tell the website that a file with the same name and phone exists.
+- The website shows closed visits only, without the complaint, the examination, the measurements, the internal notes or a hidden diagnosis.
+- Opening a visit is logged in `patient_activity`. Saving while the doctor types is not.
 
 ## Responses
 

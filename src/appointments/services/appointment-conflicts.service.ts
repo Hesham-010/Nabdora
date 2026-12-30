@@ -7,11 +7,8 @@ import { addDays, today } from '../../time/cairo-time.js';
 import type { Appointment } from '../appointment.entities.js';
 import { AppointmentsRepository } from '../appointments.repository.js';
 import { type DoctorTime, isClosed, shiftAround } from '../slots.js';
-import {
-  type AppointmentDetails,
-  AppointmentDetailsService,
-} from './appointment-details.service.js';
-import { AppointmentsService } from './appointments.service.js';
+import { RecordDetailsService } from '../../visits/services/record-details.service.js';
+import type { AppointmentDetails } from './appointments.service.js';
 
 export type ConflictReason =
   | 'closed'
@@ -34,8 +31,7 @@ export interface Conflict {
 export class AppointmentConflictsService {
   constructor(
     private readonly appointments: AppointmentsRepository,
-    private readonly staff: AppointmentsService,
-    private readonly details: AppointmentDetailsService,
+    private readonly details: RecordDetailsService,
     private readonly schedule: DoctorScheduleService,
     private readonly specializations: ClinicSpecializationsService,
     private readonly patients: PatientBookingsService,
@@ -51,7 +47,7 @@ export class AppointmentConflictsService {
       limit: number;
     },
   ): Promise<[Conflict[], number]> {
-    const scope = await this.staff.scopeOf(user);
+    const scope = await this.details.scopeOf(user);
     const { mainClinicId, family } = scope;
     const coming = await this.appointments.findComing(scope, query);
     const placeIds = family.map(({ id }) => id);

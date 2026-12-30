@@ -261,6 +261,15 @@ export class PatientActivityRepository extends PatientRecordsRepository<PatientA
     super(repository);
   }
 
+  /** Whether the first booking on the website made this file, and not the staff. */
+  isFromWebsite(patient: Patient, manager: EntityManager): Promise<boolean> {
+    return manager.existsBy(PatientActivity, {
+      ...this.of(patient),
+      action: 'created',
+      accountId: Not(IsNull()),
+    });
+  }
+
   add(
     patient: Patient,
     data: Partial<PatientActivity>,
