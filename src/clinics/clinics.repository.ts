@@ -159,10 +159,14 @@ export class ClinicsRepository {
   }
 
   /** The next file number of a main clinic. Whoever asks after waits for this transaction. */
-  async nextPatientNumber(manager: EntityManager, id: string): Promise<number> {
+  async nextNumber(
+    manager: EntityManager,
+    id: string,
+    counter: 'last_patient_number' | 'last_invoice_number',
+  ): Promise<number> {
     const [[row]] = await manager.query<[[{ number: number }]]>(
-      `UPDATE clinics SET last_patient_number = last_patient_number + 1
-       WHERE id = $1 RETURNING last_patient_number AS number`,
+      `UPDATE clinics SET ${counter} = ${counter} + 1
+       WHERE id = $1 RETURNING ${counter} AS number`,
       [id],
     );
     return row.number;

@@ -80,6 +80,13 @@ export const activityActions = [
   'visitUpdated',
   'visitCompleted',
   'visitAddendumAdded',
+  'invoicesListed',
+  'invoiceIssued',
+  'invoiceVoided',
+  'paymentAdded',
+  'discountAdded',
+  'refundAdded',
+  'entryCancelled',
 ] as const;
 export type ActivityAction = (typeof activityActions)[number];
 

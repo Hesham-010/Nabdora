@@ -36,7 +36,7 @@ export const clinicSections = {
   dentalChart: ['view', 'update'],
 
   // Money
-  payments: ['view', 'create', 'discount', 'refund'],
+  payments: ['view', 'viewTotals', 'create', 'discount', 'refund'],
 } as const;
 
 /** Only the super admin has these. No clinic role can hold them. */
@@ -89,6 +89,7 @@ const patientSections = [
   'visits',
   'treatmentPlans',
   'dentalChart',
+  'payments',
 ];
 
 export const superAdminPermissions = [

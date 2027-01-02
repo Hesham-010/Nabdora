@@ -126,7 +126,23 @@ export class ClinicsService {
     manager: EntityManager,
     mainClinicId: string,
   ): Promise<number> {
-    return this.clinics.nextPatientNumber(manager, mainClinicId);
+    return this.clinics.nextNumber(
+      manager,
+      mainClinicId,
+      'last_patient_number',
+    );
+  }
+
+  /** The same for invoices. */
+  nextInvoiceNumber(
+    manager: EntityManager,
+    mainClinicId: string,
+  ): Promise<number> {
+    return this.clinics.nextNumber(
+      manager,
+      mainClinicId,
+      'last_invoice_number',
+    );
   }
 
   /** A clinic that registered itself, before its owner confirms the email. */

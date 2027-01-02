@@ -35,3 +35,7 @@ export function scopeOf(
     placesToMove: isAtMain ? reach : [user.clinicId!],
   };
 }
+
+/** SQL for other modules: whether the patient in this column is now in one of `:places`. */
+export const patientIn = (column: string): string =>
+  `EXISTS (SELECT 1 FROM patients seen WHERE seen.id = ${column} AND seen.clinic_id = ANY(:places))`;

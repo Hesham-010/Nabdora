@@ -12,7 +12,7 @@ import type { ListQueryDto } from '../database/list-query.dto.js';
 import { buildListQuery, type ListConfig } from '../database/list-query.js';
 import { onConstraint } from '../errors/on-constraint.js';
 import type { Patient } from '../patients/patient.entities.js';
-import { addDays, today } from '../time/cairo-time.js';
+import { addDays, type Day, today } from '../time/cairo-time.js';
 import type { ScheduleScope } from './schedule-scope.js';
 import {
   Visit,
@@ -188,6 +188,54 @@ export class VisitsRepository extends BaseRepository<Visit> {
       },
       order: { position: 'ASC' },
     });
+  }
+
+  /** Of several visits, for their invoices. */
+  servicesOf(
+    visits: Visit[],
+    manager: EntityManager = this.repository.manager,
+  ): Promise<VisitService[]> {
+    return manager.find(VisitService, {
+      where: {
+        visitId: In(visits.map(({ id }) => id)),
+        clinicId: In(visits.map(({ mainClinicId }) => mainClinicId)),
+      },
+      order: { position: 'ASC' },
+    });
+  }
+
+  /** The closed visits of these places, by day. */
+  listDone(
+    mainClinicId: string,
+    places: string[],
+    from: Day,
+    before: Day,
+  ): Promise<Visit[]> {
+    return this.repository
+      .createQueryBuilder('visit')
+      .where('visit.mainClinicId = :mainClinicId', { mainClinicId })
+      .andWhere('visit.clinicId = ANY(:places)', { places })
+      .andWhere(`visit.status = 'done'`)
+      .andWhere('visit.day >= :from AND visit.day < :before', { from, before })
+      .orderBy('visit.day')
+      .addOrderBy('visit.arrivedAt')
+      .addOrderBy('visit.id')
+      .getMany();
+  }
+
+  /** Of these visits, those the patient left, or that were undone and the patient did not arrive again. */
+  async missedAmong(mainClinicId: string, ids: string[]): Promise<Set<string>> {
+    const rows = await this.repository
+      .createQueryBuilder('visit')
+      .where('visit.mainClinicId = :mainClinicId', { mainClinicId })
+      .andWhere('visit.id = ANY(:ids)', { ids })
+      .andWhere(`visit.status IN ('left', 'voided')`)
+      .andWhere(
+        `NOT EXISTS (SELECT 1 FROM visits again WHERE again.appointment_id = visit.appointmentId
+          AND again.status IN ('waiting', 'inProgress', 'done'))`,
+      )
+      .getMany();
+    return new Set(rows.map(({ id }) => id));
   }
 
   /** The new lines take the place of the old ones, in the order they come. */

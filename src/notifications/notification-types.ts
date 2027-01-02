@@ -29,6 +29,10 @@ export const notificationTypes = {
   onlineBooked: { channels: ['push'] },
   onlineChanged: { channels: ['push'] },
   onlineCancelled: { channels: ['push'] },
+  // Money that moved, to the patient, so a wrong record is noticed.
+  paymentReceived: { channels: ['email', 'push'] },
+  paymentRefunded: { channels: ['email', 'push'] },
+  paymentCancelled: { channels: ['email', 'push'] },
   /** The super admin's test, which also works before a channel is switched on. */
   test: { channels: ['email', 'sms', 'push'], required: true },
 } satisfies Record<string, TypeRule>;

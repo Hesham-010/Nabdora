@@ -189,7 +189,7 @@ Design and reasons: `docs/auth-design.md`.
 - Who sees one: with `appointments.viewAll` every appointment of the places the account sees, and without it only the doctor's own, in any branch. Read them through `AppointmentsRepository` with a `ScheduleScope`.
 - Every day and hour is Egypt's: use `src/time/cairo-time.ts`, never `getHours` or adding 24 hours. `work_day` is the day of the doctor's shift, so 00:30 may belong to the day before.
 - Free times come from `src/appointments/slots.ts` for both the website and the staff. Two bookings of one time are refused by the database, not by a check before.
-- Inside a transaction lock in this order: the account, the patient, the appointment, the doctor (`AppointmentsRepository.lockFor`), the visit. Another order can make two bookings wait for each other for ever.
+- Inside a transaction lock in this order: the account, the patient, the appointment, the doctor (`AppointmentsRepository.lockFor`), the visit, the invoices from the oldest, the clinic's counter of invoice numbers. Another order can make two bookings wait for each other for ever.
 - The staff may book outside the doctor's hours once they confirm it, never on a day off. The clinic's booking rules limit the website only.
 - On the website a booking is confirmed at once and is always an exam. The doctor sets the follow-ups, so a patient cancels one and never moves it (owner's decision).
 - Nothing is cancelled by itself. A day off, a doctor who left or a patient who moved puts the appointment in `dashboard/appointments/conflicts`.
@@ -205,11 +205,26 @@ Design and reasons: `docs/auth-design.md`.
 - The queue (`QueueService`) is for whoever runs the day, with the permissions of appointments. Nothing medical passes there. The medical part (`VisitsService`) needs `visits.view` and a patient whose file the user may open.
 - Only the doctor of the visit writes in it, whatever anyone else's permissions are (owner's decision). Do not add a way around it.
 - A closed visit never changes, and the database refuses it by triggers in `011_visits.sql`. What was forgotten is an addendum. A new table under a visit needs the same trigger.
-- Services keep a copy of their names and price, so an invoice must read the visit and never the service.
+- Services keep a copy of their names and price, so an invoice must read the visit and never the service. The price is null when the doctor did not set it, and the invoice sets it.
 - A visit keeps the place it was in after a transfer.
 - A new file from the website joins an old one only when the staff confirm it, after the patient arrived (`same-person`). Never tell the website that a file with the same name and phone exists.
 - The website shows closed visits only, without the complaint, the examination, the measurements, the internal notes or a hidden diagnosis.
 - Opening a visit is logged in `patient_activity`. Saving while the doctor types is not.
+
+## Payments
+
+`src/payments`. What the patient was asked for (invoices) and the money that moved (entries). It depends on `visits` and `patients`, never the reverse. Every amount is in piasters.
+
+- An invoice never changes once it is issued, and an entry never at all: triggers in `012_payments.sql` refuse it. A mistake is a new entry, or a voided invoice and a new one. Never add an edit or a delete.
+- What is owed is always worked out from the entries (`dueOf` in `billing.ts`), never stored.
+- Everything that moves money is one transaction that locks the patient, then the invoices, and reads the sums after that. Write it through `PaymentsService`. A trigger on the entries checks the balance again.
+- `requestId` comes from the screen: the same one twice is one payment, and one that was used for something else answers 409. A new route that takes money needs it.
+- An invoice keeps the place of the work (`clinic_id`). An entry has the place whose drawer the money went in or out of, and the daily totals count by that.
+- Who sees an invoice: the places the account sees, and wherever the patient is now, so the new branch collects after a transfer. Read them through `InvoicesRepository` with an `InvoiceScope`.
+- There are no instalments set in advance: the patient pays any part, any time (owner's decision).
+- The super admin never sees the money of a clinic's patients, and a doctor has no permission for it until the owner gives it.
+- A message says that money moved, and its amount in the email only. Never what it was for.
+- No online payment and no electronic tax receipt yet (owner's decision), so a printed invoice always shows `print.notice`.
 
 ## Responses
 

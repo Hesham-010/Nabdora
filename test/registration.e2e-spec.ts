@@ -135,20 +135,23 @@ describe('Clinics that register themselves (e2e)', () => {
 
   it('is refused whole when the phone, the link or the email is taken', async () => {
     const { form } = await openClinic();
-    const count = async () =>
-      (await t.dataSource.query('SELECT count(*)::int FROM clinics'))[0].count;
-    const before = await count();
+    const names: string[] = [];
     for (const [taken, code] of [
       [{ phone: form.phone }, 'PHONE_TAKEN'],
       [{ slug: form.slug }, 'CLINIC_SLUG_TAKEN'],
       [{ email: form.email }, 'EMAIL_TAKEN'],
     ] as const) {
-      expect(await errorOf(register({ ...newForm(), ...taken }))).toEqual([
-        409,
-        code,
-      ]);
+      const refused = { ...newForm(), ...taken };
+      names.push(refused.clinicNameAr);
+      expect(await errorOf(register(refused))).toEqual([409, code]);
     }
-    expect(await count()).toBe(before);
+    // By name: other test files add clinics to this database meanwhile.
+    expect(
+      await t.dataSource.query(
+        'SELECT id FROM clinics WHERE name_ar = ANY($1)',
+        [names],
+      ),
+    ).toEqual([]);
   });
 
   it('takes one of two at the same moment', async () => {

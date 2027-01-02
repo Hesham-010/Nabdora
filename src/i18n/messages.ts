@@ -399,6 +399,94 @@ export const messages = {
     ar: 'سعر هذه الخدمة ثابت. الخصم يكون في الفاتورة.',
     en: 'The price of this service is fixed. A discount goes in the invoice.',
   },
+  PRICE_REQUIRED: {
+    ar: 'اكتب سعر الخدمة، لأن الطبيب لم يكتبه.',
+    en: 'Write the price of the service, because the doctor did not.',
+  },
+  PRICE_TOO_LOW: {
+    ar: 'السعر أقل من بداية سعر الخدمة. لتقليله أضف خصمًا.',
+    en: 'The price is below where the price of the service starts. To lower it, add a discount.',
+  },
+  ALREADY_INVOICED: {
+    ar: 'هذه الخدمة محسوبة بالفعل في فاتورة لهذه الزيارة.',
+    en: 'This service is already on an invoice of this visit.',
+  },
+  INVOICE_TOO_LARGE: {
+    ar: 'إجمالي الفاتورة أكبر من المسموح.',
+    en: 'The total of the invoice is too large.',
+  },
+  INVOICE_CHANGED: {
+    ar: 'تغيرت الفاتورة أو أُلغيت. حدّث الصفحة.',
+    en: 'The invoice has changed or was voided. Refresh the page.',
+  },
+  INVOICE_HAS_MONEY: {
+    ar: 'على الفاتورة مبلغ مدفوع. ردّه أو ألغِ الدفعة أولًا.',
+    en: 'There is money on the invoice. Refund it or cancel the payment first.',
+  },
+  AMOUNT_OVER_DUE: {
+    ar: 'المبلغ أكبر من الباقي. الباقي: {due} جنيه.',
+    en: 'The amount is more than what is owed. Owed: EGP {due}.',
+  },
+  AMOUNT_OVER_PAID: {
+    ar: 'المبلغ أكبر من المدفوع. المدفوع: {paid} جنيه.',
+    en: 'The amount is more than what was paid. Paid: EGP {paid}.',
+  },
+  PAYMENT_METHOD_OFF: {
+    ar: 'العيادة لا تقبل طريقة الدفع هذه.',
+    en: 'The clinic does not take this payment method.',
+  },
+  REQUEST_REUSED: {
+    ar: 'رقم الطلب استُخدم من قبل لعملية أخرى. حدّث الصفحة وأعد المحاولة.',
+    en: 'This request id was already used for something else. Refresh the page and try again.',
+  },
+  ENTRY_CANCELLED: {
+    ar: 'أُلغيت هذه الحركة من قبل.',
+    en: 'This was already cancelled.',
+  },
+  ENTRY_TOO_OLD: {
+    ar: 'الإلغاء في نفس اليوم فقط. بعد ذلك سجّل استرجاعًا أو دفعة.',
+    en: 'Only what was recorded today can be cancelled. After that, record a refund or a payment.',
+  },
+  ENTRY_NEEDED: {
+    ar: 'ألغِ ما سُجل بعد هذه الحركة أولًا.',
+    en: 'Cancel what was recorded after this first.',
+  },
+  'invoice.notTaxReceipt': {
+    ar: 'هذه ليست إيصالًا ضريبيًا إلكترونيًا.',
+    en: 'This is not an electronic tax receipt.',
+  },
+  'payment.amount': {
+    ar: '{amount} جنيه',
+    en: 'EGP {amount}',
+  },
+  'payment.someAmount': {
+    ar: 'مبلغًا',
+    en: 'a payment',
+  },
+  'notification.paymentReceived.title': {
+    ar: 'تم تسجيل دفعتك',
+    en: 'Your payment is recorded',
+  },
+  'notification.paymentReceived.body': {
+    ar: 'استلمت {clinic} منك {amount}.',
+    en: '{clinic} received {amount} from you.',
+  },
+  'notification.paymentRefunded.title': {
+    ar: 'تم رد مبلغ إليك',
+    en: 'You got a refund',
+  },
+  'notification.paymentRefunded.body': {
+    ar: 'ردّت {clinic} إليك {amount}.',
+    en: '{clinic} gave you back {amount}.',
+  },
+  'notification.paymentCancelled.title': {
+    ar: 'تم إلغاء تسجيل مبلغ',
+    en: 'A payment record was cancelled',
+  },
+  'notification.paymentCancelled.body': {
+    ar: 'ألغت {clinic} ما سجلته على حسابك: {amount}.',
+    en: '{clinic} cancelled what it recorded on your account: {amount}.',
+  },
   NOTIFICATION_CHANNEL_NOT_SUPPORTED: {
     ar: 'هذا الإشعار لا يُرسل عبر هذه القناة.',
     en: 'This notification is not sent through this channel.',

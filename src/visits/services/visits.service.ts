@@ -14,6 +14,7 @@ import {
   PatientFilesService,
 } from '../../patients/services/patient-files.service.js';
 import { ServicesService } from '../../services/services/services.service.js';
+import type { Day } from '../../time/cairo-time.js';
 import type { User } from '../../users/user.entity.js';
 import {
   type Visit,
@@ -71,6 +72,12 @@ export interface VisitChanges extends Partial<Text> {
 export interface VisitDetails extends RecordDetails<Visit>, VisitParts {
   /** Who wrote the addenda. */
   staff: Map<string | null, User>;
+}
+
+/** What was done in a visit, for its invoice. Nothing medical. */
+export interface VisitToBill {
+  visit: Visit;
+  services: VisitService[];
 }
 
 export interface MyVisit extends RecordDetails<Visit> {
@@ -271,6 +278,43 @@ export class VisitsService {
     );
   }
 
+  // For the payments module. Its caller checks who may see the place or the patient.
+
+  /** With a manager, it also locks the visit until the transaction ends. */
+  async findToBill(
+    mainClinicId: string,
+    id: string,
+    manager?: EntityManager,
+  ): Promise<VisitToBill | null> {
+    const visit = await this.visits.findIn(mainClinicId, id, manager);
+    if (!visit || visit.status === 'voided') return null;
+    return { visit, services: await this.visits.servicesOf([visit], manager) };
+  }
+
+  async listToBill(
+    mainClinicId: string,
+    places: string[],
+    from: Day,
+    before: Day,
+  ): Promise<VisitToBill[]> {
+    const visits = await this.visits.listDone(
+      mainClinicId,
+      places,
+      from,
+      before,
+    );
+    const services = await this.visits.servicesOf(visits);
+    return visits.map((visit) => ({
+      visit,
+      services: services.filter(({ visitId }) => visitId === visit.id),
+    }));
+  }
+
+  /** Of these visits, those that did not take place. */
+  missedAmong(mainClinicId: string, ids: string[]): Promise<Set<string>> {
+    return this.visits.missedAmong(mainClinicId, ids);
+  }
+
   // For the appointments module.
 
   /** Checks that a follow-up can follow this visit: the doctor saw this patient in it. */
@@ -344,7 +388,9 @@ export class VisitsService {
       }
       const service = offered.find(({ id }) => id === serviceId)!;
       // A fixed price is the clinic's: a discount belongs to the invoice.
-      const own = (line ?? service).price;
+      // The start of a price that starts from an amount is not the doctor's price yet.
+      const offer = service.priceType === 'fixed' ? service.price : null;
+      const own = line ? line.price : offer;
       if (service.priceType === 'fixed' && (price ?? own) !== own) {
         throw new AppException(HttpStatus.CONFLICT, 'PRICE_IS_FIXED');
       }
