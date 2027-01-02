@@ -78,6 +78,16 @@ export class AppointmentsRepository extends BaseRepository<Appointment> {
     return query.getMany();
   }
 
+  /** Every coming one of these patients. The caller checks who may see them. */
+  comingOf(mainClinicId: string, patientIds: string[]): Promise<Appointment[]> {
+    return this.repository
+      .createQueryBuilder('appointment')
+      .where('appointment.mainClinicId = :mainClinicId', { mainClinicId })
+      .andWhere('appointment.patientId = ANY(:patientIds)', { patientIds })
+      .andWhere(COMING)
+      .getMany();
+  }
+
   /** When these doctors are taken between two moments, in any place. */
   findBusy(
     mainClinicId: string,

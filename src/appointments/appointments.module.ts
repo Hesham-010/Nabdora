@@ -53,6 +53,7 @@ import { SlotsController } from './website/slots.controller.js';
     AppointmentConflictsService,
     MyAppointmentsService,
   ],
+  exports: [AppointmentsService],
 })
 export class AppointmentsModule implements OnModuleInit {
   constructor(

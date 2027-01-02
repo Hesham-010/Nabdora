@@ -168,6 +168,13 @@ npm run start:dev
 - [ ] **Pay invoice** يدفع جزء، و**Get patient balance** يرجع الباقي. ابعت مبلغ أكبر من الباقي، ولازم يرد `AMOUNT_OVER_DUE`.
 - [ ] **Payments > Get daily totals** يطلع اللي دخل النهارده لكل طريقة دفع.
 
+**خطط العلاج** (بحساب الدكتور):
+
+- [ ] **Treatment plans > Create plan** ثم **Add medicines** ثم **Present plan**. الحالة تبقى `active` من غير موافقة ولا سعر ولا زيارة.
+- [ ] خطة تانية بـ **Add steps** ثم **Present plan** ثم **Accept plan**. ابعت `version` اللي في آخر رد. بعدها **Update step** لازم يرد `STEP_ACCEPTED`.
+- [ ] في زيارة مفتوحة من نفس التخصص: **Visits > Record plan work**. الخدمة تنزل في الزيارة بسعر الخطة، وبعد **Complete visit** تظهر في **Invoices > List unbilled visits**.
+- [ ] **Website > My files > List my treatment plans** بحساب المريض. **Set medicine reminders** يشغل تذكير الدوا، ومحتاج جهاز مسجل للـ push.
+
 ## 8. قنوات الإشعارات
 
 من فولدر **Platform notifications (super admin)** في Postman:

@@ -220,7 +220,7 @@ export class UpdateVisitDto {
   @Type(() => MedicationDto)
   medications?: MedicationDto[];
 
-  /** Everything that was done. */
+  /** Everything that was done, except what comes from a treatment plan. */
   @IfSent()
   @IsArray()
   @ArrayMaxSize(50)
@@ -323,12 +323,14 @@ export const toVisitResponse = ({
     internalNotes: visit.internalNotes,
     medications: medications.map(toMedication),
     services: services.map(
-      ({ serviceId, nameAr, nameEn, quantity, price }) => ({
+      ({ serviceId, nameAr, nameEn, quantity, price, stepId }) => ({
         serviceId,
         nameAr,
         nameEn,
         quantity,
         price,
+        /** Of a treatment plan: it changes with the work of the plan. */
+        stepId,
       }),
     ),
     addenda: addenda.map(({ id, body, createdBy, createdAt }) => ({

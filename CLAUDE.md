@@ -189,7 +189,7 @@ Design and reasons: `docs/auth-design.md`.
 - Who sees one: with `appointments.viewAll` every appointment of the places the account sees, and without it only the doctor's own, in any branch. Read them through `AppointmentsRepository` with a `ScheduleScope`.
 - Every day and hour is Egypt's: use `src/time/cairo-time.ts`, never `getHours` or adding 24 hours. `work_day` is the day of the doctor's shift, so 00:30 may belong to the day before.
 - Free times come from `src/appointments/slots.ts` for both the website and the staff. Two bookings of one time are refused by the database, not by a check before.
-- Inside a transaction lock in this order: the account, the patient, the appointment, the doctor (`AppointmentsRepository.lockFor`), the visit, the invoices from the oldest, the clinic's counter of invoice numbers. Another order can make two bookings wait for each other for ever.
+- Inside a transaction lock in this order: the account, the patient, the appointment, the doctor (`AppointmentsRepository.lockFor`), the visit, the step of a treatment plan, the invoices from the oldest, the clinic's counter of invoice numbers. Another order can make two bookings wait for each other for ever.
 - The staff may book outside the doctor's hours once they confirm it, never on a day off. The clinic's booking rules limit the website only.
 - On the website a booking is confirmed at once and is always an exam. The doctor sets the follow-ups, so a patient cancels one and never moves it (owner's decision).
 - Nothing is cancelled by itself. A day off, a doctor who left or a patient who moved puts the appointment in `dashboard/appointments/conflicts`.
@@ -211,9 +211,22 @@ Design and reasons: `docs/auth-design.md`.
 - The website shows closed visits only, without the complaint, the examination, the measurements, the internal notes or a hidden diagnosis.
 - Opening a visit is logged in `patient_activity`. Saving while the doctor types is not.
 
+## Treatment plans
+
+`src/treatment-plans`. How a patient is treated, in any specialization: medicines at home, steps in the clinic, or both. Either is enough alone (owner's decision), so never require a step, a price, an acceptance or a visit for medicines. It depends on `visits` and `appointments`, `payments` depends on it, never the reverse: `PaymentsModule` gives `PlanStepsService` what it needs of invoices when it starts.
+
+- Only the doctor of the plan writes in it. Anyone with `treatmentPlans.update` records what the patient decided: accept, reject, stop, resume (owner's decision).
+- The status is never stored. `treatment_plan_status()` in `013_treatment_plans.sql` is the one place that works it out.
+- A step the patient accepted never changes, its price included, and a medicine the patient was told to take is stopped and never edited. Triggers refuse it. To change one, close it and add another.
+- Accepting needs the `version` of the plan the patient saw. Every change of a plan goes through `updateWith`, which raises it.
+- The work of a step is written with its visit (`PlanStepsService.record`) and is final when the visit closes. It puts the service in the visit with its `step_id` and the accepted price. Saving the other services of a visit keeps those lines.
+- A step is invoiced once, from the plan or from a visit. Whatever counts what is invoiced goes by service and step together, and by step across every invoice, not by visit.
+- Nothing checks that medicines fit together or the patient's allergies: that is the doctor's work. Never let a screen or a text suggest otherwise.
+- A reminder of a medicine is push only, for the accounts that turned it on, without the name of the medicine (owner's decision).
+
 ## Payments
 
-`src/payments`. What the patient was asked for (invoices) and the money that moved (entries). It depends on `visits` and `patients`, never the reverse. Every amount is in piasters.
+`src/payments`. What the patient was asked for (invoices) and the money that moved (entries). It depends on `visits`, `treatment-plans` and `patients`, never the reverse. Every amount is in piasters.
 
 - An invoice never changes once it is issued, and an entry never at all: triggers in `012_payments.sql` refuse it. A mistake is a new entry, or a voided invoice and a new one. Never add an edit or a delete.
 - What is owed is always worked out from the entries (`dueOf` in `billing.ts`), never stored.

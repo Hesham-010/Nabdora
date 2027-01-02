@@ -62,7 +62,7 @@ type Text = Pick<
   | 'internalNotes'
 >;
 
-/** What the doctor writes. `medications` and `services` replace the whole list. */
+/** What the doctor writes. `medications` and `services` replace the whole list, except what a treatment plan wrote. */
 export interface VisitChanges extends Partial<Text> {
   medications?: (Pick<VisitMedication, 'name'> &
     Partial<Pick<VisitMedication, 'dosage' | 'duration' | 'note'>>)[];
@@ -200,6 +200,35 @@ export class VisitsService {
       }
     });
     return this.whole(await this.find(user, id));
+  }
+
+  // For the treatment plans module.
+
+  /** A change by the doctor of the visit, while the patient is with them. */
+  async writeOpen(
+    user: AuthUser,
+    id: string,
+    change: (
+      manager: EntityManager,
+      visit: Visit,
+      patient: Patient,
+    ) => Promise<void>,
+  ): Promise<VisitDetails> {
+    await this.write(user, id, 'inProgress', change);
+    return this.whole(await this.find(user, id));
+  }
+
+  /** The services done of treatment plans, in place of those before. What the doctor wrote stays. */
+  async replaceStepServices(
+    manager: EntityManager,
+    visit: Visit,
+    lines: Omit<VisitService, 'id' | 'clinicId' | 'visitId' | 'position'>[],
+  ): Promise<void> {
+    const { services } = await this.visits.partsOf(visit, manager);
+    await this.visits.replaceLines(manager, visit, VisitService, [
+      ...services.filter(({ stepId }) => !stepId).map(toCopy),
+      ...lines,
+    ]);
   }
 
   /** Closes it for ever. In a follow-up the complaint and the diagnosis are in the first exam. */
@@ -378,7 +407,9 @@ export class VisitsService {
     );
     const lines = [];
     for (const { serviceId, quantity, price } of wanted) {
-      const line = old.find((one) => one.serviceId === serviceId);
+      const line = old.find(
+        (one) => one.serviceId === serviceId && !one.stepId,
+      );
       if (!line) {
         await this.services.assertAvailable(
           visit.mainClinicId,
@@ -402,9 +433,10 @@ export class VisitsService {
         nameEn,
         price:
           price === undefined || service.priceType === 'fixed' ? own : price,
+        stepId: null,
       });
     }
-    return lines;
+    return [...lines, ...old.filter(({ stepId }) => stepId).map(toCopy)];
   }
 
   /** Anyone else answers as if it does not exist. */
@@ -462,3 +494,13 @@ export class VisitsService {
     };
   }
 }
+
+/** A line as it is, for the list that takes the place of the old one. */
+const toCopy = ({
+  serviceId,
+  nameAr,
+  nameEn,
+  quantity,
+  price,
+  stepId,
+}: VisitService) => ({ serviceId, nameAr, nameEn, quantity, price, stepId });

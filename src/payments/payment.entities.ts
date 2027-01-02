@@ -105,6 +105,10 @@ export class InvoiceLine {
   /** Of one. */
   @Column({ type: 'integer' })
   price: number;
+
+  /** Of a treatment plan. */
+  @Column({ type: 'uuid', name: 'step_id', nullable: true })
+  stepId: string | null;
 }
 
 /** A payment, a discount or a refund, or what undoes one. Never edited or deleted. */

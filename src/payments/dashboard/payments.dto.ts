@@ -120,6 +120,11 @@ class LineDto {
   @Min(0)
   @Max(100_000_000)
   price?: number;
+
+  /** An accepted step of a treatment plan, before or after it is done. */
+  @IfSent()
+  @IsUUID()
+  stepId?: string;
 }
 
 class AmountDto {
@@ -181,7 +186,7 @@ export class IssueInvoiceDto {
   @IsArray()
   @ArrayMinSize(1)
   @ArrayMaxSize(50)
-  @ArrayUnique(({ serviceId }: LineDto) => serviceId)
+  @ArrayUnique(({ serviceId, stepId }: LineDto) => `${serviceId} ${stepId}`)
   @ValidateNested({ each: true })
   @Type(() => LineDto)
   lines: LineDto[];
@@ -265,7 +270,11 @@ export const toLine = ({
   nameEn,
   quantity,
   price,
-}: Pick<InvoiceLine, 'serviceId' | 'nameAr' | 'nameEn' | 'quantity'> & {
+  stepId,
+}: Pick<
+  InvoiceLine,
+  'serviceId' | 'nameAr' | 'nameEn' | 'quantity' | 'stepId'
+> & {
   price: number | null;
 }) => ({
   serviceId,
@@ -273,6 +282,7 @@ export const toLine = ({
   nameEn,
   quantity,
   price,
+  stepId,
 });
 
 const toHeader = ({

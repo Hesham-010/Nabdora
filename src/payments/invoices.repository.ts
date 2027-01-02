@@ -7,7 +7,7 @@ import { buildListQuery, type ListConfig } from '../database/list-query.js';
 import { patientIn } from '../patients/patient-scope.js';
 import type { Patient } from '../patients/patient.entities.js';
 import type { Visit } from '../visits/visit.entities.js';
-import type { Totals } from './billing.js';
+import { dueOf, nothing, type Totals } from './billing.js';
 import {
   Invoice,
   InvoiceEntry,
@@ -34,6 +34,7 @@ export interface Invoiced {
   visitId: string;
   appointmentId: string | null;
   serviceId: string;
+  stepId: string | null;
   quantity: number;
 }
 
@@ -143,7 +144,7 @@ export class InvoicesRepository extends BaseRepository<Invoice> {
     data: Partial<Invoice> & Pick<Invoice, 'mainClinicId'>,
     lines: Pick<
       InvoiceLine,
-      'serviceId' | 'nameAr' | 'nameEn' | 'quantity' | 'price'
+      'serviceId' | 'nameAr' | 'nameEn' | 'quantity' | 'price' | 'stepId'
     >[],
   ): Promise<Invoice> {
     const invoice = manager.create(Invoice, data);
@@ -252,6 +253,7 @@ export class InvoicesRepository extends BaseRepository<Invoice> {
       .select('invoice.visitId', 'visitId')
       .addSelect('invoice.appointmentId', 'appointmentId')
       .addSelect('line.serviceId', 'serviceId')
+      .addSelect('line.stepId', 'stepId')
       .addSelect('line.quantity', 'quantity')
       .where('invoice.mainClinicId = ANY(:mains)', {
         mains: visits.map(({ mainClinicId }) => mainClinicId),
@@ -267,6 +269,32 @@ export class InvoicesRepository extends BaseRepository<Invoice> {
         },
       )
       .getRawMany<Invoiced>();
+  }
+
+  /** How many of each step of a treatment plan live invoices have, wherever they came from. */
+  async countOfSteps(
+    steps: { id: string; clinicId: string }[],
+    manager: EntityManager = this.repository.manager,
+  ): Promise<Map<string, number>> {
+    const rows = await ofSteps(manager, steps)
+      .select('line.stepId', 'id')
+      .addSelect('sum(line.quantity)::int', 'count')
+      .groupBy('line.stepId')
+      .getRawMany<{ id: string; count: number }>();
+    return new Map(rows.map(({ id, count }) => [id, count]));
+  }
+
+  /** The live invoices with any of these steps. */
+  async summariesOfSteps(steps: { id: string; clinicId: string }[]) {
+    const invoices = await ofSteps(this.repository.manager, steps)
+      .orderBy('invoice.number')
+      .getMany();
+    const totals = await this.totalsOf(invoices);
+    return invoices.map((invoice) => {
+      const sums = totals.get(invoice.id) ?? nothing;
+      const { id, number, total } = invoice;
+      return { id, number, total, ...sums, due: dueOf(invoice, sums) };
+    });
   }
 
   /** What undoes an entry counts for whoever recorded that entry, so their drawer comes out right. */
@@ -327,3 +355,16 @@ export class InvoicesRepository extends BaseRepository<Invoice> {
       .andWhere(VISIBLE, { places });
   }
 }
+
+const ofSteps = (
+  manager: EntityManager,
+  steps: { id: string; clinicId: string }[],
+) =>
+  manager
+    .createQueryBuilder(Invoice, 'invoice')
+    .innerJoin(InvoiceLine, 'line', 'line.invoiceId = invoice.id')
+    .where('invoice.mainClinicId = ANY(:mains)', {
+      mains: steps.map(({ clinicId }) => clinicId),
+    })
+    .andWhere('line.stepId = ANY(:steps)', { steps: steps.map(({ id }) => id) })
+    .andWhere('invoice.voidedAt IS NULL');

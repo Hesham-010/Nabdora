@@ -182,6 +182,10 @@ export class VisitService {
   /** Of one, in piasters. Null until the invoice sets it. */
   @Column({ type: 'integer', nullable: true })
   price: number | null;
+
+  /** Of a treatment plan, which wrote this line. Null when the doctor did. */
+  @Column({ type: 'uuid', name: 'step_id', nullable: true })
+  stepId: string | null;
 }
 
 /** What the doctor adds after the visit is closed. Never edited or deleted. */

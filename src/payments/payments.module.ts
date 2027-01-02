@@ -6,6 +6,8 @@ import { PatientsModule } from '../patients/patients.module.js';
 import { PatientMergeService } from '../patients/services/patient-merge.service.js';
 import { ServicesModule } from '../services/services.module.js';
 import { SpecializationsModule } from '../specializations/specializations.module.js';
+import { PlanStepsService } from '../treatment-plans/services/plan-steps.service.js';
+import { TreatmentPlansModule } from '../treatment-plans/treatment-plans.module.js';
 import { VisitsModule } from '../visits/visits.module.js';
 import { InvoicesController } from './dashboard/invoices.controller.js';
 import {
@@ -27,7 +29,7 @@ import { PaymentSettingsService } from './services/payment-settings.service.js';
 import { PaymentsService } from './services/payments.service.js';
 import { MyInvoicesController } from './website/my-invoices.controller.js';
 
-/** It depends on visits and patients, never the reverse. */
+/** It depends on visits, treatment plans and patients, never the reverse. */
 @Module({
   imports: [
     TypeOrmModule.forFeature([
@@ -41,6 +43,7 @@ import { MyInvoicesController } from './website/my-invoices.controller.js';
     PatientsModule,
     ServicesModule,
     SpecializationsModule,
+    TreatmentPlansModule,
     VisitsModule,
   ],
   controllers: [
@@ -63,9 +66,14 @@ export class PaymentsModule implements OnModuleInit {
   constructor(
     private readonly merges: PatientMergeService,
     private readonly invoices: InvoicesRepository,
+    private readonly steps: PlanStepsService,
   ) {}
 
   onModuleInit(): void {
     this.merges.addTable(this.invoices);
+    this.steps.useInvoices({
+      countOf: (steps, manager) => this.invoices.countOfSteps(steps, manager),
+      listOf: (steps) => this.invoices.summariesOfSteps(steps),
+    });
   }
 }

@@ -33,6 +33,10 @@ export const notificationTypes = {
   paymentReceived: { channels: ['email', 'push'] },
   paymentRefunded: { channels: ['email', 'push'] },
   paymentCancelled: { channels: ['email', 'push'] },
+  /** To the patient: the clinic showed or changed their treatment plan. */
+  planUpdated: { channels: ['email', 'push'] },
+  /** Only to whoever turned it on, for that plan. */
+  medicationReminder: { channels: ['push'] },
   /** The super admin's test, which also works before a channel is switched on. */
   test: { channels: ['email', 'sms', 'push'], required: true },
 } satisfies Record<string, TypeRule>;

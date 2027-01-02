@@ -116,6 +116,11 @@ export class AppointmentsService {
     private readonly dataSource: DataSource,
   ) {}
 
+  /** For the treatment plans: who comes back. Its caller checks who may see the patients. */
+  comingOf(mainClinicId: string, patientIds: string[]): Promise<Appointment[]> {
+    return this.appointments.comingOf(mainClinicId, patientIds);
+  }
+
   async list(
     user: AuthUser,
     query: ListQueryDto,

@@ -39,3 +39,7 @@ export function scopeOf(
 /** SQL for other modules: whether the patient in this column is now in one of `:places`. */
 export const patientIn = (column: string): string =>
   `EXISTS (SELECT 1 FROM patients seen WHERE seen.id = ${column} AND seen.clinic_id = ANY(:places))`;
+
+/** SQL for other modules: whether the user may open the file of the patient in this column. It needs `:places` and `:userId`. */
+export const patientVisible = (column: string): string =>
+  `(${patientIn(column)} OR EXISTS (SELECT 1 FROM patient_doctors follower WHERE follower.patient_id = ${column} AND follower.user_id = :userId))`;

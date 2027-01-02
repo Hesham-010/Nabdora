@@ -10,6 +10,10 @@ import { ServicesService } from '../../services/services/services.service.js';
 import { ClinicSpecializationsService } from '../../specializations/services/clinic-specializations.service.js';
 import { addDays, today } from '../../time/cairo-time.js';
 import {
+  PlanStepsService,
+  type StepToBill,
+} from '../../treatment-plans/services/plan-steps.service.js';
+import {
   type RecordDetails,
   RecordDetailsService,
 } from '../../visits/services/record-details.service.js';
@@ -31,6 +35,8 @@ interface WantedLine {
   serviceId: string;
   quantity: number;
   price?: number;
+  /** Of a treatment plan. */
+  stepId?: string;
 }
 
 export type NewInvoice = {
@@ -59,6 +65,7 @@ export class IssuingService {
     private readonly reading: InvoicesService,
     private readonly payments: PaymentsService,
     private readonly visits: VisitsService,
+    private readonly steps: PlanStepsService,
     private readonly details: RecordDetailsService,
     private readonly patients: PatientBookingsService,
     private readonly services: ServicesService,
@@ -82,14 +89,25 @@ export class IssuingService {
     const invoiced = await this.invoices.invoicedFor(
       visits.map(({ visit }) => visit),
     );
+    const unbilled = await this.unbilledSteps(
+      user.roleClinicIds[0],
+      visits.flatMap(({ services }) => services),
+    );
     const left = new Map(
-      visits.flatMap(({ visit, services }) => {
+      // The newest first: what was invoiced of a step, perhaps before any of it was done, covers the oldest work.
+      visits.toReversed().flatMap(({ visit, services }) => {
         const own = invoicedOf(visit, invoiced);
         const lines = services
-          .map((line) => ({
-            ...line,
-            quantity: line.quantity - countOf(own, line.serviceId),
-          }))
+          .map((line) => {
+            if (!line.stepId) {
+              const count = countOf(own, line.serviceId);
+              return { ...line, quantity: line.quantity - count };
+            }
+            const rest = unbilled.get(line.stepId) ?? 0;
+            const quantity = Math.min(line.quantity, rest);
+            unbilled.set(line.stepId, rest - quantity);
+            return { ...line, quantity };
+          })
           .filter(({ quantity }) => quantity > 0);
         // A follow-up without services is often free, an exam is not.
         const forgotten =
@@ -127,10 +145,16 @@ export class IssuingService {
       mainClinicId,
       data.lines.map(({ serviceId }) => serviceId),
     );
+    const steps = await this.steps.findToBill(mainClinicId, stepsOf(data));
     const lines: Parameters<InvoicesRepository['insertWith']>[2] = [];
-    for (const { serviceId, quantity, price } of data.lines) {
-      const line = recorded.find((one) => one.serviceId === serviceId);
+    for (const { serviceId, quantity, price, stepId } of data.lines) {
+      const line = stepId
+        ? stepFor(steps, stepId, bill.of, serviceId)
+        : recorded.find((one) => one.serviceId === serviceId && !one.stepId);
       if (!line) {
+        if (recorded.some((one) => one.serviceId === serviceId)) {
+          throw new AppException(HttpStatus.CONFLICT, 'STEP_REQUIRED');
+        }
         await this.services.assertAvailable(
           mainClinicId,
           clinicSpecializationId,
@@ -145,6 +169,7 @@ export class IssuingService {
         nameEn,
         quantity,
         price: priceOf(service, line?.price, price),
+        stepId: stepId ?? null,
       });
     }
     const total = lines.reduce((sum, one) => sum + one.price * one.quantity, 0);
@@ -174,6 +199,7 @@ export class IssuingService {
         if (bill.toBill) {
           await this.assertLeft(manager, bill.toBill, locked, data.lines);
         }
+        await this.assertStepsLeft(manager, { ...bill.of, mainClinicId }, data);
         // Last, because nobody else in the clinic gets a number until the transaction ends.
         const number = await this.clinics.nextInvoiceNumber(
           manager,
@@ -305,16 +331,80 @@ export class IssuingService {
       throw new AppException(HttpStatus.CONFLICT, 'VISIT_CLOSED');
     }
     const invoiced = await this.invoices.invoicedFor([now.visit], manager);
-    for (const { serviceId, quantity } of wanted) {
+    for (const { serviceId, quantity, stepId } of wanted) {
+      if (stepId) continue;
       const line =
         now.visit.status === 'done' &&
-        now.services.find((one) => one.serviceId === serviceId);
+        now.services.find((one) => one.serviceId === serviceId && !one.stepId);
       const count = countOf(invoiced, serviceId);
       if (line ? count + quantity > line.quantity : count > 0) {
         throw new AppException(HttpStatus.CONFLICT, 'ALREADY_INVOICED');
       }
     }
   }
+
+  /** With the patient locked. A step is invoiced once, whether from the plan before it is done or from a visit after. */
+  private async assertStepsLeft(
+    manager: EntityManager,
+    of: Pick<Invoice, 'patientId' | 'clinicSpecializationId'> & {
+      mainClinicId: string;
+    },
+    data: Pick<NewInvoice, 'lines'>,
+  ): Promise<void> {
+    const ids = stepsOf(data);
+    if (ids.length === 0) return;
+    const steps = await this.steps.findToBill(of.mainClinicId, ids, manager);
+    const invoiced = await this.invoices.countOfSteps(
+      [...steps.values()].map(({ step }) => step),
+      manager,
+    );
+    for (const { serviceId, quantity, stepId } of data.lines) {
+      if (!stepId) continue;
+      stepFor(steps, stepId, of, serviceId);
+      const count = invoiced.get(stepId) ?? 0;
+      if (count + quantity > steps.get(stepId)!.limit) {
+        throw new AppException(HttpStatus.CONFLICT, 'STEP_ALREADY_INVOICED');
+      }
+    }
+  }
+
+  /** What was done of each step in closed visits and is on no invoice. */
+  private async unbilledSteps(
+    mainClinicId: string,
+    services: VisitService[],
+  ): Promise<Map<string, number>> {
+    const steps = await this.steps.findToBill(
+      mainClinicId,
+      services.flatMap(({ stepId }) => stepId ?? []),
+    );
+    const invoiced = await this.invoices.countOfSteps(
+      [...steps.values()].map(({ step }) => step),
+    );
+    return new Map(
+      [...steps].map(([id, { done }]) => [id, done - (invoiced.get(id) ?? 0)]),
+    );
+  }
+}
+
+const stepsOf = ({ lines }: Pick<NewInvoice, 'lines'>): string[] =>
+  lines.flatMap(({ stepId }) => stepId ?? []);
+
+/** An accepted step of this patient in this specialization. Any other answers as if it does not exist. */
+function stepFor(
+  steps: Map<string, StepToBill>,
+  stepId: string,
+  of: Pick<Invoice, 'patientId' | 'clinicSpecializationId'>,
+  serviceId: string,
+): StepToBill['step'] {
+  const found = steps.get(stepId);
+  if (
+    found?.step.serviceId !== serviceId ||
+    found.plan.patientId !== of.patientId ||
+    found.plan.clinicSpecializationId !== of.clinicSpecializationId
+  ) {
+    throw new AppException(HttpStatus.NOT_FOUND, 'NOT_FOUND');
+  }
+  return found.step;
 }
 
 const invoicedOf = (visit: Visit, invoiced: Invoiced[]) =>
@@ -326,5 +416,5 @@ const invoicedOf = (visit: Visit, invoiced: Invoiced[]) =>
 
 const countOf = (invoiced: Invoiced[], serviceId: string): number =>
   invoiced
-    .filter((one) => one.serviceId === serviceId)
+    .filter((one) => one.serviceId === serviceId && !one.stepId)
     .reduce((sum, { quantity }) => sum + quantity, 0);

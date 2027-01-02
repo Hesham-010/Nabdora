@@ -87,6 +87,16 @@ export const activityActions = [
   'discountAdded',
   'refundAdded',
   'entryCancelled',
+  'plansListed',
+  'planOpened',
+  'planCreated',
+  'planUpdated',
+  'planAccepted',
+  'planRejected',
+  'planStopped',
+  'planResumed',
+  'planDoctorChanged',
+  'planRemindersChanged',
 ] as const;
 export type ActivityAction = (typeof activityActions)[number];
 

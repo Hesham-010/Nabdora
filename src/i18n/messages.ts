@@ -487,6 +487,86 @@ export const messages = {
     ar: 'ألغت {clinic} ما سجلته على حسابك: {amount}.',
     en: '{clinic} cancelled what it recorded on your account: {amount}.',
   },
+  NOT_YOUR_PLAN: {
+    ar: 'طبيب الخطة فقط يكتب فيها.',
+    en: 'Only the doctor of the plan writes in it.',
+  },
+  PLAN_CHANGED: {
+    ar: 'تغيرت الخطة. حدّث الصفحة وراجعها.',
+    en: 'The plan has changed. Refresh the page and review it.',
+  },
+  PLAN_CLOSED: {
+    ar: 'هذه الخطة أو الخطوة مغلقة.',
+    en: 'This plan or step is closed.',
+  },
+  PLAN_EMPTY: {
+    ar: 'أضف دواءً أو خطوة أو تعليمات أولًا.',
+    en: 'Add a medicine, a step or instructions first.',
+  },
+  PLAN_PRESENTED: {
+    ar: 'الخطة معروضة على المريض. أوقف الدواء بدلًا من حذفه.',
+    en: 'The patient already sees the plan. Stop the medicine instead of deleting it.',
+  },
+  PLAN_NOT_PRESENTED: {
+    ar: 'اعرض الخطة على المريض أولًا.',
+    en: 'Present the plan to the patient first.',
+  },
+  PLAN_ACCEPTED: {
+    ar: 'وافق المريض على جزء من الخطة. أوقفها بدلًا من رفضها.',
+    en: 'The patient accepted a part of the plan. Stop it instead of rejecting it.',
+  },
+  PLAN_HAS_STEPS: {
+    ar: 'في الخطة خطوات لم تتم. ألغِ الباقي منها أولًا.',
+    en: 'The plan has steps that are not done. Cancel what is left of them first.',
+  },
+  PLAN_TOO_LONG: {
+    ar: 'الخطة أطول من المسموح.',
+    en: 'The plan is too long.',
+  },
+  AS_NEEDED_HAS_TIMES: {
+    ar: 'الدواء عند اللزوم ليس له مواعيد.',
+    en: 'A medicine taken when needed has no times.',
+  },
+  STEP_ACCEPTED: {
+    ar: 'وافق المريض على هذه الخطوة. ألغِ الباقي منها وأضف خطوة جديدة.',
+    en: 'The patient accepted this step. Cancel what is left of it and add a new one.',
+  },
+  STEP_NOT_ACCEPTED: {
+    ar: 'لم يوافق المريض على هذه الخطوة بعد.',
+    en: 'The patient has not accepted this step yet.',
+  },
+  STEP_DONE: {
+    ar: 'هذا أكثر من العدد الذي وافق عليه المريض.',
+    en: 'This is more than the patient accepted.',
+  },
+  STEP_INVOICED: {
+    ar: 'هذه الخطوة في فاتورة. ألغِ الفاتورة أو ردّ المبلغ أولًا.',
+    en: 'This step is on an invoice. Void the invoice or refund it first.',
+  },
+  STEP_ALREADY_INVOICED: {
+    ar: 'هذه الخطوة محسوبة بالفعل في فاتورة.',
+    en: 'This step is already on an invoice.',
+  },
+  STEP_REQUIRED: {
+    ar: 'هذه الخدمة من خطة علاج. اختر خطوتها.',
+    en: 'This service is from a treatment plan. Choose its step.',
+  },
+  'notification.planUpdated.title': {
+    ar: 'خطة علاجك',
+    en: 'Your treatment plan',
+  },
+  'notification.planUpdated.body': {
+    ar: 'حدّثت {clinic} خطة علاجك. افتح حسابك لقراءتها.',
+    en: '{clinic} updated your treatment plan. Open your account to read it.',
+  },
+  'notification.medicationReminder.title': {
+    ar: 'موعد الدواء',
+    en: 'Time for your medicine',
+  },
+  'notification.medicationReminder.body': {
+    ar: 'حان موعد دوائك من {clinic}.',
+    en: 'It is time for your medicine from {clinic}.',
+  },
   NOTIFICATION_CHANNEL_NOT_SUPPORTED: {
     ar: 'هذا الإشعار لا يُرسل عبر هذه القناة.',
     en: 'This notification is not sent through this channel.',
