@@ -206,6 +206,13 @@ export class PlanStep {
   @Column({ type: 'smallint', name: 'gap_days', nullable: true })
   gapDays: number | null;
 
+  /** For a dental clinic only, as is `surfaces`: the dental module checks them. */
+  @Column({ type: 'smallint', array: true, default: [] })
+  teeth: number[];
+
+  @Column({ type: 'text', array: true, default: [] })
+  surfaces: string[];
+
   @Column({ type: 'text', nullable: true })
   note: string | null;
 

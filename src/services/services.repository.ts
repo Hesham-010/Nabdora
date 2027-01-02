@@ -31,8 +31,12 @@ export class ServicesRepository extends BaseRepository<ClinicService> {
   }
 
   /** The disabled ones too. */
-  findAll(clinicId: string, ids: string[]): Promise<ClinicService[]> {
-    return this.repository.findBy({ id: In(ids), clinicId });
+  findAll(
+    clinicId: string,
+    ids: string[],
+    manager: EntityManager = this.repository.manager,
+  ): Promise<ClinicService[]> {
+    return manager.findBy(ClinicService, { id: In(ids), clinicId });
   }
 
   /** Returns the image before it, or undefined when there is no such service. */

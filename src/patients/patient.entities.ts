@@ -97,6 +97,7 @@ export const activityActions = [
   'planResumed',
   'planDoctorChanged',
   'planRemindersChanged',
+  'chartOpened',
 ] as const;
 export type ActivityAction = (typeof activityActions)[number];
 

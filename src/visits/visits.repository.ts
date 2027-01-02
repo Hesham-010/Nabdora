@@ -103,6 +103,11 @@ export class VisitsRepository extends BaseRepository<Visit> {
     return this.one(mainClinicId, id, manager).getOne();
   }
 
+  /** The caller checks who may see them. */
+  findAll(mainClinicId: string, ids: string[]): Promise<Visit[]> {
+    return this.repository.findBy({ id: In(ids), mainClinicId });
+  }
+
   /** Whether a doctor has ever started a visit of this patient. */
   hasStarted(patient: Patient, manager: EntityManager): Promise<boolean> {
     return manager.existsBy(Visit, {

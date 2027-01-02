@@ -4,6 +4,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { AppointmentsModule } from './appointments/appointments.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { AppConfigModule } from './config/app-config.module.js';
+import { DentalModule } from './dental/dental.module.js';
 import { DatabaseModule } from './database/database.module.js';
 import { ErrorsModule } from './errors/errors.module.js';
 import { PatientsModule } from './patients/patients.module.js';
@@ -37,6 +38,7 @@ import { VisitsModule } from './visits/visits.module.js';
     AppointmentsModule,
     PaymentsModule,
     TreatmentPlansModule,
+    DentalModule,
     VisitsModule,
   ],
   controllers: [AppController],

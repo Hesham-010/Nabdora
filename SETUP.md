@@ -175,6 +175,14 @@ npm run start:dev
 - [ ] في زيارة مفتوحة من نفس التخصص: **Visits > Record plan work**. الخدمة تنزل في الزيارة بسعر الخطة، وبعد **Complete visit** تظهر في **Invoices > List unbilled visits**.
 - [ ] **Website > My files > List my treatment plans** بحساب المريض. **Set medicine reminders** يشغل تذكير الدوا، ومحتاج جهاز مسجل للـ push.
 
+**خريطة الأسنان:**
+
+- [ ] **Platform specializations > Update specialization** بحساب الـ super admin: `moduleKey` بـ `dental` لتخصص الأسنان. من غيرها الخريطة بترد `NOT_DENTAL`.
+- [ ] **Dental chart > Set dental effect** بحساب صاحب العيادة: الخدمة بتعمل إيه في السنة، زي حشو أو خلع.
+- [ ] في زيارة أسنان مفتوحة بحساب الدكتور: **Record teeth** يسجل تسوس، و**Get dental chart** يظهره.
+- [ ] خطة فيها خدمة الخلع ومعاها `teeth`: بعد **Record plan work** السنة تبقى `extracted` لوحدها.
+- [ ] العيادات اللي عملتها قبل كده: لو الدكتور بيرد عليه `FORBIDDEN`، صاحب العيادة يعلّم له على `dentalChart.view` و`dentalChart.update` من **Roles > Update role**.
+
 ## 8. قنوات الإشعارات
 
 من فولدر **Platform notifications (super admin)** في Postman:
@@ -197,6 +205,7 @@ npm run start:dev
 - [ ] الـ API والـ dashboard والموقع على نفس الدومين الأساسي، زي `api.example.com` و`app.example.com`، وكلهم HTTPS.
 - [ ] نسخة احتياطية يومية لقاعدة البيانات، **ومتشفرة**: فيها التاريخ المرضي وأرقام المرضى.
 - [ ] `PATIENT_FILES_KEY` جديد للسيرفر، ونسخة منه محفوظة بعيد عنه.
+- [ ] دكتور أسنان يراجع حالات الأسنان وقواعدها في `src/dental/chart.ts`، **قبل أول عيادة أسنان حقيقية**.
 - [ ] محامي يراجع نص الموافقة وطريقة حفظ بيانات المرضى حسب القانون المصري لحماية البيانات، **قبل أول مريض حقيقي**.
 - [ ] محاسب يراجع الفواتير والضرايب، **قبل أول عيادة حقيقية**. الفاتورة اللي بتطلع مش إيصال ضريبي إلكتروني.
 - [ ] لو فيه Nginx: `client_max_body_size 21m;` عشان الأشعة تترفع، والـ access log يتكتب بـ `$uri` بدل `$request`، عشان اسم المريض اللي في البحث ما يتسجلش.

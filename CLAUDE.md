@@ -224,6 +224,17 @@ Design and reasons: `docs/auth-design.md`.
 - Nothing checks that medicines fit together or the patient's allergies: that is the doctor's work. Never let a screen or a text suggest otherwise.
 - A reminder of a medicine is push only, for the accounts that turned it on, without the name of the medicine (owner's decision).
 
+## Dental chart
+
+`src/dental`. What is true of each tooth now, and what was before. For specializations with `module_key` `dental` only. It depends on `treatment-plans`, `visits` and `services`, and nothing depends on it: it gives `PlanStepsService` what it knows of teeth when it starts.
+
+- `chart.ts` holds the kinds, the surfaces and every rule of what can be true of a tooth, without the database. They are general knowledge until a dentist has reviewed them: change them there and nowhere else. A kind that is in use is never renamed.
+- A record is never edited or deleted once its visit is closed. A later visit closes it: `replaced` by the server, `resolved` or `mistake` by the doctor. What is true now is the open ones.
+- Every change goes through `DentalChartService.rebuild`, which undoes what the visit did and does it again, so taking something back also reopens what it had closed. What the doctor wrote and what a plan did are two parts: each is sent without the other.
+- Two open visits never write on the same tooth (`TOOTH_BUSY`).
+- `dental_service_effects` says what a service does to the tooth, apart from the core table of services. It changes the chart with the last session of a step.
+- The website shows the numbers of the teeth in a plan and never the chart (owner's decision): it may show a diagnosis the doctor hid.
+
 ## Payments
 
 `src/payments`. What the patient was asked for (invoices) and the money that moved (entries). It depends on `visits`, `treatment-plans` and `patients`, never the reverse. Every amount is in piasters.

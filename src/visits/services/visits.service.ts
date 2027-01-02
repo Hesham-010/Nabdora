@@ -165,6 +165,7 @@ export class VisitsService {
           visit.mainClinicId,
           visit.patientId,
           text.followUpOfId,
+          manager,
         );
       }
       if (
@@ -202,7 +203,12 @@ export class VisitsService {
     return this.whole(await this.find(user, id));
   }
 
-  // For the treatment plans module.
+  // For the treatment plans and the dental modules.
+
+  /** The caller checks who may see the patient. */
+  findAll(mainClinicId: string, ids: string[]): Promise<Visit[]> {
+    return this.visits.findAll(mainClinicId, ids);
+  }
 
   /** A change by the doctor of the visit, while the patient is with them. */
   async writeOpen(
@@ -351,8 +357,9 @@ export class VisitsService {
     mainClinicId: string,
     patientId: string,
     id: string,
+    manager?: EntityManager,
   ): Promise<void> {
-    const visit = await this.visits.findIn(mainClinicId, id);
+    const visit = await this.visits.findIn(mainClinicId, id, manager);
     if (visit?.patientId !== patientId || !visit.startedAt) {
       throw new AppException(HttpStatus.NOT_FOUND, 'NOT_FOUND');
     }
@@ -404,6 +411,7 @@ export class VisitsService {
     const offered = await this.services.findAll(
       visit.mainClinicId,
       wanted.map(({ serviceId }) => serviceId),
+      manager,
     );
     const lines = [];
     for (const { serviceId, quantity, price } of wanted) {
@@ -415,6 +423,7 @@ export class VisitsService {
           visit.mainClinicId,
           visit.clinicSpecializationId,
           serviceId,
+          { manager },
         );
       }
       const service = offered.find(({ id }) => id === serviceId)!;

@@ -78,7 +78,12 @@ export type NewMedication = Pick<PlanMedication, 'name'> &
   > & { days?: number | null };
 
 export type StepData = Pick<PlanStep, 'serviceId' | 'quantity'> &
-  Partial<Pick<PlanStep, 'price' | 'position' | 'phase' | 'gapDays' | 'note'>>;
+  Partial<
+    Pick<
+      PlanStep,
+      'price' | 'position' | 'phase' | 'gapDays' | 'teeth' | 'surfaces' | 'note'
+    >
+  >;
 
 export interface PlanDetails extends RecordDetails<TreatmentPlan>, PlanParts {
   status: PlanStatus;
@@ -311,6 +316,7 @@ export class TreatmentPlansService {
   }
 
   async addSteps(user: AuthUser, id: string, steps: StepData[]): Promise<void> {
+    await this.steps.checkTeeth(await this.find(user, id), steps);
     await this.write(
       user,
       id,
@@ -323,7 +329,7 @@ export class TreatmentPlansService {
           rows.push({
             ...step,
             position: step.position ?? last + 1 + index,
-            ...(await this.offerOf(plan, step)),
+            ...(await this.offerOf(manager, plan, step)),
             planId: id,
             clinicId: plan.mainClinicId,
           });
@@ -342,6 +348,18 @@ export class TreatmentPlansService {
     stepId: string,
     changes: Partial<StepData>,
   ): Promise<void> {
+    const { serviceId, teeth, surfaces } = changes;
+    if (serviceId ?? teeth ?? surfaces) {
+      const found = await this.find(user, id);
+      const old = pick((await this.plans.partsOf([found])).steps, stepId);
+      await this.steps.checkTeeth(found, [
+        {
+          serviceId: serviceId ?? old.serviceId,
+          teeth: teeth ?? old.teeth,
+          surfaces: surfaces ?? old.surfaces,
+        },
+      ]);
+    }
     await this.write(user, id, ['steps'], async ({ manager, plan, parts }) => {
       const step = offered(parts.steps, stepId);
       const isPriced =
@@ -349,7 +367,7 @@ export class TreatmentPlansService {
       await this.plans.updateSteps(manager, [step], {
         ...changes,
         ...(isPriced &&
-          (await this.offerOf(plan, {
+          (await this.offerOf(manager, plan, {
             serviceId: changes.serviceId ?? step.serviceId,
             price: changes.price,
           }))),
@@ -619,6 +637,7 @@ export class TreatmentPlansService {
 
   /** The names and the price of a step. Only a fixed price is known before the doctor writes one. */
   private async offerOf(
+    manager: EntityManager,
     { mainClinicId, clinicSpecializationId }: TreatmentPlan,
     { serviceId, price }: Pick<StepData, 'serviceId' | 'price'>,
   ): Promise<Pick<PlanStep, 'nameAr' | 'nameEn' | 'price'>> {
@@ -626,8 +645,13 @@ export class TreatmentPlansService {
       mainClinicId,
       clinicSpecializationId,
       serviceId,
+      { manager },
     );
-    const [service] = await this.services.findAll(mainClinicId, [serviceId]);
+    const [service] = await this.services.findAll(
+      mainClinicId,
+      [serviceId],
+      manager,
+    );
     const { nameAr, nameEn } = service;
     if (service.priceType !== 'fixed') {
       return { nameAr, nameEn, price: price ?? null };

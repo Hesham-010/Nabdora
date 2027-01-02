@@ -9,6 +9,7 @@ import {
   IsInt,
   IsMilitaryTime,
   IsOptional,
+  IsString,
   IsUUID,
   Max,
   Min,
@@ -199,6 +200,23 @@ class StepTextDto {
   @Min(1)
   @Max(730)
   gapDays?: number | null;
+
+  /** FDI numbers, in a dental specialization only, as are the surfaces. */
+  @IfSent()
+  @IsArray()
+  @ArrayMaxSize(16)
+  @ArrayUnique()
+  @IsInt({ each: true })
+  @Min(11, { each: true })
+  @Max(85, { each: true })
+  teeth?: number[];
+
+  @IfSent()
+  @IsArray()
+  @ArrayMaxSize(5)
+  @ArrayUnique()
+  @IsString({ each: true })
+  surfaces?: string[];
 
   /** The patient sees it. */
   @IsOptional()
@@ -411,6 +429,8 @@ export const toPlanResponse = ({ staff, money, ...details }: WholePlan) => {
         ...(money && { invoiced: money.counts.get(step.id) ?? 0 }),
         price: step.price,
         gapDays: step.gapDays,
+        teeth: step.teeth,
+        surfaces: step.surfaces,
         note: step.note,
         acceptedAt: step.acceptedAt,
         acceptedBy: toStaffName(staff.get(step.acceptedBy)),

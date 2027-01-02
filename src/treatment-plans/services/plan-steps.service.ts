@@ -7,6 +7,8 @@ import {
   type VisitDetails,
   VisitsService,
 } from '../../visits/services/visits.service.js';
+import type { Patient } from '../../patients/patient.entities.js';
+import type { Visit } from '../../visits/visit.entities.js';
 import type { PlanStep, TreatmentPlan } from '../treatment-plan.entities.js';
 import {
   type PlanParts,
@@ -32,6 +34,28 @@ export interface StepInvoices {
   listOf(steps: PlanStep[]): Promise<PlanInvoice[]>;
 }
 
+/** Where a step is done. */
+export type StepPlace = Pick<PlanStep, 'serviceId' | 'teeth' | 'surfaces'>;
+
+/** What the dental module knows of steps. */
+export interface StepTeeth {
+  /** Throws when the step does not fit the teeth, or has teeth outside dentistry. */
+  check(plan: TreatmentPlan, steps: StepPlace[]): Promise<void>;
+  /** The steps this visit finished, in place of those it said before. */
+  apply(
+    manager: EntityManager,
+    visit: Visit,
+    patient: Patient,
+    finished: PlanStep[],
+  ): Promise<void>;
+}
+
+/** A step with teeth that is not done yet. */
+export interface PlannedStep {
+  step: PlanStep;
+  plan: TreatmentPlan;
+}
+
 /** An accepted step, for its invoice. */
 export interface StepToBill {
   step: PlanStep;
@@ -49,6 +73,7 @@ const sum = (rows: { quantity: number }[]) =>
 @Injectable()
 export class PlanStepsService {
   private invoices: StepInvoices;
+  private teeth: StepTeeth;
 
   constructor(
     private readonly plans: TreatmentPlansRepository,
@@ -59,6 +84,42 @@ export class PlanStepsService {
   /** The payments module depends on this one, so it gives this when it starts. */
   useInvoices(invoices: StepInvoices): void {
     this.invoices = invoices;
+  }
+
+  /** As `useInvoices()`, for the dental module. */
+  useTeeth(teeth: StepTeeth): void {
+    this.teeth = teeth;
+  }
+
+  async checkTeeth(
+    plan: TreatmentPlan,
+    steps: (Pick<StepPlace, 'serviceId'> & Partial<StepPlace>)[],
+  ): Promise<void> {
+    await this.teeth.check(
+      plan,
+      steps.map(({ serviceId, teeth = [], surfaces = [] }) => ({
+        serviceId,
+        teeth,
+        surfaces,
+      })),
+    );
+  }
+
+  /** What is left to do of every plan that is not closed. The caller checks who may see the patient. */
+  async plannedFor(patient: Patient): Promise<PlannedStep[]> {
+    const plans = await this.plans.findOpen(patient);
+    const { steps, work } = await this.plans.partsOf(plans);
+    return steps
+      .filter(
+        ({ id, teeth, quantity, cancelledAt }) =>
+          teeth.length > 0 &&
+          !cancelledAt &&
+          quantity > sum(work.filter(({ stepId }) => stepId === id)),
+      )
+      .map((step) => ({
+        step,
+        plan: plans.find(({ id }) => id === step.planId)!,
+      }));
   }
 
   async invoicedOf(
@@ -125,6 +186,7 @@ export class PlanStepsService {
         );
         const work = await this.plans.workOf(steps, manager);
         const lines = [];
+        const finished: PlanStep[] = [];
         for (const { stepId, quantity } of wanted) {
           const step = steps.find(({ id }) => id === stepId);
           const plan = plans.find(({ id }) => id === step?.planId);
@@ -150,6 +212,7 @@ export class PlanStepsService {
             throw new AppException(HttpStatus.CONFLICT, 'STEP_DONE');
           }
           if (quantity > 0) {
+            if (before + quantity === step.quantity) finished.push(step);
             const { serviceId, nameAr, nameEn, price } = step;
             lines.push({ serviceId, nameAr, nameEn, price, quantity, stepId });
           }
@@ -164,6 +227,7 @@ export class PlanStepsService {
           })),
         );
         await this.visits.replaceStepServices(manager, visit, lines);
+        await this.teeth.apply(manager, visit, patient, finished);
         await this.patients.log(manager, user, patient, {
           action: 'visitUpdated',
           fields: ['planWork'],

@@ -75,6 +75,7 @@ const toMyPlan = (details: MyPlan, lang: Lang) => {
         done,
         price: step.price,
         gapDays: step.gapDays,
+        teeth: step.teeth,
         note: step.note,
       };
     }),

@@ -4640,7 +4640,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": [\n    {\n      \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n      \"status\": \"active\",\n      \"title\": \"علاج آلام الظهر\",\n      \"goal\": \"حركة من غير ألم خلال شهرين\",\n      \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n      \"clinic\": {\n        \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n        \"name\": \"عيادة\"\n      },\n      \"place\": {\n        \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n        \"name\": \"عيادة\"\n      },\n      \"doctor\": {\n        \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n        \"name\": \"أحمد سامي\"\n      },\n      \"specialization\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"today\": [\n        {\n          \"medicationId\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n          \"times\": [\n            \"09:00\",\n            \"21:00\"\n          ]\n        }\n      ],\n      \"medications\": [\n        {\n          \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n          \"name\": \"اسم الدواء 500 مجم\",\n          \"dosage\": \"قرص واحد\",\n          \"times\": [\n            \"09:00\",\n            \"21:00\"\n          ],\n          \"weekdays\": null,\n          \"asNeeded\": false,\n          \"food\": \"after\",\n          \"route\": \"oral\",\n          \"instructions\": \"مع كوب ماء كامل.\",\n          \"startsOn\": \"2027-01-02\",\n          \"endsOn\": \"2027-01-08\",\n          \"stoppedAt\": null\n        }\n      ],\n      \"steps\": [\n        {\n          \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n          \"status\": \"accepted\",\n          \"phase\": 1,\n          \"name\": \"جلسة علاج طبيعي\",\n          \"quantity\": 10,\n          \"done\": 1,\n          \"price\": 30000,\n          \"gapDays\": 3,\n          \"note\": null\n        }\n      ],\n      \"hasReminders\": true,\n      \"presentedAt\": \"2027-01-02T18:52:15.181Z\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 20,\n    \"total\": 1\n  }\n}"
+                  "body": "{\n  \"data\": [\n    {\n      \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n      \"status\": \"active\",\n      \"title\": \"علاج آلام الظهر\",\n      \"goal\": \"حركة من غير ألم خلال شهرين\",\n      \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n      \"clinic\": {\n        \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n        \"name\": \"عيادة\"\n      },\n      \"place\": {\n        \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n        \"name\": \"عيادة\"\n      },\n      \"doctor\": {\n        \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n        \"name\": \"أحمد سامي\"\n      },\n      \"specialization\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"today\": [\n        {\n          \"medicationId\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n          \"times\": [\n            \"09:00\",\n            \"21:00\"\n          ]\n        }\n      ],\n      \"medications\": [\n        {\n          \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n          \"name\": \"اسم الدواء 500 مجم\",\n          \"dosage\": \"قرص واحد\",\n          \"times\": [\n            \"09:00\",\n            \"21:00\"\n          ],\n          \"weekdays\": null,\n          \"asNeeded\": false,\n          \"food\": \"after\",\n          \"route\": \"oral\",\n          \"instructions\": \"مع كوب ماء كامل.\",\n          \"startsOn\": \"2027-01-02\",\n          \"endsOn\": \"2027-01-08\",\n          \"stoppedAt\": null\n        }\n      ],\n      \"steps\": [\n        {\n          \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n          \"status\": \"accepted\",\n          \"phase\": 1,\n          \"name\": \"جلسة علاج طبيعي\",\n          \"quantity\": 10,\n          \"done\": 1,\n          \"price\": 30000,\n          \"gapDays\": 3,\n          \"teeth\": [],\n          \"note\": null\n        }\n      ],\n      \"hasReminders\": true,\n      \"presentedAt\": \"2027-01-02T18:52:15.181Z\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 20,\n    \"total\": 1\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -28784,7 +28784,7 @@
                     }
                   ]
                 },
-                "description": "اللي اتعمل في الزيارة من خطط المريض في نفس التخصص. كل مرة ابعت القايمة كلها، والفاضية تمسحها. الخدمة بسعر الخطة بتنزل في `services` لوحدها ومعاها `stepId`. لدكتور الزيارة بس، لحد ما يقفلها، حتى لو الخطة لدكتور تاني. الصلاحية: `visits.update`.\n\n- `stepId`: مطلوب، خطوة المريض وافق عليها.\n- `quantity`: اللي خلص منها، من 0 إلى 100. البداية 1. `0` يعني اشتغل فيها وما خلصتش، زي شد التقويم، ومعاها `note` إجباري.\n- `note`: لحد 1000 حرف، للموظفين بس.\n\nأخطاء: 409 `STEP_DONE` لو أكتر من اللي المريض وافق عليه، 409 `STEP_NOT_ACCEPTED`، 409 `PLAN_CLOSED`، 403 `NOT_YOUR_VISIT`، 409 `VISIT_CLOSED`، 404 `NOT_FOUND`."
+                "description": "اللي اتعمل في الزيارة من خطط المريض في نفس التخصص. كل مرة ابعت القايمة كلها، والفاضية تمسحها. الخدمة بسعر الخطة بتنزل في `services` لوحدها ومعاها `stepId`. وفي الأسنان الخريطة بتتحدث لوحدها مع آخر مرة من الخطوة، وترجع لو شلتها. لدكتور الزيارة بس، لحد ما يقفلها، حتى لو الخطة لدكتور تاني. الصلاحية: `visits.update`.\n\n- `stepId`: مطلوب، خطوة المريض وافق عليها.\n- `quantity`: اللي خلص منها، من 0 إلى 100. البداية 1. `0` يعني اشتغل فيها وما خلصتش، زي شد التقويم، ومعاها `note` إجباري.\n- `note`: لحد 1000 حرف، للموظفين بس.\n\nأخطاء: 409 `STEP_DONE` لو أكتر من اللي المريض وافق عليه، 409 `STEP_NOT_ACCEPTED`، 409 `PLAN_CLOSED`، 403 `NOT_YOUR_VISIT`، 409 `VISIT_CLOSED`، 404 `NOT_FOUND`، ومعاهم أخطاء السنة اللي في Record teeth، زي 409 `TOOTH_ABSENT`."
               },
               "response": [
                 {
@@ -30549,7 +30549,7 @@
                     }
                   ]
                 },
-                "description": "خدمات هتتعمل في العيادة، لحد 50 في المرة. لدكتور الخطة بس، مهما كانت صلاحيات غيره. الصلاحية: `treatmentPlans.update`.\n\n- `serviceId`: مطلوب، خدمة شغالة من نفس التخصص. الاسم والسعر بيتنسخوا وقتها.\n- `quantity`: عدد المرات، من 1 إلى 100، زي 12 جلسة. البداية 1.\n- `price`: سعر الواحدة بالقرش، للخدمة اللي سعرها مش ثابت. من غيره يتحدد في الفاتورة.\n- `phase`: المرحلة، من 1 إلى 20. `position`: الترتيب جواها.\n- `gapDays`: أيام الانتظار قبل كل مرة، من 1 إلى 730.\n- `note`: لحد 500 حرف، والمريض يشوفها.\n\nأخطاء: 409 `SERVICE_NOT_AVAILABLE`، 409 `PRICE_IS_FIXED`، 403 `NOT_YOUR_PLAN` لأي حد غير دكتور الخطة، 409 `PLAN_CLOSED` لو الخطة مقفولة، 409 `PLAN_TOO_LONG`، 404 `NOT_FOUND` لو الخطة مش موجودة، أو الحساب ده ما يشوفش ملف المريض."
+                "description": "خدمات هتتعمل في العيادة، لحد 50 في المرة. لدكتور الخطة بس، مهما كانت صلاحيات غيره. الصلاحية: `treatmentPlans.update`.\n\n- `serviceId`: مطلوب، خدمة شغالة من نفس التخصص. الاسم والسعر بيتنسخوا وقتها.\n- `quantity`: عدد المرات، من 1 إلى 100، زي 12 جلسة. البداية 1.\n- `price`: سعر الواحدة بالقرش، للخدمة اللي سعرها مش ثابت. من غيره يتحدد في الفاتورة.\n- `phase`: المرحلة، من 1 إلى 20. `position`: الترتيب جواها.\n- `gapDays`: أيام الانتظار قبل كل مرة، من 1 إلى 730.\n- `teeth`، `surfaces`: لتخصص الأسنان بس، زي `[16]` و`[\"mesial\"]`. سنة واحدة، أو كل أسنان الكوبري. مطلوبة لو الخدمة بتغير السنة (Set dental effect).\n- `note`: لحد 500 حرف، والمريض يشوفها.\n\nأخطاء: 409 `SERVICE_NOT_AVAILABLE`، 409 `TOOTH_REQUIRED`، 400 `TOOTH_INVALID`، 409 `NOT_DENTAL`، 409 `PRICE_IS_FIXED`، 403 `NOT_YOUR_PLAN` لأي حد غير دكتور الخطة، 409 `PLAN_CLOSED` لو الخطة مقفولة، 409 `PLAN_TOO_LONG`، 404 `NOT_FOUND` لو الخطة مش موجودة، أو الحساب ده ما يشوفش ملف المريض."
               },
               "response": [
                 {
@@ -30606,7 +30606,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"draft\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 12,\n      \"done\": 0\n    },\n    \"presentedAt\": null,\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 4,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": null,\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": null,\n        \"stopReason\": null\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"offered\",\n        \"position\": 0,\n        \"phase\": null,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 12,\n        \"done\": 0,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"note\": null,\n        \"acceptedAt\": null,\n        \"acceptedBy\": null,\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": []\n      }\n    ],\n    \"agreed\": {\n      \"total\": 0,\n      \"done\": 0,\n      \"hasUnpriced\": false\n    },\n    \"updatedAt\": \"2027-01-02T18:52:14.818Z\"\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"draft\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 12,\n      \"done\": 0\n    },\n    \"presentedAt\": null,\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 4,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": null,\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": null,\n        \"stopReason\": null\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"offered\",\n        \"position\": 0,\n        \"phase\": null,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 12,\n        \"done\": 0,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"teeth\": [],\n        \"surfaces\": [],\n        \"note\": null,\n        \"acceptedAt\": null,\n        \"acceptedBy\": null,\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": []\n      }\n    ],\n    \"agreed\": {\n      \"total\": 0,\n      \"done\": 0,\n      \"hasUnpriced\": false\n    },\n    \"updatedAt\": \"2027-01-02T18:52:14.818Z\"\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -30867,7 +30867,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"active\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 10,\n      \"done\": 0\n    },\n    \"presentedAt\": \"2027-01-02T18:52:15.181Z\",\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 10,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": null,\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": null,\n        \"stopReason\": null\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"offered\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 0,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"note\": null,\n        \"acceptedAt\": null,\n        \"acceptedBy\": null,\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": []\n      }\n    ],\n    \"agreed\": {\n      \"total\": 0,\n      \"done\": 0,\n      \"hasUnpriced\": false\n    },\n    \"updatedAt\": \"2027-01-02T18:52:15.181Z\"\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"active\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 10,\n      \"done\": 0\n    },\n    \"presentedAt\": \"2027-01-02T18:52:15.181Z\",\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 10,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": null,\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": null,\n        \"stopReason\": null\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"offered\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 0,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"teeth\": [],\n        \"surfaces\": [],\n        \"note\": null,\n        \"acceptedAt\": null,\n        \"acceptedBy\": null,\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": []\n      }\n    ],\n    \"agreed\": {\n      \"total\": 0,\n      \"done\": 0,\n      \"hasUnpriced\": false\n    },\n    \"updatedAt\": \"2027-01-02T18:52:15.181Z\"\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -31100,7 +31100,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"active\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 10,\n      \"done\": 0\n    },\n    \"presentedAt\": \"2027-01-02T18:52:15.181Z\",\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 11,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": null,\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": null,\n        \"stopReason\": null\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"accepted\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 0,\n        \"invoiced\": 0,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"note\": null,\n        \"acceptedAt\": \"2027-01-02T18:52:15.257Z\",\n        \"acceptedBy\": {\n          \"id\": \"2d502853-7ae3-477b-ab02-7480660305af\",\n          \"nameAr\": \"مالك\",\n          \"nameEn\": null\n        },\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": []\n      }\n    ],\n    \"agreed\": {\n      \"total\": 300000,\n      \"done\": 0,\n      \"hasUnpriced\": false\n    },\n    \"invoices\": [],\n    \"updatedAt\": \"2027-01-02T18:52:15.259Z\"\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"active\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 10,\n      \"done\": 0\n    },\n    \"presentedAt\": \"2027-01-02T18:52:15.181Z\",\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 11,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": null,\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": null,\n        \"stopReason\": null\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"accepted\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 0,\n        \"invoiced\": 0,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"teeth\": [],\n        \"surfaces\": [],\n        \"note\": null,\n        \"acceptedAt\": \"2027-01-02T18:52:15.257Z\",\n        \"acceptedBy\": {\n          \"id\": \"2d502853-7ae3-477b-ab02-7480660305af\",\n          \"nameAr\": \"مالك\",\n          \"nameEn\": null\n        },\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": []\n      }\n    ],\n    \"agreed\": {\n      \"total\": 300000,\n      \"done\": 0,\n      \"hasUnpriced\": false\n    },\n    \"invoices\": [],\n    \"updatedAt\": \"2027-01-02T18:52:15.259Z\"\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -31868,7 +31868,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"active\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 10,\n      \"done\": 1\n    },\n    \"presentedAt\": \"2027-01-02T18:52:15.181Z\",\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 11,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": null,\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": null,\n        \"stopReason\": null\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"accepted\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 1,\n        \"invoiced\": 3,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"note\": null,\n        \"acceptedAt\": \"2027-01-02T18:52:15.257Z\",\n        \"acceptedBy\": {\n          \"id\": \"2d502853-7ae3-477b-ab02-7480660305af\",\n          \"nameAr\": \"مالك\",\n          \"nameEn\": null\n        },\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": [\n          {\n            \"visitId\": \"4b2cd846-b18a-4e1f-9b33-d742d7f832d7\",\n            \"quantity\": 1,\n            \"note\": \"تحسن في الحركة\",\n            \"createdAt\": \"2027-01-02T18:52:15.462Z\"\n          }\n        ]\n      }\n    ],\n    \"agreed\": {\n      \"total\": 300000,\n      \"done\": 30000,\n      \"hasUnpriced\": false\n    },\n    \"invoices\": [\n      {\n        \"id\": \"72e1da90-cfb4-4c5d-8ac7-beac42c33b98\",\n        \"number\": 1,\n        \"total\": 90000,\n        \"paid\": 40000,\n        \"discount\": 0,\n        \"due\": 50000\n      }\n    ],\n    \"updatedAt\": \"2027-01-02T18:52:15.259Z\"\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"active\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 10,\n      \"done\": 1\n    },\n    \"presentedAt\": \"2027-01-02T18:52:15.181Z\",\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 11,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": null,\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": null,\n        \"stopReason\": null\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"accepted\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 1,\n        \"invoiced\": 3,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"teeth\": [],\n        \"surfaces\": [],\n        \"note\": null,\n        \"acceptedAt\": \"2027-01-02T18:52:15.257Z\",\n        \"acceptedBy\": {\n          \"id\": \"2d502853-7ae3-477b-ab02-7480660305af\",\n          \"nameAr\": \"مالك\",\n          \"nameEn\": null\n        },\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": [\n          {\n            \"visitId\": \"4b2cd846-b18a-4e1f-9b33-d742d7f832d7\",\n            \"quantity\": 1,\n            \"note\": \"تحسن في الحركة\",\n            \"createdAt\": \"2027-01-02T18:52:15.462Z\"\n          }\n        ]\n      }\n    ],\n    \"agreed\": {\n      \"total\": 300000,\n      \"done\": 30000,\n      \"hasUnpriced\": false\n    },\n    \"invoices\": [\n      {\n        \"id\": \"72e1da90-cfb4-4c5d-8ac7-beac42c33b98\",\n        \"number\": 1,\n        \"total\": 90000,\n        \"paid\": 40000,\n        \"discount\": 0,\n        \"due\": 50000\n      }\n    ],\n    \"updatedAt\": \"2027-01-02T18:52:15.259Z\"\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -32337,7 +32337,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"draft\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 10,\n      \"done\": 0\n    },\n    \"presentedAt\": null,\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 5,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": null,\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": null,\n        \"stopReason\": null\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"offered\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 0,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"note\": null,\n        \"acceptedAt\": null,\n        \"acceptedBy\": null,\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": []\n      }\n    ],\n    \"agreed\": {\n      \"total\": 0,\n      \"done\": 0,\n      \"hasUnpriced\": false\n    },\n    \"updatedAt\": \"2027-01-02T18:52:14.889Z\"\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"draft\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 10,\n      \"done\": 0\n    },\n    \"presentedAt\": null,\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 5,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": null,\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": null,\n        \"stopReason\": null\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"offered\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 0,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"teeth\": [],\n        \"surfaces\": [],\n        \"note\": null,\n        \"acceptedAt\": null,\n        \"acceptedBy\": null,\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": []\n      }\n    ],\n    \"agreed\": {\n      \"total\": 0,\n      \"done\": 0,\n      \"hasUnpriced\": false\n    },\n    \"updatedAt\": \"2027-01-02T18:52:14.889Z\"\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -32613,7 +32613,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"draft\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 10,\n      \"done\": 0\n    },\n    \"presentedAt\": null,\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 7,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": null,\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": null,\n        \"stopReason\": null\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"offered\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 0,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"note\": null,\n        \"acceptedAt\": null,\n        \"acceptedBy\": null,\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": []\n      }\n    ],\n    \"agreed\": {\n      \"total\": 0,\n      \"done\": 0,\n      \"hasUnpriced\": false\n    },\n    \"updatedAt\": \"2027-01-02T18:52:15.030Z\"\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"draft\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 10,\n      \"done\": 0\n    },\n    \"presentedAt\": null,\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 7,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": null,\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": null,\n        \"stopReason\": null\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"offered\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 0,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"teeth\": [],\n        \"surfaces\": [],\n        \"note\": null,\n        \"acceptedAt\": null,\n        \"acceptedBy\": null,\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": []\n      }\n    ],\n    \"agreed\": {\n      \"total\": 0,\n      \"done\": 0,\n      \"hasUnpriced\": false\n    },\n    \"updatedAt\": \"2027-01-02T18:52:15.030Z\"\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -32878,7 +32878,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"finished\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 0,\n      \"done\": 0\n    },\n    \"presentedAt\": \"2027-01-02T18:52:15.181Z\",\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 13,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": \"2027-01-02T18:52:16.033Z\",\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"stopReason\": \"تغيير الجرعة\"\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"cancelled\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 1,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"note\": null,\n        \"acceptedAt\": \"2027-01-02T18:52:15.257Z\",\n        \"acceptedBy\": {\n          \"id\": \"2d502853-7ae3-477b-ab02-7480660305af\",\n          \"nameAr\": \"مالك\",\n          \"nameEn\": null\n        },\n        \"cancelledAt\": \"2027-01-02T18:52:16.134Z\",\n        \"cancelledBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"cancelReason\": \"المريض تحسن\",\n        \"work\": [\n          {\n            \"visitId\": \"4b2cd846-b18a-4e1f-9b33-d742d7f832d7\",\n            \"quantity\": 1,\n            \"note\": \"تحسن في الحركة\",\n            \"createdAt\": \"2027-01-02T18:52:15.462Z\"\n          }\n        ]\n      }\n    ],\n    \"agreed\": {\n      \"total\": 30000,\n      \"done\": 30000,\n      \"hasUnpriced\": false\n    },\n    \"updatedAt\": \"2027-01-02T18:52:16.135Z\"\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"finished\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 0,\n      \"done\": 0\n    },\n    \"presentedAt\": \"2027-01-02T18:52:15.181Z\",\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 13,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": \"2027-01-02T18:52:16.033Z\",\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"stopReason\": \"تغيير الجرعة\"\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"cancelled\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 1,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"teeth\": [],\n        \"surfaces\": [],\n        \"note\": null,\n        \"acceptedAt\": \"2027-01-02T18:52:15.257Z\",\n        \"acceptedBy\": {\n          \"id\": \"2d502853-7ae3-477b-ab02-7480660305af\",\n          \"nameAr\": \"مالك\",\n          \"nameEn\": null\n        },\n        \"cancelledAt\": \"2027-01-02T18:52:16.134Z\",\n        \"cancelledBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"cancelReason\": \"المريض تحسن\",\n        \"work\": [\n          {\n            \"visitId\": \"4b2cd846-b18a-4e1f-9b33-d742d7f832d7\",\n            \"quantity\": 1,\n            \"note\": \"تحسن في الحركة\",\n            \"createdAt\": \"2027-01-02T18:52:15.462Z\"\n          }\n        ]\n      }\n    ],\n    \"agreed\": {\n      \"total\": 30000,\n      \"done\": 30000,\n      \"hasUnpriced\": false\n    },\n    \"updatedAt\": \"2027-01-02T18:52:16.135Z\"\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -33185,7 +33185,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"active\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 10,\n      \"done\": 1\n    },\n    \"presentedAt\": \"2027-01-02T18:52:15.181Z\",\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 12,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": \"2027-01-02T18:52:16.033Z\",\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"stopReason\": \"تغيير الجرعة\"\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"accepted\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 1,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"note\": null,\n        \"acceptedAt\": \"2027-01-02T18:52:15.257Z\",\n        \"acceptedBy\": {\n          \"id\": \"2d502853-7ae3-477b-ab02-7480660305af\",\n          \"nameAr\": \"مالك\",\n          \"nameEn\": null\n        },\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": [\n          {\n            \"visitId\": \"4b2cd846-b18a-4e1f-9b33-d742d7f832d7\",\n            \"quantity\": 1,\n            \"note\": \"تحسن في الحركة\",\n            \"createdAt\": \"2027-01-02T18:52:15.462Z\"\n          }\n        ]\n      }\n    ],\n    \"agreed\": {\n      \"total\": 300000,\n      \"done\": 30000,\n      \"hasUnpriced\": false\n    },\n    \"updatedAt\": \"2027-01-02T18:52:16.035Z\"\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"active\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 10,\n      \"done\": 1\n    },\n    \"presentedAt\": \"2027-01-02T18:52:15.181Z\",\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 12,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": \"2027-01-02T18:52:16.033Z\",\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"stopReason\": \"تغيير الجرعة\"\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"accepted\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 1,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"teeth\": [],\n        \"surfaces\": [],\n        \"note\": null,\n        \"acceptedAt\": \"2027-01-02T18:52:15.257Z\",\n        \"acceptedBy\": {\n          \"id\": \"2d502853-7ae3-477b-ab02-7480660305af\",\n          \"nameAr\": \"مالك\",\n          \"nameEn\": null\n        },\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": [\n          {\n            \"visitId\": \"4b2cd846-b18a-4e1f-9b33-d742d7f832d7\",\n            \"quantity\": 1,\n            \"note\": \"تحسن في الحركة\",\n            \"createdAt\": \"2027-01-02T18:52:15.462Z\"\n          }\n        ]\n      }\n    ],\n    \"agreed\": {\n      \"total\": 300000,\n      \"done\": 30000,\n      \"hasUnpriced\": false\n    },\n    \"updatedAt\": \"2027-01-02T18:52:16.035Z\"\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -33464,7 +33464,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"draft\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 10,\n      \"done\": 0\n    },\n    \"presentedAt\": null,\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 9,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": null,\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": null,\n        \"stopReason\": null\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"offered\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 0,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"note\": null,\n        \"acceptedAt\": null,\n        \"acceptedBy\": null,\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": []\n      }\n    ],\n    \"agreed\": {\n      \"total\": 0,\n      \"done\": 0,\n      \"hasUnpriced\": false\n    },\n    \"updatedAt\": \"2027-01-02T18:52:15.100Z\"\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"draft\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 10,\n      \"done\": 0\n    },\n    \"presentedAt\": null,\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 9,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": null,\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": null,\n        \"stopReason\": null\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"offered\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 0,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"teeth\": [],\n        \"surfaces\": [],\n        \"note\": null,\n        \"acceptedAt\": null,\n        \"acceptedBy\": null,\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": []\n      }\n    ],\n    \"agreed\": {\n      \"total\": 0,\n      \"done\": 0,\n      \"hasUnpriced\": false\n    },\n    \"updatedAt\": \"2027-01-02T18:52:15.100Z\"\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -33689,7 +33689,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"finished\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 0,\n      \"done\": 0\n    },\n    \"presentedAt\": \"2027-01-02T18:52:15.181Z\",\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 14,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": \"2027-01-02T18:52:16.176Z\",\n    \"closedBy\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": \"2027-01-02T18:52:16.033Z\",\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"stopReason\": \"تغيير الجرعة\"\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"cancelled\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 1,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"note\": null,\n        \"acceptedAt\": \"2027-01-02T18:52:15.257Z\",\n        \"acceptedBy\": {\n          \"id\": \"2d502853-7ae3-477b-ab02-7480660305af\",\n          \"nameAr\": \"مالك\",\n          \"nameEn\": null\n        },\n        \"cancelledAt\": \"2027-01-02T18:52:16.134Z\",\n        \"cancelledBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"cancelReason\": \"المريض تحسن\",\n        \"work\": [\n          {\n            \"visitId\": \"4b2cd846-b18a-4e1f-9b33-d742d7f832d7\",\n            \"quantity\": 1,\n            \"note\": \"تحسن في الحركة\",\n            \"createdAt\": \"2027-01-02T18:52:15.462Z\"\n          }\n        ]\n      }\n    ],\n    \"agreed\": {\n      \"total\": 30000,\n      \"done\": 30000,\n      \"hasUnpriced\": false\n    },\n    \"updatedAt\": \"2027-01-02T18:52:16.176Z\"\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"finished\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 0,\n      \"done\": 0\n    },\n    \"presentedAt\": \"2027-01-02T18:52:15.181Z\",\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 14,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": \"2027-01-02T18:52:16.176Z\",\n    \"closedBy\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": \"2027-01-02T18:52:16.033Z\",\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"stopReason\": \"تغيير الجرعة\"\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"cancelled\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 1,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"teeth\": [],\n        \"surfaces\": [],\n        \"note\": null,\n        \"acceptedAt\": \"2027-01-02T18:52:15.257Z\",\n        \"acceptedBy\": {\n          \"id\": \"2d502853-7ae3-477b-ab02-7480660305af\",\n          \"nameAr\": \"مالك\",\n          \"nameEn\": null\n        },\n        \"cancelledAt\": \"2027-01-02T18:52:16.134Z\",\n        \"cancelledBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"cancelReason\": \"المريض تحسن\",\n        \"work\": [\n          {\n            \"visitId\": \"4b2cd846-b18a-4e1f-9b33-d742d7f832d7\",\n            \"quantity\": 1,\n            \"note\": \"تحسن في الحركة\",\n            \"createdAt\": \"2027-01-02T18:52:15.462Z\"\n          }\n        ]\n      }\n    ],\n    \"agreed\": {\n      \"total\": 30000,\n      \"done\": 30000,\n      \"hasUnpriced\": false\n    },\n    \"updatedAt\": \"2027-01-02T18:52:16.176Z\"\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -33922,7 +33922,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"400aee61-2db5-42a5-abd5-176dc40924ff\",\n    \"status\": \"rejected\",\n    \"title\": \"كوبري\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 0,\n    \"progress\": {\n      \"total\": 1,\n      \"done\": 0\n    },\n    \"presentedAt\": \"2027-01-02T18:52:16.338Z\",\n    \"createdAt\": \"2027-01-02T18:52:16.279Z\",\n    \"version\": 4,\n    \"goal\": null,\n    \"instructions\": null,\n    \"internalNotes\": null,\n    \"closedAt\": \"2027-01-02T18:52:16.381Z\",\n    \"closedBy\": {\n      \"id\": \"2d502853-7ae3-477b-ab02-7480660305af\",\n      \"nameAr\": \"مالك\",\n      \"nameEn\": null\n    },\n    \"closeReason\": \"المريض اختار الزرعة\",\n    \"medications\": [],\n    \"steps\": [\n      {\n        \"id\": \"dccc5b40-2ae0-4520-b7b6-7484ad9e9d15\",\n        \"status\": \"offered\",\n        \"position\": 0,\n        \"phase\": null,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 1,\n        \"done\": 0,\n        \"invoiced\": 0,\n        \"price\": 30000,\n        \"gapDays\": null,\n        \"note\": null,\n        \"acceptedAt\": null,\n        \"acceptedBy\": null,\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": []\n      }\n    ],\n    \"agreed\": {\n      \"total\": 0,\n      \"done\": 0,\n      \"hasUnpriced\": false\n    },\n    \"invoices\": [],\n    \"updatedAt\": \"2027-01-02T18:52:16.381Z\"\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"400aee61-2db5-42a5-abd5-176dc40924ff\",\n    \"status\": \"rejected\",\n    \"title\": \"كوبري\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 0,\n    \"progress\": {\n      \"total\": 1,\n      \"done\": 0\n    },\n    \"presentedAt\": \"2027-01-02T18:52:16.338Z\",\n    \"createdAt\": \"2027-01-02T18:52:16.279Z\",\n    \"version\": 4,\n    \"goal\": null,\n    \"instructions\": null,\n    \"internalNotes\": null,\n    \"closedAt\": \"2027-01-02T18:52:16.381Z\",\n    \"closedBy\": {\n      \"id\": \"2d502853-7ae3-477b-ab02-7480660305af\",\n      \"nameAr\": \"مالك\",\n      \"nameEn\": null\n    },\n    \"closeReason\": \"المريض اختار الزرعة\",\n    \"medications\": [],\n    \"steps\": [\n      {\n        \"id\": \"dccc5b40-2ae0-4520-b7b6-7484ad9e9d15\",\n        \"status\": \"offered\",\n        \"position\": 0,\n        \"phase\": null,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 1,\n        \"done\": 0,\n        \"invoiced\": 0,\n        \"price\": 30000,\n        \"gapDays\": null,\n        \"teeth\": [],\n        \"surfaces\": [],\n        \"note\": null,\n        \"acceptedAt\": null,\n        \"acceptedBy\": null,\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": []\n      }\n    ],\n    \"agreed\": {\n      \"total\": 0,\n      \"done\": 0,\n      \"hasUnpriced\": false\n    },\n    \"invoices\": [],\n    \"updatedAt\": \"2027-01-02T18:52:16.381Z\"\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -34194,7 +34194,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"400aee61-2db5-42a5-abd5-176dc40924ff\",\n    \"status\": \"stopped\",\n    \"title\": \"كوبري\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 0,\n    \"progress\": {\n      \"total\": 1,\n      \"done\": 0\n    },\n    \"presentedAt\": \"2027-01-02T18:52:16.338Z\",\n    \"createdAt\": \"2027-01-02T18:52:16.279Z\",\n    \"version\": 6,\n    \"goal\": null,\n    \"instructions\": null,\n    \"internalNotes\": null,\n    \"closedAt\": \"2027-01-02T18:52:16.498Z\",\n    \"closedBy\": {\n      \"id\": \"2d502853-7ae3-477b-ab02-7480660305af\",\n      \"nameAr\": \"مالك\",\n      \"nameEn\": null\n    },\n    \"closeReason\": \"سفر المريض\",\n    \"medications\": [],\n    \"steps\": [\n      {\n        \"id\": \"dccc5b40-2ae0-4520-b7b6-7484ad9e9d15\",\n        \"status\": \"offered\",\n        \"position\": 0,\n        \"phase\": null,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 1,\n        \"done\": 0,\n        \"invoiced\": 0,\n        \"price\": 30000,\n        \"gapDays\": null,\n        \"note\": null,\n        \"acceptedAt\": null,\n        \"acceptedBy\": null,\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": []\n      }\n    ],\n    \"agreed\": {\n      \"total\": 0,\n      \"done\": 0,\n      \"hasUnpriced\": false\n    },\n    \"invoices\": [],\n    \"updatedAt\": \"2027-01-02T18:52:16.498Z\"\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"400aee61-2db5-42a5-abd5-176dc40924ff\",\n    \"status\": \"stopped\",\n    \"title\": \"كوبري\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 0,\n    \"progress\": {\n      \"total\": 1,\n      \"done\": 0\n    },\n    \"presentedAt\": \"2027-01-02T18:52:16.338Z\",\n    \"createdAt\": \"2027-01-02T18:52:16.279Z\",\n    \"version\": 6,\n    \"goal\": null,\n    \"instructions\": null,\n    \"internalNotes\": null,\n    \"closedAt\": \"2027-01-02T18:52:16.498Z\",\n    \"closedBy\": {\n      \"id\": \"2d502853-7ae3-477b-ab02-7480660305af\",\n      \"nameAr\": \"مالك\",\n      \"nameEn\": null\n    },\n    \"closeReason\": \"سفر المريض\",\n    \"medications\": [],\n    \"steps\": [\n      {\n        \"id\": \"dccc5b40-2ae0-4520-b7b6-7484ad9e9d15\",\n        \"status\": \"offered\",\n        \"position\": 0,\n        \"phase\": null,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 1,\n        \"done\": 0,\n        \"invoiced\": 0,\n        \"price\": 30000,\n        \"gapDays\": null,\n        \"teeth\": [],\n        \"surfaces\": [],\n        \"note\": null,\n        \"acceptedAt\": null,\n        \"acceptedBy\": null,\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": []\n      }\n    ],\n    \"agreed\": {\n      \"total\": 0,\n      \"done\": 0,\n      \"hasUnpriced\": false\n    },\n    \"invoices\": [],\n    \"updatedAt\": \"2027-01-02T18:52:16.498Z\"\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -34440,7 +34440,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"400aee61-2db5-42a5-abd5-176dc40924ff\",\n    \"status\": \"offered\",\n    \"title\": \"كوبري\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 0,\n    \"progress\": {\n      \"total\": 1,\n      \"done\": 0\n    },\n    \"presentedAt\": \"2027-01-02T18:52:16.338Z\",\n    \"createdAt\": \"2027-01-02T18:52:16.279Z\",\n    \"version\": 5,\n    \"goal\": null,\n    \"instructions\": null,\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [],\n    \"steps\": [\n      {\n        \"id\": \"dccc5b40-2ae0-4520-b7b6-7484ad9e9d15\",\n        \"status\": \"offered\",\n        \"position\": 0,\n        \"phase\": null,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 1,\n        \"done\": 0,\n        \"invoiced\": 0,\n        \"price\": 30000,\n        \"gapDays\": null,\n        \"note\": null,\n        \"acceptedAt\": null,\n        \"acceptedBy\": null,\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": []\n      }\n    ],\n    \"agreed\": {\n      \"total\": 0,\n      \"done\": 0,\n      \"hasUnpriced\": false\n    },\n    \"invoices\": [],\n    \"updatedAt\": \"2027-01-02T18:52:16.439Z\"\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"400aee61-2db5-42a5-abd5-176dc40924ff\",\n    \"status\": \"offered\",\n    \"title\": \"كوبري\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 0,\n    \"progress\": {\n      \"total\": 1,\n      \"done\": 0\n    },\n    \"presentedAt\": \"2027-01-02T18:52:16.338Z\",\n    \"createdAt\": \"2027-01-02T18:52:16.279Z\",\n    \"version\": 5,\n    \"goal\": null,\n    \"instructions\": null,\n    \"internalNotes\": null,\n    \"closedAt\": null,\n    \"closedBy\": null,\n    \"closeReason\": null,\n    \"medications\": [],\n    \"steps\": [\n      {\n        \"id\": \"dccc5b40-2ae0-4520-b7b6-7484ad9e9d15\",\n        \"status\": \"offered\",\n        \"position\": 0,\n        \"phase\": null,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 1,\n        \"done\": 0,\n        \"invoiced\": 0,\n        \"price\": 30000,\n        \"gapDays\": null,\n        \"teeth\": [],\n        \"surfaces\": [],\n        \"note\": null,\n        \"acceptedAt\": null,\n        \"acceptedBy\": null,\n        \"cancelledAt\": null,\n        \"cancelledBy\": null,\n        \"cancelReason\": null,\n        \"work\": []\n      }\n    ],\n    \"agreed\": {\n      \"total\": 0,\n      \"done\": 0,\n      \"hasUnpriced\": false\n    },\n    \"invoices\": [],\n    \"updatedAt\": \"2027-01-02T18:52:16.439Z\"\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -34673,7 +34673,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"finished\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"e1a4645b-a89f-4de5-b24c-719bfd91538d\",\n      \"nameAr\": \"سارة حسن\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 0,\n      \"done\": 0\n    },\n    \"presentedAt\": \"2027-01-02T18:52:15.181Z\",\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 15,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": \"2027-01-02T18:52:16.176Z\",\n    \"closedBy\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": \"2027-01-02T18:52:16.033Z\",\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"stopReason\": \"تغيير الجرعة\"\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"cancelled\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 1,\n        \"invoiced\": 3,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"note\": null,\n        \"acceptedAt\": \"2027-01-02T18:52:15.257Z\",\n        \"acceptedBy\": {\n          \"id\": \"2d502853-7ae3-477b-ab02-7480660305af\",\n          \"nameAr\": \"مالك\",\n          \"nameEn\": null\n        },\n        \"cancelledAt\": \"2027-01-02T18:52:16.134Z\",\n        \"cancelledBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"cancelReason\": \"المريض تحسن\",\n        \"work\": [\n          {\n            \"visitId\": \"4b2cd846-b18a-4e1f-9b33-d742d7f832d7\",\n            \"quantity\": 1,\n            \"note\": \"تحسن في الحركة\",\n            \"createdAt\": \"2027-01-02T18:52:15.462Z\"\n          }\n        ]\n      }\n    ],\n    \"agreed\": {\n      \"total\": 30000,\n      \"done\": 30000,\n      \"hasUnpriced\": false\n    },\n    \"invoices\": [\n      {\n        \"id\": \"72e1da90-cfb4-4c5d-8ac7-beac42c33b98\",\n        \"number\": 1,\n        \"total\": 90000,\n        \"paid\": 40000,\n        \"discount\": 0,\n        \"due\": 50000\n      }\n    ],\n    \"updatedAt\": \"2027-01-02T18:52:16.209Z\"\n  }\n}"
+                  "body": "{\n  \"data\": {\n    \"id\": \"53ade3f0-ad33-4c81-b1d1-f128463a4a64\",\n    \"status\": \"finished\",\n    \"title\": \"علاج آلام الظهر\",\n    \"clinic\": {\n      \"id\": \"15d42009-5c3f-4277-84c0-7a623b477e7e\",\n      \"nameAr\": \"عيادة\",\n      \"nameEn\": null\n    },\n    \"doctor\": {\n      \"id\": \"e1a4645b-a89f-4de5-b24c-719bfd91538d\",\n      \"nameAr\": \"سارة حسن\",\n      \"nameEn\": null\n    },\n    \"clinicSpecializationId\": \"d321aa5b-7f29-4a9c-817e-8042558be21b\",\n    \"specialization\": {\n      \"id\": \"4bb4a2be-487f-42b0-9763-73977004ea37\",\n      \"nameAr\": \"8ba1e008-6244-4d28-ac5b-72043bbf70c9\",\n      \"nameEn\": null\n    },\n    \"patient\": {\n      \"id\": \"8448680c-e093-41fd-aa4c-1db118e042eb\",\n      \"fileNumber\": 1,\n      \"name\": \"مريض تجريبي\"\n    },\n    \"medicationCount\": 1,\n    \"progress\": {\n      \"total\": 0,\n      \"done\": 0\n    },\n    \"presentedAt\": \"2027-01-02T18:52:15.181Z\",\n    \"createdAt\": \"2027-01-02T18:52:14.422Z\",\n    \"version\": 15,\n    \"goal\": \"حركة من غير ألم خلال شهرين\",\n    \"instructions\": \"كمادات دافئة 15 دقيقة قبل النوم.\",\n    \"internalNotes\": null,\n    \"closedAt\": \"2027-01-02T18:52:16.176Z\",\n    \"closedBy\": {\n      \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n      \"nameAr\": \"أحمد سامي\",\n      \"nameEn\": null\n    },\n    \"closeReason\": null,\n    \"medications\": [\n      {\n        \"id\": \"2fc7e32f-fc7d-4ef4-b50c-9ac598387331\",\n        \"name\": \"اسم الدواء 500 مجم\",\n        \"dosage\": \"قرص واحد\",\n        \"times\": [\n          \"09:00\",\n          \"21:00\"\n        ],\n        \"weekdays\": null,\n        \"asNeeded\": false,\n        \"food\": \"after\",\n        \"route\": \"oral\",\n        \"instructions\": \"مع كوب ماء كامل.\",\n        \"startsOn\": \"2027-01-02\",\n        \"endsOn\": \"2027-01-08\",\n        \"stoppedAt\": \"2027-01-02T18:52:16.033Z\",\n        \"createdBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"createdAt\": \"2027-01-02T18:52:14.718Z\",\n        \"stoppedBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"stopReason\": \"تغيير الجرعة\"\n      }\n    ],\n    \"steps\": [\n      {\n        \"id\": \"e2de2d23-0315-48e2-bdf6-dd86d201ce7f\",\n        \"status\": \"cancelled\",\n        \"position\": 0,\n        \"phase\": 1,\n        \"serviceId\": \"c7a9c7d2-d369-4357-9740-6278416672dc\",\n        \"nameAr\": \"جلسة علاج طبيعي\",\n        \"nameEn\": \"Physiotherapy session\",\n        \"quantity\": 10,\n        \"done\": 1,\n        \"invoiced\": 3,\n        \"price\": 30000,\n        \"gapDays\": 3,\n        \"teeth\": [],\n        \"surfaces\": [],\n        \"note\": null,\n        \"acceptedAt\": \"2027-01-02T18:52:15.257Z\",\n        \"acceptedBy\": {\n          \"id\": \"2d502853-7ae3-477b-ab02-7480660305af\",\n          \"nameAr\": \"مالك\",\n          \"nameEn\": null\n        },\n        \"cancelledAt\": \"2027-01-02T18:52:16.134Z\",\n        \"cancelledBy\": {\n          \"id\": \"aac5fb05-21e5-4d50-9a9c-0dcec886bad3\",\n          \"nameAr\": \"أحمد سامي\",\n          \"nameEn\": null\n        },\n        \"cancelReason\": \"المريض تحسن\",\n        \"work\": [\n          {\n            \"visitId\": \"4b2cd846-b18a-4e1f-9b33-d742d7f832d7\",\n            \"quantity\": 1,\n            \"note\": \"تحسن في الحركة\",\n            \"createdAt\": \"2027-01-02T18:52:15.462Z\"\n          }\n        ]\n      }\n    ],\n    \"agreed\": {\n      \"total\": 30000,\n      \"done\": 30000,\n      \"hasUnpriced\": false\n    },\n    \"invoices\": [\n      {\n        \"id\": \"72e1da90-cfb4-4c5d-8ac7-beac42c33b98\",\n        \"number\": 1,\n        \"total\": 90000,\n        \"paid\": 40000,\n        \"discount\": 0,\n        \"due\": 50000\n      }\n    ],\n    \"updatedAt\": \"2027-01-02T18:52:16.209Z\"\n  }\n}"
                 },
                 {
                   "name": "401 UNAUTHORIZED",
@@ -34842,6 +34842,1131 @@
                   ],
                   "cookie": [],
                   "body": "{\n  \"statusCode\": 409,\n  \"code\": \"NOT_A_DOCTOR\",\n  \"message\": \"هذا الحساب ليس طبيبًا نشطًا في تخصصات العيادة.\",\n  \"errors\": []\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Dental chart",
+          "item": [
+            {
+              "name": "Get dental chart",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/patients/:id/dental-chart",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "patients",
+                    ":id",
+                    "dental-chart"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{patientId}}",
+                      "description": "id المريض من List patients"
+                    }
+                  ]
+                },
+                "description": "حالة كل سنة دلوقتي. السنة اللي مش موجودة هنا سليمة. الفتح بيتسجل في ملف المريض. الصلاحية: `dentalChart.view`.\n\n- الأرقام بنظام FDI: الدايمة من 11 إلى 48، واللبنية من 51 إلى 85.\n- `isHere`: العلاج اتعمل عندنا، أو `false` قبلنا.\n- `planned`: خطوات الخطط اللي لسه ما اتعملتش. `effect` هو اللي الخدمة هتعمله في السنة. مش بترجع من غير `treatmentPlans.view`.\n- `conflicts`: أسنان حالاتها مش راكبة على بعض بعد دمج ملفين. الدكتور يراجعها ويقفل الغلط.\n\nأخطاء: 404 `NOT_FOUND` لو الحساب ده ما يشوفش ملف المريض."
+              },
+              "response": [
+                {
+                  "name": "200 Success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/patients/:id/dental-chart",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "patients",
+                        ":id",
+                        "dental-chart"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{patientId}}",
+                          "description": "id المريض من List patients"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": {\n    \"records\": [\n      {\n        \"id\": \"89165ea1-b88b-49cd-b942-cacbd1c8bc5b\",\n        \"kind\": \"extracted\",\n        \"teeth\": [\n          46\n        ],\n        \"pontics\": [],\n        \"surfaces\": [],\n        \"grade\": null,\n        \"isHere\": false,\n        \"note\": null,\n        \"stepId\": null,\n        \"visit\": {\n          \"id\": \"ac1ed004-3f04-4857-a249-2a207a2d0035\",\n          \"day\": \"2027-01-02\",\n          \"doctor\": {\n            \"id\": \"4fa9da11-5d9f-42f5-a476-4a9d8bd7b639\",\n            \"nameAr\": \"طبيب\",\n            \"nameEn\": null\n          }\n        },\n        \"closed\": null\n      },\n      {\n        \"id\": \"3474474a-29c6-410c-b078-19ef62a2309b\",\n        \"kind\": \"filling\",\n        \"teeth\": [\n          16\n        ],\n        \"pontics\": [],\n        \"surfaces\": [\n          \"mesial\",\n          \"occlusal\"\n        ],\n        \"grade\": null,\n        \"isHere\": true,\n        \"note\": null,\n        \"stepId\": null,\n        \"visit\": {\n          \"id\": \"203bc39f-8de8-42ea-9245-553538148b7f\",\n          \"day\": \"2027-01-02\",\n          \"doctor\": {\n            \"id\": \"4fa9da11-5d9f-42f5-a476-4a9d8bd7b639\",\n            \"nameAr\": \"طبيب\",\n            \"nameEn\": null\n          }\n        },\n        \"closed\": null\n      }\n    ],\n    \"conflicts\": [],\n    \"planned\": [\n      {\n        \"planId\": \"dd4a5001-c3f1-4d43-9335-8cbb79070491\",\n        \"stepId\": \"b2379ba3-946a-42ee-8465-d63ab0b899e9\",\n        \"status\": \"accepted\",\n        \"nameAr\": \"حشو عادي\",\n        \"nameEn\": null,\n        \"teeth\": [\n          26\n        ],\n        \"surfaces\": [\n          \"occlusal\"\n        ],\n        \"effect\": \"filling\"\n      }\n    ]\n  }\n}"
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/patients/:id/dental-chart",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "patients",
+                        ":id",
+                        "dental-chart"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{patientId}}",
+                          "description": "id المريض من List patients"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/patients/:id/dental-chart",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "patients",
+                        ":id",
+                        "dental-chart"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{patientId}}",
+                          "description": "id المريض من List patients"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "404 NOT_FOUND",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/patients/:id/dental-chart",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "patients",
+                        ":id",
+                        "dental-chart"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{patientId}}",
+                          "description": "id المريض من List patients"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 404,\n  \"code\": \"NOT_FOUND\",\n  \"message\": \"العنصر المطلوب غير موجود.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Get tooth history",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/patients/:id/dental-chart/teeth/:tooth",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "patients",
+                    ":id",
+                    "dental-chart",
+                    "teeth",
+                    ":tooth"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{patientId}}",
+                      "description": "id المريض من List patients"
+                    },
+                    {
+                      "key": "tooth",
+                      "value": "16",
+                      "description": "رقم السنة بنظام FDI"
+                    }
+                  ]
+                },
+                "description": "كل اللي اتسجل على سنة واحدة، الأحدث الأول. `closed` فيها الزيارة اللي قفلت السجل وليه: `replaced` حاجة أحدث حلت مكانه، `resolved` ما بقاش موجود، `mistake` اتسجل بالغلط. الفتح بيتسجل. الصلاحية: `dentalChart.view`.\n\nأخطاء: 400 لو رقم السنة غلط، 404 `NOT_FOUND` لو الحساب ده ما يشوفش ملف المريض."
+              },
+              "response": [
+                {
+                  "name": "200 Success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/patients/:id/dental-chart/teeth/:tooth",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "patients",
+                        ":id",
+                        "dental-chart",
+                        "teeth",
+                        ":tooth"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{patientId}}",
+                          "description": "id المريض من List patients"
+                        },
+                        {
+                          "key": "tooth",
+                          "value": "16",
+                          "description": "رقم السنة بنظام FDI"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": [\n    {\n      \"id\": \"3474474a-29c6-410c-b078-19ef62a2309b\",\n      \"kind\": \"filling\",\n      \"teeth\": [\n        16\n      ],\n      \"pontics\": [],\n      \"surfaces\": [\n        \"mesial\",\n        \"occlusal\"\n      ],\n      \"grade\": null,\n      \"isHere\": true,\n      \"note\": null,\n      \"stepId\": null,\n      \"visit\": {\n        \"id\": \"203bc39f-8de8-42ea-9245-553538148b7f\",\n        \"day\": \"2027-01-02\",\n        \"doctor\": {\n          \"id\": \"4fa9da11-5d9f-42f5-a476-4a9d8bd7b639\",\n          \"nameAr\": \"طبيب\",\n          \"nameEn\": null\n        }\n      },\n      \"closed\": null\n    },\n    {\n      \"id\": \"fd8fb08c-abb0-437b-b01f-94ca259316e1\",\n      \"kind\": \"caries\",\n      \"teeth\": [\n        16\n      ],\n      \"pontics\": [],\n      \"surfaces\": [\n        \"mesial\",\n        \"occlusal\"\n      ],\n      \"grade\": null,\n      \"isHere\": null,\n      \"note\": null,\n      \"stepId\": null,\n      \"visit\": {\n        \"id\": \"ac1ed004-3f04-4857-a249-2a207a2d0035\",\n        \"day\": \"2027-01-02\",\n        \"doctor\": {\n          \"id\": \"4fa9da11-5d9f-42f5-a476-4a9d8bd7b639\",\n          \"nameAr\": \"طبيب\",\n          \"nameEn\": null\n        }\n      },\n      \"closed\": {\n        \"reason\": \"replaced\",\n        \"note\": null,\n        \"visit\": {\n          \"id\": \"203bc39f-8de8-42ea-9245-553538148b7f\",\n          \"day\": \"2027-01-02\",\n          \"doctor\": {\n            \"id\": \"4fa9da11-5d9f-42f5-a476-4a9d8bd7b639\",\n            \"nameAr\": \"طبيب\",\n            \"nameEn\": null\n          }\n        }\n      }\n    }\n  ]\n}"
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/patients/:id/dental-chart/teeth/:tooth",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "patients",
+                        ":id",
+                        "dental-chart",
+                        "teeth",
+                        ":tooth"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{patientId}}",
+                          "description": "id المريض من List patients"
+                        },
+                        {
+                          "key": "tooth",
+                          "value": "16",
+                          "description": "رقم السنة بنظام FDI"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/patients/:id/dental-chart/teeth/:tooth",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "patients",
+                        ":id",
+                        "dental-chart",
+                        "teeth",
+                        ":tooth"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{patientId}}",
+                          "description": "id المريض من List patients"
+                        },
+                        {
+                          "key": "tooth",
+                          "value": "16",
+                          "description": "رقم السنة بنظام FDI"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "404 NOT_FOUND",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/patients/:id/dental-chart/teeth/:tooth",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "patients",
+                        ":id",
+                        "dental-chart",
+                        "teeth",
+                        ":tooth"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{patientId}}",
+                          "description": "id المريض من List patients"
+                        },
+                        {
+                          "key": "tooth",
+                          "value": "16",
+                          "description": "رقم السنة بنظام FDI"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 404,\n  \"code\": \"NOT_FOUND\",\n  \"message\": \"العنصر المطلوب غير موجود.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Record teeth",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"records\": [\n    {\n      \"kind\": \"filling\",\n      \"teeth\": [\n        16\n      ],\n      \"surfaces\": [\n        \"mesial\",\n        \"occlusal\"\n      ],\n      \"isHere\": true\n    }\n  ],\n  \"closed\": []\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/visits/:id/dental-records",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "visits",
+                    ":id",
+                    "dental-records"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{visitId}}",
+                      "description": "id الزيارة من Get queue"
+                    }
+                  ]
+                },
+                "description": "اللي الدكتور كتبه بإيده في الزيارة. كل مرة ابعت القايمتين كاملين: اللي يتشال منهم بيرجع زي ما كان قبل الزيارة. اللي خطة العلاج عملته بيتسجل لوحده من Record plan work ومش بيتبعت هنا. لدكتور الزيارة بس، لحد ما يقفلها، وفي تخصص أسنان. الصلاحية: `dentalChart.update`.\n\n**`records`:**\n\n- `kind`: مطلوب.\n  - مشكلة: `caries` تسوس، `fracture` كسر، `retainedRoot` جذر متبقي، `mobility` حركة، `periapical` التهاب عند الجذر.\n  - علاج: `filling` حشو، `rootCanal` حشو عصب، `crown` طربوش، `veneer` فينير، `bridge` كوبري، `implant` زرعة، `sealant` حشو وقائي، `extracted` مخلوعة.\n  - وجود السنة: `missing` ناقصة من الأصل، `unerupted` لسه ما طلعتش، `impacted` مدفونة.\n- `teeth`: سنة واحدة، أو كل أسنان الكوبري من نفس الفك.\n- `pontics`: للكوبري بس ومطلوبة معاه، الأسنان المعلقة منه. لازم تكون مسجلة مخلوعة أو ناقصة.\n- `surfaces`: للتسوس والكسر والحشو والحشو الوقائي. `mesial` أمامي، `distal` خلفي، `occlusal` علوي، `buccal` خارجي، `lingual` داخلي.\n- `grade`: من 1 إلى 3، مطلوبة مع `mobility` بس.\n- `isHere`: مطلوبة مع العلاج بس.\n- `note`: لحد 500 حرف.\n\n**`closed`:** سجلات من زيارات قديمة. `recordId`، و`reason` تبقى `resolved` أو `mistake`، و`note` اختيارية.\n\nالحشو بيقفل التسوس اللي على نفس الأسطح لوحده، والخلع بيقفل كل اللي على السنة.\n\nأخطاء: 400 `TOOTH_INVALID`، 409 `TOOTH_ABSENT`، 409 `TOOTH_PRESENT`، 409 `TOOTH_UNERUPTED`، 409 `TOOTH_IS_IMPLANT`، 409 `TOOTH_IN_BRIDGE`، 409 `TOOTH_HAS_RECORDS`، 409 `TOOTH_BUSY` لو دكتور تاني بيسجل على نفس السنة دلوقتي، 409 `CHART_CHANGED`، 409 `NOT_DENTAL`، 403 `NOT_YOUR_VISIT`، 409 `VISIT_CLOSED`، 404 `NOT_FOUND`."
+              },
+              "response": [
+                {
+                  "name": "200 Success",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"records\": [\n    {\n      \"kind\": \"filling\",\n      \"teeth\": [\n        16\n      ],\n      \"surfaces\": [\n        \"mesial\",\n        \"occlusal\"\n      ],\n      \"isHere\": true\n    }\n  ],\n  \"closed\": []\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/dental-records",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "dental-records"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": {\n    \"records\": [\n      {\n        \"id\": \"89165ea1-b88b-49cd-b942-cacbd1c8bc5b\",\n        \"kind\": \"extracted\",\n        \"teeth\": [\n          46\n        ],\n        \"pontics\": [],\n        \"surfaces\": [],\n        \"grade\": null,\n        \"isHere\": false,\n        \"note\": null,\n        \"stepId\": null,\n        \"visit\": {\n          \"id\": \"ac1ed004-3f04-4857-a249-2a207a2d0035\",\n          \"day\": \"2027-01-02\",\n          \"doctor\": {\n            \"id\": \"4fa9da11-5d9f-42f5-a476-4a9d8bd7b639\",\n            \"nameAr\": \"طبيب\",\n            \"nameEn\": null\n          }\n        },\n        \"closed\": null\n      },\n      {\n        \"id\": \"3474474a-29c6-410c-b078-19ef62a2309b\",\n        \"kind\": \"filling\",\n        \"teeth\": [\n          16\n        ],\n        \"pontics\": [],\n        \"surfaces\": [\n          \"mesial\",\n          \"occlusal\"\n        ],\n        \"grade\": null,\n        \"isHere\": true,\n        \"note\": null,\n        \"stepId\": null,\n        \"visit\": {\n          \"id\": \"203bc39f-8de8-42ea-9245-553538148b7f\",\n          \"day\": \"2027-01-02\",\n          \"doctor\": {\n            \"id\": \"4fa9da11-5d9f-42f5-a476-4a9d8bd7b639\",\n            \"nameAr\": \"طبيب\",\n            \"nameEn\": null\n          }\n        },\n        \"closed\": null\n      }\n    ],\n    \"conflicts\": [],\n    \"planned\": [\n      {\n        \"planId\": \"dd4a5001-c3f1-4d43-9335-8cbb79070491\",\n        \"stepId\": \"b2379ba3-946a-42ee-8465-d63ab0b899e9\",\n        \"status\": \"accepted\",\n        \"nameAr\": \"حشو عادي\",\n        \"nameEn\": null,\n        \"teeth\": [\n          26\n        ],\n        \"surfaces\": [\n          \"occlusal\"\n        ],\n        \"effect\": \"filling\"\n      }\n    ]\n  }\n}"
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"records\": [\n    {\n      \"kind\": \"filling\",\n      \"teeth\": [\n        16\n      ],\n      \"surfaces\": [\n        \"mesial\",\n        \"occlusal\"\n      ],\n      \"isHere\": true\n    }\n  ],\n  \"closed\": []\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/dental-records",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "dental-records"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"records\": [\n    {\n      \"kind\": \"filling\",\n      \"teeth\": [\n        16\n      ],\n      \"surfaces\": [\n        \"mesial\",\n        \"occlusal\"\n      ],\n      \"isHere\": true\n    }\n  ],\n  \"closed\": []\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/dental-records",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "dental-records"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "409 TOOTH_ABSENT",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"records\": [\n    {\n      \"kind\": \"filling\",\n      \"teeth\": [\n        16\n      ],\n      \"surfaces\": [\n        \"mesial\",\n        \"occlusal\"\n      ],\n      \"isHere\": true\n    }\n  ],\n  \"closed\": []\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/visits/:id/dental-records",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "visits",
+                        ":id",
+                        "dental-records"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{visitId}}",
+                          "description": "id الزيارة من Get queue"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Conflict",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 409,\n  \"code\": \"TOOTH_ABSENT\",\n  \"message\": \"السنة 46 غير موجودة.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "List dental effects",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/dental/service-effects",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "dental",
+                    "service-effects"
+                  ]
+                },
+                "description": "كل خدمة بتغير السنة وبتعمل فيها إيه. الخدمة اللي مش هنا ما بتغيرش حاجة، زي التنضيف. الصلاحية: `services.view`."
+              },
+              "response": [
+                {
+                  "name": "200 Success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/dental/service-effects",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "dental",
+                        "service-effects"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"data\": [\n    {\n      \"serviceId\": \"edf51d1c-f4f2-43e0-9347-5f0ba2580125\",\n      \"effect\": \"filling\"\n    }\n  ]\n}"
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/dental/service-effects",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "dental",
+                        "service-effects"
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/dental/service-effects",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "dental",
+                        "service-effects"
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
+                }
+              ]
+            },
+            {
+              "name": "Set dental effect",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "x-lang",
+                    "value": "{{lang}}",
+                    "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"effect\": \"filling\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/dashboard/services/:id/dental-effect",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "services",
+                    ":id",
+                    "dental-effect"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{serviceId}}",
+                      "description": "id الخدمة من List services"
+                    }
+                  ]
+                },
+                "description": "الخدمة دي بتعمل إيه في السنة لما تتنفذ من خطة علاج. بعدها لازم كل خطوة بالخدمة دي يتحدد لها السنة. اللي اتسجل قبل كده مش بيتغير. الصلاحية: `services.update`.\n\n- `effect`: مطلوب. `filling` أو `rootCanal` أو `crown` أو `veneer` أو `bridge` أو `implant` أو `sealant` أو `extracted`. `null` يشيله.\n\nأخطاء: 409 `NOT_DENTAL` لو الخدمة مش في تخصص أسنان، 403 `FORBIDDEN` لحساب فرع، 404 `NOT_FOUND`."
+              },
+              "response": [
+                {
+                  "name": "204 Success",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"effect\": \"filling\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/services/:id/dental-effect",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "services",
+                        ":id",
+                        "dental-effect"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{serviceId}}",
+                          "description": "id الخدمة من List services"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "No Content",
+                  "code": 204,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": ""
+                },
+                {
+                  "name": "401 UNAUTHORIZED",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"effect\": \"filling\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/services/:id/dental-effect",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "services",
+                        ":id",
+                        "dental-effect"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{serviceId}}",
+                          "description": "id الخدمة من List services"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 401,\n  \"code\": \"UNAUTHORIZED\",\n  \"message\": \"يجب تسجيل الدخول أولًا.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "403 FORBIDDEN",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"effect\": \"filling\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/services/:id/dental-effect",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "services",
+                        ":id",
+                        "dental-effect"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{serviceId}}",
+                          "description": "id الخدمة من List services"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Forbidden",
+                  "code": 403,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 403,\n  \"code\": \"FORBIDDEN\",\n  \"message\": \"ليس لديك صلاحية لتنفيذ هذا الإجراء.\",\n  \"errors\": []\n}"
+                },
+                {
+                  "name": "409 NOT_DENTAL",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "x-lang",
+                        "value": "{{lang}}",
+                        "description": "لغة الرسائل: en إنجليزي، وأي قيمة تانية أو من غيره عربي"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"effect\": \"filling\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/dashboard/services/:id/dental-effect",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "dashboard",
+                        "services",
+                        ":id",
+                        "dental-effect"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{serviceId}}",
+                          "description": "id الخدمة من List services"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Conflict",
+                  "code": 409,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"statusCode\": 409,\n  \"code\": \"NOT_DENTAL\",\n  \"message\": \"هذا لتخصصات الأسنان فقط.\",\n  \"errors\": []\n}"
                 }
               ]
             }

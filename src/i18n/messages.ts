@@ -551,6 +551,50 @@ export const messages = {
     ar: 'هذه الخدمة من خطة علاج. اختر خطوتها.',
     en: 'This service is from a treatment plan. Choose its step.',
   },
+  NOT_DENTAL: {
+    ar: 'هذا لتخصصات الأسنان فقط.',
+    en: 'This is for dental specializations only.',
+  },
+  TOOTH_REQUIRED: {
+    ar: 'اختر السنة التي تتم عليها هذه الخدمة.',
+    en: 'Choose the tooth for this service.',
+  },
+  TOOTH_INVALID: {
+    ar: 'الأسنان أو الأسطح لا تناسب هذا النوع.',
+    en: 'The teeth or the surfaces do not fit this kind.',
+  },
+  TOOTH_ABSENT: {
+    ar: 'السنة {tooth} غير موجودة.',
+    en: 'Tooth {tooth} is not there.',
+  },
+  TOOTH_PRESENT: {
+    ar: 'السنة {tooth} موجودة. سجّل خلعها أو أنها ناقصة أولًا.',
+    en: 'Tooth {tooth} is there. First record that it was extracted or is missing.',
+  },
+  TOOTH_UNERUPTED: {
+    ar: 'السنة {tooth} لم تظهر بعد.',
+    en: 'Tooth {tooth} has not come out yet.',
+  },
+  TOOTH_IS_IMPLANT: {
+    ar: 'السنة {tooth} زرعة، وهذا لا ينطبق عليها.',
+    en: 'Tooth {tooth} is an implant, so this cannot be true of it.',
+  },
+  TOOTH_IN_BRIDGE: {
+    ar: 'السنة {tooth} جزء من كوبري. أغلق سجل الكوبري أولًا.',
+    en: 'Tooth {tooth} is part of a bridge. Close the record of the bridge first.',
+  },
+  TOOTH_HAS_RECORDS: {
+    ar: 'السنة {tooth} عليها سجلات أخرى. أغلقها أولًا.',
+    en: 'Tooth {tooth} has other records. Close them first.',
+  },
+  TOOTH_BUSY: {
+    ar: 'طبيب آخر يسجل الآن على السنة {tooth} في زيارة مفتوحة.',
+    en: 'Another doctor is recording tooth {tooth} in an open visit.',
+  },
+  CHART_CHANGED: {
+    ar: 'تغيرت خريطة الأسنان. حدّث الصفحة وأعد المحاولة.',
+    en: 'The dental chart has changed. Refresh the page and try again.',
+  },
   'notification.planUpdated.title': {
     ar: 'خطة علاجك',
     en: 'Your treatment plan',

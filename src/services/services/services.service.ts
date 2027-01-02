@@ -1,4 +1,5 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
+import type { EntityManager } from 'typeorm';
 import type { AuthUser } from '../../auth/principals.js';
 import { ClinicsService } from '../../clinics/services/clinics.service.js';
 import type { ListQueryDto } from '../../database/list-query.dto.js';
@@ -186,9 +187,17 @@ export class ServicesService {
 
   // For bookings and visits.
 
-  /** The services with these ids, the disabled ones too: for the names in old records. */
-  findAll(mainClinicId: string, ids: string[]): Promise<ClinicService[]> {
-    return this.services.findAll(mainClinicId, ids);
+  /**
+   * The services with these ids, the disabled ones too: for the names in old
+   * records. Inside a transaction pass its manager: a second connection from
+   * there could wait for ever.
+   */
+  findAll(
+    mainClinicId: string,
+    ids: string[],
+    manager?: EntityManager,
+  ): Promise<ClinicService[]> {
+    return this.services.findAll(mainClinicId, ids, manager);
   }
 
   /** Checks that a patient can have this service of the specialization now. */
@@ -196,9 +205,12 @@ export class ServicesService {
     mainClinicId: string,
     clinicSpecializationId: string,
     id: string,
-    { onWebsite = false } = {},
+    {
+      onWebsite = false,
+      manager,
+    }: { onWebsite?: boolean; manager?: EntityManager } = {},
   ): Promise<void> {
-    const [service] = await this.services.findAll(mainClinicId, [id]);
+    const [service] = await this.services.findAll(mainClinicId, [id], manager);
     if (
       service?.clinicSpecializationId !== clinicSpecializationId ||
       service.disabledAt ||

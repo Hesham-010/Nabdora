@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import {
   type EntityManager,
   In,
+  IsNull,
   type QueryDeepPartialEntity,
   Repository,
 } from 'typeorm';
@@ -178,6 +179,18 @@ export class TreatmentPlansRepository extends BaseRepository<TreatmentPlan> {
     manager: EntityManager = this.repository.manager,
   ): Promise<TreatmentPlan[]> {
     return manager.findBy(TreatmentPlan, { id: In(ids), mainClinicId });
+  }
+
+  /** Of one patient, those that nobody closed. */
+  findOpen({
+    id,
+    mainClinicId,
+  }: Pick<Patient, 'id' | 'mainClinicId'>): Promise<TreatmentPlan[]> {
+    return this.repository.findBy({
+      patientId: id,
+      mainClinicId,
+      closedBy: IsNull(),
+    });
   }
 
   /** Every visit's, the open one's too. */
